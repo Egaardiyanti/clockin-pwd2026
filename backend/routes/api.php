@@ -1,0 +1,80 @@
+<?php
+
+use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\Api\AuthController;
+use App\Http\Controllers\Api\CourseController;
+use App\Http\Controllers\Api\UserController;
+use App\Http\Controllers\Api\LocationController;
+use App\Http\Controllers\Api\ClassController;
+use App\Http\Controllers\Api\ClassMemberController;
+use App\Http\Controllers\Api\ScheduleController;
+use App\Http\Controllers\Api\AttendanceSessionController;
+use App\Http\Controllers\Api\AttendanceController;
+use App\Http\Controllers\Api\ActivityLogController;
+
+// LOGIN
+Route::post('/login', [AuthController::class, 'login']);
+
+Route::middleware('auth:api')->group(function () {
+
+    // AUTHENTICATION
+    Route::post('/logout', [AuthController::class, 'logout']);
+    Route::get('/user', [AuthController::class, 'me']);
+
+    // RBAC ADMIN
+    Route::middleware('role:admin')->group(function () {
+        Route::get('/admin/dashboard', function () {
+            return response()->json([
+                'success' => true,
+                'message' => 'Selamat datang Admin ClockIn!'
+            ]);
+        });
+
+        // CRUD COURSES
+        Route::apiResource('/courses', CourseController::class);
+        
+        // CRUD USERS
+        Route::apiResource('/users', UserController::class);
+        
+        // CRUD LOCATIONS
+        Route::apiResource('/locations', LocationController::class);
+
+        // CRUD CLASSES
+        Route::apiResource('/classes', ClassController::class);
+
+        // CRUD CLASS MEMBERS
+        Route::apiResource('/class-members', ClassMemberController::class); 
+
+        // CRUD SCHEDULES
+        Route::apiResource('/schedules', ScheduleController::class);    
+
+        // CRUD ATTENDANCE SESSIONS
+        Route::apiResource('/attendance-sessions', AttendanceSessionController::class);
+
+        // CRUD ATTENDANCE
+        Route::apiResource('/attendances', AttendanceController::class);
+
+        // CRUD ACTIVITY LOGS
+        Route::apiResource('/activity-logs', ActivityLogController::class);
+    });
+
+    // RBAC DOSEN
+    Route::middleware('role:dosen')->group(function () {
+        Route::get('/dosen/dashboard', function () {
+            return response()->json([
+                'success' => true,
+                'message' => 'Selamat datang Dosen ClockIn!'
+            ]);
+        });
+    });
+
+    // RBAC MAHASISWA
+    Route::middleware('role:mahasiswa')->group(function () {
+        Route::get('/mahasiswa/dashboard', function () {
+            return response()->json([
+                'success' => true,
+                'message' => 'Selamat datang Mahasiswa ClockIn!'
+            ]);
+        });
+    });
+});
