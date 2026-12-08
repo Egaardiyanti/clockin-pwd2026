@@ -1,3 +1,4 @@
+
 <?php
 
 use Illuminate\Database\Migrations\Migration;
@@ -6,20 +7,38 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    /**
-     * Run the migrations.
-     */
     public function up(): void
     {
         Schema::create('attendance_sessions', function (Blueprint $table) {
             $table->id();
+
+            $table->foreignId('class_id')
+                ->constrained('classes')
+                ->cascadeOnDelete();
+
+            $table->foreignId('schedule_id')
+                ->nullable()
+                ->constrained('schedules')
+                ->nullOnDelete();
+
+            $table->foreignId('lecturer_id')
+                ->constrained('users')
+                ->cascadeOnDelete();
+
+            $table->foreignId('location_id')
+                ->constrained('locations')
+                ->cascadeOnDelete();
+
+            $table->dateTime('start_time');
+            $table->dateTime('end_time')->nullable();
+
+            $table->enum('status', ['aktif', 'ditutup'])
+                ->default('aktif');
+
             $table->timestamps();
         });
     }
 
-    /**
-     * Reverse the migrations.
-     */
     public function down(): void
     {
         Schema::dropIfExists('attendance_sessions');

@@ -1,3 +1,4 @@
+
 <?php
 
 use Illuminate\Database\Migrations\Migration;
@@ -6,21 +7,18 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    /**
-     * Run the migrations.
-     */
     public function up(): void
     {
         Schema::create('attendances', function (Blueprint $table) {
             $table->id();
 
-            // Relasi ke tabel attendance_sessions
             $table->foreignId('session_id')
-                  ->constrained('attendance_sessions');
+                ->constrained('attendance_sessions')
+                ->cascadeOnDelete();
 
-            // Relasi ke tabel users sebagai mahasiswa
             $table->foreignId('student_id')
-                  ->constrained('users');
+                ->constrained('users')
+                ->cascadeOnDelete();
 
             $table->string('photo_path');
 
@@ -33,18 +31,14 @@ return new class extends Migration
             $table->dateTime('attendance_time');
 
             $table->enum('status', ['hadir'])
-                  ->default('hadir');
+                ->default('hadir');
 
-            $table->timestamp('created_at')->useCurrent();
+            $table->timestamps();
 
-            // Mencegah mahasiswa absen dua kali dalam satu sesi
             $table->unique(['session_id', 'student_id']);
         });
     }
 
-    /**
-     * Reverse the migrations.
-     */
     public function down(): void
     {
         Schema::dropIfExists('attendances');
