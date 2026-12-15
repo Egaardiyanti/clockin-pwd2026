@@ -11,7 +11,14 @@ use App\Http\Controllers\Api\ScheduleController;
 use App\Http\Controllers\Api\AttendanceSessionController;
 use App\Http\Controllers\Api\AttendanceController;
 use App\Http\Controllers\Api\ActivityLogController;
-
+use App\Models\User;
+use App\Models\Course;
+use App\Models\ClassModel;
+use App\Models\ClassRoom;
+use App\Models\Schedule;
+use App\Models\Attendance;
+use App\Models\AttendanceSession;
+use App\Models\ActivityLog;
 // LOGIN
 Route::post('/login', [AuthController::class, 'login']);
 
