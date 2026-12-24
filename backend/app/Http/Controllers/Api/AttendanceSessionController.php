@@ -111,4 +111,116 @@ class AttendanceSessionController extends Controller
             'message' => 'Sesi presensi berhasil dihapus.'
         ], 200);
     }
+
+
+    // Membuka sesi presensi oleh dosen
+public function open(Request $request)
+{
+    $validated = $request->validate([
+        'class_id' => 'required|exists:classes,id',
+        'schedule_id' => 'nullable|exists:schedules,id',
+        'location_id' => 'required|exists:locations,id',
+    ]);
+
+    $lecturer = auth('api')->user();
+
+    // Pastikan kelas merupakan kelas yang diampu dosen
+    $classRoom = \App\Models\ClassRoom::findOrFail(
+        $validated['class_id']
+    );
+
+    if ((int) $classRoom->lecturer_id !== (int) $lecturer->id) {
+        return response()->json([
+            'success' => false,
+            'message' => 'Kamu tidak memiliki akses untuk membuka sesi kelas ini.'
+        ], 403);
+    }
+
+    // Pastikan jadwal sesuai dengan kelas
+    if (!empty($validated['schedule_id'])) {
+        $schedule = \App\Models\Schedule::findOrFail(
+            $validated['schedule_id']
+        );
+
+        if ((int) $schedule->class_id !== (int) $classRoom->id) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Jadwal tidak sesuai dengan kelas.'
+            ], 422);
+        }
+    }
+
+    // Cegah sesi aktif ganda
+    $activeSession = AttendanceSession::where(
+        'class_id',
+        $validated['class_id']
+    )
+        ->where('lecturer_id', $lecturer->id)
+        ->where('status', 'aktif')
+        ->exists();
+
+    if ($activeSession) {
+        return response()->json([
+            'success' => false,
+            'message' => 'Masih terdapat sesi presensi aktif untuk kelas ini.'
+        ], 409);
+    }
+
+    $session = AttendanceSession::create([
+        'class_id' => $validated['class_id'],
+        'schedule_id' => $validated['schedule_id'] ?? null,
+        'lecturer_id' => $lecturer->id,
+        'location_id' => $validated['location_id'],
+        'start_time' => now(),
+        'end_time' => null,
+        'status' => 'aktif',
+    ]);
+
+    return response()->json([
+        'success' => true,
+        'message' => 'Sesi presensi berhasil dibuka.',
+        'data' => $session->load([
+            'classRoom',
+            'schedule',
+            'lecturer',
+            'location'
+        ])
+    ], 201);
+}
+
+// Menutup sesi presensi oleh dosen
+public function close(AttendanceSession $attendanceSession)
+{
+    $lecturer = auth('api')->user();
+
+    if ((int) $attendanceSession->lecturer_id !== (int) $lecturer->id) {
+        return response()->json([
+            'success' => false,
+            'message' => 'Kamu tidak memiliki akses untuk menutup sesi ini.'
+        ], 403);
+    }
+
+    if ($attendanceSession->status === 'ditutup') {
+        return response()->json([
+            'success' => false,
+            'message' => 'Sesi presensi sudah ditutup.'
+        ], 409);
+    }
+
+    $attendanceSession->update([
+        'status' => 'ditutup',
+        'end_time' => now(),
+    ]);
+
+    return response()->json([
+        'success' => true,
+        'message' => 'Sesi presensi berhasil ditutup.',
+        'data' => $attendanceSession->load([
+            'classRoom',
+            'schedule',
+            'lecturer',
+            'location'
+        ])
+    ], 200);
+}
 }
