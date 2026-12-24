@@ -1,0 +1,8 @@
+.student-layout { display: flex; min-height: 100vh; width: 100%; }
+.sb { width: 220px; flex-shrink: 0; box-sizing: border-box; padding: 28px 16px; background: #102a5c; text-align: left; font-family: 'Plus Jakarta Sans', sans-serif; }
+.sb-logo { margin-bottom: 36px; padding: 0 12px; font-size: 26px; font-weight: 800; color: #fff; }
+.sb-logo i { color: #f5b301; }
+.sb .sb-link { display: flex; align-items: center; gap: 14px; box-sizing: border-box; width: 100%; margin-bottom: 4px; padding: 12px 14px; border: 0; border-radius: 10px; background: none; color: #c7d7f5; font: 500 15px 'Plus Jakarta Sans', sans-serif; text-align: left; text-decoration: none; cursor: pointer; }
+.sb .sb-link.active { background: #f5b301; color: #102a5c; font-weight: 700; }
+.sb svg { width: 18px; height: 18px; flex-shrink: 0; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+@media (max-width: 640px) { .student-layout { flex-direction: column; } .sb { width: 100%; } }
