@@ -1,0 +1,61 @@
+/* Semua selektor diawali .dsn agar tidak mengubah halaman admin, mahasiswa, dan login */
+.dsn {
+  --navy: #0b1f4b; --biru: #1d4ed8; --muda: #dbeafe; --latar: #eff6ff; --redup: #475569;
+  display: flex; min-height: 100vh; background: var(--latar); color: var(--navy);
+}
+.dsn-sidebar { width: 15rem; flex-shrink: 0; background: var(--navy); color: #fff; padding: 1.5rem 1rem; }
+.dsn-merek { margin: 0 .75rem 1.5rem; font-size: 1.5rem; font-weight: 700; }
+.dsn-sidebar nav { display: grid; gap: .25rem; }
+.dsn-sidebar a { padding: .75rem; border-radius: 8px; color: #fff; text-decoration: none; }
+.dsn-sidebar a:hover { background: #ffffff1a; }
+.dsn-sidebar a.active { background: var(--muda); color: var(--navy); }
+.dsn-isi { flex: 1; min-width: 0; padding: 1.5rem; }
+.dsn-isi main { display: grid; gap: 1rem; grid-template-columns: minmax(0, 1fr); }
+.dsn-header { display: flex; align-items: center; justify-content: space-between; gap: .75rem; margin-bottom: 1.25rem; }
+.dsn-judul { flex: 1; min-width: 0; }
+.dsn-judul h1 { margin: 0; font-size: 1.6rem; font-weight: 700; }
+.dsn-judul p { margin: 0; color: var(--redup); font-size: .9rem; }
+.dsn-kartu { background: #fff; border-radius: 12px; padding: 1.25rem; display: grid; gap: .75rem; grid-template-columns: minmax(0, 1fr); justify-items: start; align-content: start; }
+.dsn-kartu > .dsn-gulir, .dsn-kartu > form, .dsn-kartu > .dsn-filter, .dsn-kartu > .dsn-aktif, .dsn-kartu > .dsn-error { justify-self: stretch; }
+.dsn-kartu h2 { margin: 0; font-size: 1.1rem; font-weight: 700; }
+.dsn-kartu p, .dsn-isi main > p { margin: 0; }
+.dsn a:not(nav a) { color: var(--biru); text-decoration: underline; }
+.dsn-redup { color: var(--redup); font-size: .9rem; }
+.dsn-hadir { color: #166534; }
+.dsn-belum { color: #b91c1c; }
+.dsn-btn { min-height: 2.75rem; background: var(--biru); border: 1px solid var(--biru); font-weight: 600; }
+.dsn-btn.sekunder { background: #fff; color: var(--biru); }
+.dsn-btn.sekunder[aria-pressed="true"] { background: var(--muda); }
+.dsn-btn:disabled { cursor: not-allowed; }
+.dsn :focus-visible { outline: 3px solid #60a5fa; outline-offset: 2px; }
+.dsn-aksi { display: flex; flex-wrap: wrap; gap: .5rem; }
+.dsn-aktif { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .75rem; }
+.dsn-statistik { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin: 0; }
+.dsn-statistik div { background: #fff; border-radius: 12px; padding: 1.25rem; }
+.dsn-statistik dt { color: var(--redup); font-size: .9rem; }
+.dsn-statistik dd { margin: 0; font-size: 1.8rem; font-weight: 700; }
+.dsn-dua { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr)); gap: 1rem; }
+.dsn-gulir { overflow-x: auto; }
+.dsn-tabel { width: 100%; border-collapse: collapse; text-align: left; font-size: .9rem; }
+.dsn-tabel th, .dsn-tabel td { padding: .65rem .75rem .65rem 0; border-bottom: 1px solid var(--muda); text-align: left; }
+.dsn-tabel th { color: var(--redup); }
+.dsn-filter { display: flex; flex-wrap: wrap; gap: .75rem; margin-bottom: .75rem; }
+.dsn-field { display: grid; gap: .25rem; font-size: .85rem; flex: 0 1 14rem; }
+.dsn-field input, .dsn-field select { width: 100%; min-height: 2.75rem; padding: .5rem .7rem; border: 1px solid #94a3b8; border-radius: 8px; background: #fff; color: var(--navy); font-size: 1rem; }
+.dsn-error { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem; background: #fee2e2; color: #991b1b; padding: .75rem; border-radius: 8px; margin: 0; }
+.dsn-menu, .dsn-tirai { display: none; }
+
+@media (max-width: 800px) {
+  .dsn-sidebar { position: fixed; inset: 0 auto 0 0; z-index: 20; transform: translateX(-100%); visibility: hidden; overflow-y: auto; }
+  .dsn-sidebar.buka { transform: none; visibility: visible; }
+  .dsn-tirai { display: block; position: fixed; inset: 0; z-index: 15; background: #0b1f4b80; border-radius: 0; }
+  .dsn-menu { display: block; }
+  .dsn-isi { padding: 1rem; }
+  .dsn-statistik { grid-template-columns: repeat(2, 1fr); }
+  .dsn-field { flex-basis: 100%; }
+  .dsn-tabel thead { display: none; }
+  .dsn-tabel, .dsn-tabel tbody, .dsn-tabel tr { display: block; }
+  .dsn-tabel tr { border-bottom: 2px solid var(--muda); padding: .5rem 0; }
+  .dsn-tabel td { display: flex; justify-content: space-between; align-items: center; gap: 1rem; border: 0; padding: .3rem 0; text-align: right; }
+  .dsn-tabel td::before { content: attr(data-label); color: var(--redup); text-align: left; }
+}

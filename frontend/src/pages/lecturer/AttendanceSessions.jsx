@@ -1,0 +1,138 @@
+import { useEffect, useState } from "react";
+import { pesanError, tutupSesi } from "../../services/dosenService";
+import { jam, namaKelas, tanggal } from "./format";
+import { Isian, Kartu, Pilihan, Status, Tabel } from "./ui";
+import useData from "./useData";
+
+const meter = (n) => (n === null || n === undefined ? "-" : `${Math.round(n)} m`);
+
+function DetailSesi({ id, onDitutup }) {
+  const sumber = useData(`/attendance-sessions/${id}`);
+  const [proses, setProses] = useState(false);
+  const [error, setError] = useState("");
+  const aktif = sumber.data?.status === "aktif";
+  const { muatUlang } = sumber;
+
+  // Daftar hadir sesi aktif diperbarui tiap 15 detik
+  useEffect(() => {
+    if (!aktif) return;
+    const t = setInterval(muatUlang, 15000);
+    return () => clearInterval(t);
+  }, [aktif, muatUlang]);
+
+  const tutup = async () => {
+    if (!window.confirm("Tutup sesi ini? Mahasiswa tidak bisa presensi lagi.")) return;
+    setProses(true);
+    setError("");
+    try {
+      await tutupSesi(id);
+      muatUlang();
+      onDitutup();
+    } catch (e) {
+      setError(pesanError(e));
+    } finally {
+      setProses(false);
+    }
+  };
+
+  return (
+    <Status sumber={sumber}>
+      {(s) => (
+        <Kartu judul={`${s.status === "aktif" ? "Sesi aktif" : `Sesi ${tanggal(s.mulai)}`}: ${s.kelas}`}>
+          <p>
+            {s.ruangan && `${s.ruangan} · `}
+            {s.mahasiswa.filter((m) => m.hadir).length} dari {s.mahasiswa.length} hadir
+          </p>
+          <Tabel
+            baris={s.mahasiswa}
+            kosong="Belum ada mahasiswa di kelas ini."
+            kolom={[
+              { judul: "Nama", isi: (m) => m.nama },
+              { judul: "Status", isi: (m) => <span className={m.hadir ? "dsn-hadir" : "dsn-belum"}>{m.hadir ? "Hadir" : "Belum hadir"}</span> },
+              { judul: "Foto", isi: (m) => (m.foto_url ? <a href={m.foto_url} target="_blank" rel="noreferrer">Lihat foto</a> : "-") },
+              { judul: "Waktu", isi: (m) => jam(m.waktu) },
+              { judul: "Jarak", isi: (m) => meter(m.jarak) },
+              { judul: "Akurasi GPS", isi: (m) => meter(m.akurasi) },
+            ]}
+          />
+          {error && <p className="dsn-error" role="alert">{error}</p>}
+          {s.status === "aktif" && (
+            <button type="button" className="dsn-btn" disabled={proses} onClick={tutup}>Tutup Sesi</button>
+          )}
+        </Kartu>
+      )}
+    </Status>
+  );
+}
+
+export default function AttendanceSessions() {
+  const [classId, setClassId] = useState("");
+  const [tgl, setTgl] = useState("");
+  const [dipilih, setDipilih] = useState(null);
+
+  const kelas = useData("/classes");
+  const aktif = useData("/dashboard");
+  const riwayat = useData("/attendance-sessions", {
+    class_id: classId || undefined,
+    tanggal: tgl || undefined,
+  });
+
+  const idDetail = dipilih ?? aktif.data?.sesi_aktif[0]?.id;
+
+  const setelahDitutup = () => {
+    setDipilih(idDetail);
+    aktif.muatUlang();
+    riwayat.muatUlang();
+  };
+
+  return (
+    <>
+      <Status sumber={aktif}>
+        {(d) => (
+          <>
+            {!idDetail && (
+              <Kartu judul="Sesi aktif">
+                <p className="dsn-redup">Belum ada sesi dibuka. Buka sesi dari jadwal hari ini di Dashboard.</p>
+              </Kartu>
+            )}
+            {d.sesi_aktif.length > 1 && (
+              <div className="dsn-aksi">
+                {d.sesi_aktif.map((s) => (
+                  <button type="button" key={s.id} className="dsn-btn sekunder" aria-pressed={idDetail === s.id} onClick={() => setDipilih(s.id)}>
+                    {s.kelas}
+                  </button>
+                ))}
+              </div>
+            )}
+          </>
+        )}
+      </Status>
+
+      {idDetail && <DetailSesi key={idDetail} id={idDetail} onDitutup={setelahDitutup} />}
+
+      <Kartu judul="Riwayat sesi">
+        <div className="dsn-filter">
+          <Pilihan label="Kelas" value={classId} onChange={setClassId}>
+            <option value="">Semua kelas</option>
+            {kelas.data?.map((k) => <option key={k.id} value={k.id}>{namaKelas(k)}</option>)}
+          </Pilihan>
+          <Isian label="Tanggal" type="date" value={tgl} onChange={(e) => setTgl(e.target.value)} />
+        </div>
+        <Status sumber={riwayat}>
+          {(sesi) => (
+            <Tabel
+              baris={sesi}
+              kosong="Tidak ada sesi untuk filter ini."
+              kolom={[
+                { judul: "Tanggal", isi: (s) => tanggal(s.mulai) },
+                { judul: "Kelas", isi: (s) => s.kelas },
+                { judul: "Hadir", isi: (s) => `${s.hadir}/${s.total}` },
+                { judul: "Aksi", isi: (s) => <button type="button" className="dsn-btn sekunder" onClick={() => setDipilih(s.id)}>Lihat detail</button> },
+              ]}
+            />
+          )}
+        </Status>
+      </Kartu>
+    </>
+  );
+}
