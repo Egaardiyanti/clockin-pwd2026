@@ -1,7 +1,5 @@
 import { useState } from "react";
-import { Outlet, useLocation, useNavigate } from "react-router-dom";
-import Navbar from "../../components/Navbar";
-import Sidebar from "../../components/Sidebar";
+import { NavLink, Outlet, useLocation, useNavigate } from "react-router-dom";
 import { getUser, logout } from "../../services/authService";
 import "./lecturer.css";
 
@@ -27,14 +25,31 @@ export default function Layout() {
 
   return (
     <div className="dsn">
-      <Sidebar menu={menu} terbuka={terbuka} onTutup={() => setTerbuka(false)} />
+      {terbuka && (
+        <button type="button" className="dsn-tirai" aria-label="Tutup menu" onClick={() => setTerbuka(false)} />
+      )}
+      <aside className={`dsn-sidebar${terbuka ? " buka" : ""}`}>
+        <p className="dsn-merek">ClockIn</p>
+        <nav>
+          {menu.map((m) => (
+            <NavLink key={m.to} to={m.to} end={m.end} onClick={() => setTerbuka(false)}>
+              {m.label}
+            </NavLink>
+          ))}
+        </nav>
+      </aside>
+
       <div className="dsn-isi">
-        <Navbar
-          judul={menu.find((m) => m.to === pathname)?.label ?? "Dosen"}
-          keterangan={`${user?.nama ?? ""}${user?.nidn ? ` · NIDN ${user.nidn}` : ""}`}
-          onMenu={() => setTerbuka(true)}
-          onKeluar={keluar}
-        />
+        <header className="dsn-header">
+          <button type="button" className="dsn-btn sekunder dsn-menu" onClick={() => setTerbuka(true)}>
+            Menu
+          </button>
+          <div className="dsn-judul">
+            <h1>{menu.find((m) => m.to === pathname)?.label ?? "Dosen"}</h1>
+            <p>{user?.nama}{user?.nidn ? ` · NIDN ${user.nidn}` : ""}</p>
+          </div>
+          <button type="button" className="dsn-btn" onClick={keluar}>Keluar</button>
+        </header>
         <main>
           <Outlet />
         </main>
