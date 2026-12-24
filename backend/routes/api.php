@@ -11,17 +11,13 @@ use App\Http\Controllers\Api\ScheduleController;
 use App\Http\Controllers\Api\AttendanceSessionController;
 use App\Http\Controllers\Api\AttendanceController;
 use App\Http\Controllers\Api\ActivityLogController;
-use App\Models\User;
-use App\Models\Course;
-use App\Models\ClassModel;
-use App\Models\ClassRoom;
-use App\Models\Schedule;
-use App\Models\Attendance;
-use App\Models\AttendanceSession;
-use App\Models\ActivityLog;
-// LOGIN
+
+// AUTHENTICATION
+
+// Login tidak membutuhkan token
 Route::post('/login', [AuthController::class, 'login']);
 
+// Semua route berikut membutuhkan autentikasi JWT
 Route::middleware('auth:api')->group(function () {
 
     // AUTHENTICATION
@@ -30,6 +26,7 @@ Route::middleware('auth:api')->group(function () {
 
     // RBAC ADMIN
     Route::middleware('role:admin')->group(function () {
+
         Route::get('/admin/dashboard', function () {
             return response()->json([
                 'success' => true,
@@ -39,10 +36,10 @@ Route::middleware('auth:api')->group(function () {
 
         // CRUD COURSES
         Route::apiResource('/courses', CourseController::class);
-        
+
         // CRUD USERS
         Route::apiResource('/users', UserController::class);
-        
+
         // CRUD LOCATIONS
         Route::apiResource('/locations', LocationController::class);
 
@@ -50,10 +47,10 @@ Route::middleware('auth:api')->group(function () {
         Route::apiResource('/classes', ClassController::class);
 
         // CRUD CLASS MEMBERS
-        Route::apiResource('/class-members', ClassMemberController::class); 
+        Route::apiResource('/class-members', ClassMemberController::class);
 
         // CRUD SCHEDULES
-        Route::apiResource('/schedules', ScheduleController::class);    
+        Route::apiResource('/schedules', ScheduleController::class);
 
         // CRUD ATTENDANCE SESSIONS
         Route::apiResource('/attendance-sessions', AttendanceSessionController::class);
@@ -67,16 +64,31 @@ Route::middleware('auth:api')->group(function () {
 
     // RBAC DOSEN
     Route::middleware('role:dosen')->group(function () {
+
+        // Dashboard Dosen
         Route::get('/dosen/dashboard', function () {
             return response()->json([
                 'success' => true,
                 'message' => 'Selamat datang Dosen ClockIn!'
             ]);
         });
+
+        // Membuka sesi presensi
+        Route::post(
+            '/dosen/attendance-sessions/open',
+            [AttendanceSessionController::class, 'open']
+        );
+
+        // Menutup sesi presensi
+        Route::patch(
+            '/dosen/attendance-sessions/{attendanceSession}/close',
+            [AttendanceSessionController::class, 'close']
+        );
     });
 
     // RBAC MAHASISWA
     Route::middleware('role:mahasiswa')->group(function () {
+
         Route::get('/mahasiswa/dashboard', function () {
             return response()->json([
                 'success' => true,
