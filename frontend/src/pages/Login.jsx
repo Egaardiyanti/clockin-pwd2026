@@ -6,13 +6,13 @@ import { homeByRole } from "../components/ProtectedRoute";
 /* =========================================================
    Login ClockIn – Universitas Ahmad Dahlan
    Aset yang dibutuhkan di folder public/:
-   - gedung-uad.jpg  (foto gedung, sudah disediakan)
+- gedung-uad.jpg  (foto gedung, sudah disediakan)
    Font (opsional tapi disarankan):  npm i @fontsource/inter @fontsource/poppins
    ========================================================= */
 
 const FONT = "'Inter', system-ui, sans-serif";
 const FONT_LOGO = "'Poppins', 'Inter', system-ui, sans-serif";
-const PAGE_BG = "#FFF8F2";
+const PAGE_BG = "#F2F7FF";
 
 /* ---------- Ikon ---------- */
 const line = {
@@ -57,7 +57,7 @@ const InfoIcon = () => (
 );
 
 const GroupClockIcon = () => (
-  <svg viewBox="0 0 64 56" className="h-12 w-14 text-orange-500 lg:h-[4.4rem] lg:w-20" aria-hidden="true">
+  <svg viewBox="0 0 64 56" className="h-12 w-14 text-blue-600 lg:h-[4.4rem] lg:w-20" aria-hidden="true">
     <g fill="currentColor">
       <circle cx="30" cy="9" r="8" />
       <path d="M15 38c0-9 6-14 15-14s15 5 15 14v2H15z" />
@@ -65,7 +65,7 @@ const GroupClockIcon = () => (
       <path d="M0 38c0-6 4-10 11-10 2 0 3.5.3 5 1-3 3-4.5 6-4.5 10H0z" />
       <circle cx="50" cy="19" r="5.5" />
     </g>
-    <circle cx="49" cy="40" r="13" fill="#F97316" stroke="#FFF8F2" strokeWidth="2.5" />
+    <circle cx="49" cy="40" r="13" fill="#2563EB" stroke="#F2F7FF" strokeWidth="2.5" />
     <path d="M49 33v8l5 3" stroke="#fff" strokeWidth="2.5" fill="none" strokeLinecap="round" strokeLinejoin="round" />
   </svg>
 );
@@ -75,7 +75,7 @@ const GroupClockIcon = () => (
 function UadLogo() {
   return (
     <div className="flex items-center gap-3">
-      <span className="text-4xl font-medium leading-none tracking-tight text-orange-500 lg:text-[3.4vw]">UAD</span>
+      <span className="text-4xl font-medium leading-none tracking-tight text-blue-600 lg:text-[3.4vw]">UAD</span>
       <span className="h-8 w-px bg-slate-400/70 lg:h-[2.6vw]" />
       <span className="text-[13px] font-semibold leading-tight text-slate-700 lg:text-[1.05vw]">
         Universitas
@@ -99,13 +99,13 @@ function ClockInLogo() {
         className="absolute"
         style={{ left: "0.45em", top: "0.12em", width: "1.7em", height: "0.9em", overflow: "visible" }}
         fill="none"
-        stroke="#F97316"
+        stroke="#2563EB"
         strokeLinecap="round"
       >
         <path d="M17.4 61.9A70 70 0 0 1 152.6 61.9" strokeWidth="7" />
         <path d="M85 80V38M85 80L122 63" strokeWidth="6" />
       </svg>
-      Clock<span className="italic text-orange-500">In</span>
+      Clock<span className="italic text-blue-600">In</span>
     </h2>
   );
 }
@@ -115,21 +115,21 @@ function Tagline() {
     <p className="text-[15px] italic leading-snug text-slate-800 sm:text-lg lg:text-[1.35vw]">
       Hadir tepat waktu,
       <br />
-      untuk masa depan yang <span className="text-orange-500">lebih baik.</span>
+      untuk masa depan yang <span className="text-blue-600">lebih baik.</span>
     </p>
   );
 }
 
 /* ---------- Latar ---------- */
-const gradOrange = (id) => (
+const gradBlue = (id) => (
   <linearGradient id={id} x1="0" y1="0" x2="1" y2="1">
-    <stop offset="0" stopColor="#FF8F26" />
-    <stop offset="1" stopColor="#F2650A" />
+    <stop offset="0" stopColor="#3B82F6" />
+    <stop offset="1" stopColor="#1D4ED8" />
   </linearGradient>
 );
 
 function Background() {
-  const arc = { fill: "none", stroke: "#F8B88A", strokeWidth: 1.5 };
+  const arc = { fill: "none", stroke: "#93C5FD", strokeWidth: 1.5 };
   return (
     <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
       {/* ===== DESKTOP ===== */}
@@ -149,7 +149,7 @@ function Background() {
         {/* motif batik kanan */}
         <svg className="absolute right-0" style={{ top: "26%", width: "11.5%" }} viewBox="0 0 192 380">
           {[0, 1, 2, 3].map((k) => (
-            <g key={k} fill="#FFEBDC" fillOpacity=".45" stroke="#FBD7BB" strokeWidth="1.5">
+            <g key={k} fill="#DBEAFE" fillOpacity=".45" stroke="#BFDBFE" strokeWidth="1.5">
               <circle cx="190" cy={50 + k * 100} r="62" />
               <circle cx="128" cy={100 + k * 100} r="62" />
             </g>
@@ -159,7 +159,7 @@ function Background() {
         {/* bentuk atas */}
         <svg className="absolute top-0" style={{ left: "33.5%", width: "52.6%" }} viewBox="560 0 880 260">
           <defs>
-            {gradOrange("gTop")}
+            {gradBlue("gTop")}
             <clipPath id="clipTop">
               <path d="M650 0C690 92 770 152 870 172C968 150 1075 80 1135 0Z" />
             </clipPath>
@@ -167,22 +167,22 @@ function Background() {
           <path d="M580 0C610 120 750 215 940 245" {...arc} />
           <path d="M1425 0C1405 85 1330 145 1235 188" {...arc} />
           <path d="M650 0C690 92 770 152 870 172C968 150 1075 80 1135 0Z" fill="url(#gTop)" />
-          <ellipse cx="770" cy="20" rx="120" ry="95" fill="#FFB466" fillOpacity=".55" clipPath="url(#clipTop)" />
+          <ellipse cx="770" cy="20" rx="120" ry="95" fill="#93C5FD" fillOpacity=".55" clipPath="url(#clipTop)" />
         </svg>
 
         {/* bentuk kiri bawah */}
         <svg className="absolute bottom-0 left-0" style={{ width: "21.5%" }} viewBox="0 720 360 221">
-          <defs>{gradOrange("gBL")}</defs>
+          <defs>{gradBlue("gBL")}</defs>
           <path d="M0 730C120 742 285 845 340 941H0Z" fill="url(#gBL)" />
-          <path d="M0 800C70 815 150 860 205 941H0Z" fill="#E55A00" fillOpacity=".55" />
+          <path d="M0 800C70 815 150 860 205 941H0Z" fill="#1E40AF" fillOpacity=".55" />
         </svg>
 
         {/* bentuk kanan bawah */}
         <svg className="absolute bottom-0 right-0" style={{ width: "29.4%" }} viewBox="1180 620 492 321">
-          <defs>{gradOrange("gBR")}</defs>
-          <circle cx="1400" cy="975" r="190" fill="#FFE8D6" fillOpacity=".75" />
+          <defs>{gradBlue("gBR")}</defs>
+          <circle cx="1400" cy="975" r="190" fill="#DBEAFE" fillOpacity=".75" />
           <path d="M1195 941C1235 868 1340 825 1470 822C1550 822 1620 840 1672 872" {...arc} />
-          <path d="M1505 638C1580 642 1640 665 1672 690" fill="none" stroke="#F9A25F" strokeWidth="2" />
+          <path d="M1505 638C1580 642 1640 665 1672 690" fill="none" stroke="#60A5FA" strokeWidth="2" />
           <path d="M1505 676C1590 682 1648 702 1672 720V941H1610C1606 840 1570 738 1505 702Z" fill="url(#gBR)" />
         </svg>
       </div>
@@ -203,22 +203,22 @@ function Background() {
 
         <svg className="absolute right-0 top-0 w-full" viewBox="0 0 852 300">
           <defs>
-            {gradOrange("gMT")}
+            {gradBlue("gMT")}
             <clipPath id="clipMT">
               <path d="M430 0H852V270C780 232 650 205 565 112C520 68 470 28 430 0Z" />
             </clipPath>
           </defs>
           <path d="M370 0C400 120 520 205 700 242C770 257 820 272 852 292" {...arc} />
           <path d="M430 0H852V270C780 232 650 205 565 112C520 68 470 28 430 0Z" fill="url(#gMT)" />
-          <circle cx="770" cy="150" r="125" fill="#FFA24A" fillOpacity=".5" clipPath="url(#clipMT)" />
+          <circle cx="770" cy="150" r="125" fill="#60A5FA" fillOpacity=".5" clipPath="url(#clipMT)" />
         </svg>
 
         <svg className="absolute bottom-0 left-0 w-full" viewBox="0 1560 852 286">
-          <defs>{gradOrange("gMB")}</defs>
-          <path d="M0 1578C130 1572 260 1630 420 1720V1846H0Z" fill="#FFEBDC" />
+          <defs>{gradBlue("gMB")}</defs>
+          <path d="M0 1578C130 1572 260 1630 420 1720V1846H0Z" fill="#DBEAFE" />
           <path d="M300 1846C480 1770 680 1650 852 1620" {...arc} />
           <path d="M852 1640C770 1650 650 1725 565 1846H852Z" fill="url(#gMB)" />
-          <path d="M852 1735C800 1750 745 1795 712 1846H852Z" fill="#E55A00" fillOpacity=".5" />
+          <path d="M852 1735C800 1750 745 1795 712 1846H852Z" fill="#1E40AF" fillOpacity=".5" />
         </svg>
       </div>
     </div>
@@ -250,7 +250,7 @@ export default function Login() {
 
   const field =
     "flex items-center gap-3 rounded-full border border-slate-200 bg-white/70 px-5 py-3 text-slate-700 " +
-    "focus-within:border-orange-500 focus-within:ring-2 focus-within:ring-orange-500/25 lg:gap-4 lg:px-6 lg:py-[1.05rem]";
+    "focus-within:border-blue-600 focus-within:ring-2 focus-within:ring-blue-500/25 lg:gap-4 lg:px-6 lg:py-[1.05rem]";
   const input =
     "w-full bg-transparent text-[15px] text-slate-800 placeholder:text-slate-400 focus:outline-none lg:text-lg";
 
@@ -263,7 +263,7 @@ export default function Login() {
         <header className="flex items-start justify-between">
           <UadLogo />
           <div className="hidden items-center gap-3 lg:flex">
-            <span className="text-[2.3vw] font-medium leading-none text-orange-500">UAD</span>
+            <span className="text-[2.3vw] font-medium leading-none text-blue-600">UAD</span>
             <span className="h-[1.8vw] w-px bg-slate-400/70" />
             <span className="text-[max(11px,0.85vw)] font-semibold leading-tight text-slate-700">
               Pertama
@@ -277,7 +277,7 @@ export default function Login() {
           {/* Brand */}
           <section className="mt-3 lg:ml-[14%] lg:mt-0 xl:ml-[18%]">
             {/* titik-titik dekorasi (HP) */}
-            <svg viewBox="0 0 45 50" className="mb-5 h-12 w-11 lg:hidden" aria-hidden="true" fill="#F9A86A" fillOpacity=".85">
+            <svg viewBox="0 0 45 50" className="mb-5 h-12 w-11 lg:hidden" aria-hidden="true" fill="#60A5FA" fillOpacity=".85">
               {[0, 1, 2, 3].map((c) =>
                 [0, 1, 2, 3].map((r) => <circle key={c + "-" + r} cx={3 + c * 13} cy={3 + r * 14} r="3" />)
               )}
@@ -288,7 +288,7 @@ export default function Login() {
               <br />
               Universitas Ahmad Dahlan
             </p>
-            <div className="mt-6 hidden h-[5px] w-[4.5vw] rounded-full bg-orange-500 lg:block" />
+            <div className="mt-6 hidden h-[5px] w-[4.5vw] rounded-full bg-blue-600 lg:block" />
             <div className="mt-9 hidden lg:block">
               <Tagline />
             </div>
@@ -299,9 +299,9 @@ export default function Login() {
             <div
               className="rounded-[2rem] px-6 py-7 sm:px-10 lg:px-[10%] lg:py-[8%]"
               style={{
-                background: "rgba(255,253,251,0.92)",
+                background: "rgba(255,255,255,0.92)",
                 border: "1px solid rgba(255,255,255,0.95)",
-                boxShadow: "0 30px 80px -25px rgba(249,115,22,0.40)",
+                boxShadow: "0 30px 80px -25px rgba(37,99,235,0.35)",
               }}
             >
               <div className="flex flex-col items-center text-center">
@@ -341,7 +341,7 @@ export default function Login() {
                     type="button"
                     onClick={() => setShowPassword((v) => !v)}
                     aria-label={showPassword ? "Sembunyikan password" : "Tampilkan password"}
-                    className="rounded-full p-0.5 text-slate-600 hover:text-orange-600 focus:outline-none focus-visible:ring-2 focus-visible:ring-orange-500"
+                    className="rounded-full p-0.5 text-slate-600 hover:text-blue-600 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
                   >
                     <EyeIcon off={!showPassword} />
                   </button>
@@ -356,8 +356,8 @@ export default function Login() {
                 <button
                   type="submit"
                   disabled={loading}
-                  className="flex w-full items-center justify-center gap-2 rounded-full py-3 text-base font-semibold text-white shadow-lg shadow-orange-500/30 transition hover:brightness-105 focus:outline-none focus-visible:ring-2 focus-visible:ring-orange-600 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60 lg:py-[1.1rem] lg:text-xl"
-                  style={{ background: "linear-gradient(90deg,#FF7A0F,#F76B00)" }}
+                  className="flex w-full items-center justify-center gap-2 rounded-full py-3 text-base font-semibold text-white shadow-lg shadow-blue-600/30 transition hover:brightness-105 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60 lg:py-[1.1rem] lg:text-xl"
+                  style={{ background: "linear-gradient(90deg,#2563EB,#1D4ED8)" }}
                 >
                   {loading ? (
                     "Memproses..."
@@ -386,7 +386,7 @@ export default function Login() {
         {/* Tagline (HP) */}
         <div className="mt-8 lg:hidden">
           <Tagline />
-          <div className="mt-3 h-[4px] w-12 rounded-full bg-orange-500" />
+          <div className="mt-3 h-[4px] w-12 rounded-full bg-blue-600" />
         </div>
       </div>
     </div>
