@@ -1,9 +1,25 @@
-import { Routes, Route, Navigate } from "react-router-dom";
+import { Routes, Route, Navigate, Outlet } from "react-router-dom";
 import Login from "./pages/Login";
 import AdminDashboard from "./pages/admin/Dashboard/Dashboard";
 import LecturerDashboard from "./pages/lecturer/Dashboard";
 import StudentDashboard from "./pages/student/Dashboard";
+import Schedule from "./pages/student/Schedule";
+import AttendanceView from "./pages/student/AttendanceView";
+import HistoryView from "./pages/student/HistoryView";
+import Courses from "./pages/student/Courses";
+import CourseDetail from "./pages/student/CourseDetail";
+import Profile from "./pages/student/Profile";
 import ProtectedRoute from "./components/ProtectedRoute";
+import Sidebar from "./components/Sidebar";
+
+function StudentLayout() {
+  return (
+    <div className="student-layout">
+      <Sidebar />
+      <Outlet />
+    </div>
+  );
+}
 
 export default function App() {
   return (
