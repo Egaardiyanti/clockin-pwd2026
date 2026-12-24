@@ -67,14 +67,9 @@ Route::middleware('auth:api')->group(function () {
 
     // RBAC DOSEN
     Route::middleware('role:dosen')->group(function () {
-        Route::get('/dosen/dashboard', function () {
-            return response()->json([
-                'success' => true,
-                'message' => 'Selamat datang Dosen ClockIn!'
-            ]);
-        });
+        Route::get('/dosen/dashboard', [\App\Http\Controllers\Api\DosenDashboardController::class, 'index']);
     });
-
+    
     // RBAC MAHASISWA
     Route::middleware('role:mahasiswa')->group(function () {
         Route::get('/mahasiswa/dashboard', function () {
