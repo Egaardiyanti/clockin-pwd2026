@@ -1,0 +1,58 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+
+class AttendanceSession extends Model
+{
+    protected $fillable = [
+        'class_id',
+        'schedule_id',
+        'lecturer_id',
+        'location_id',
+        'start_time',
+        'end_time',
+        'status',
+    ];
+
+    protected function casts(): array
+    {
+        return [
+            'start_time' => 'datetime',
+            'end_time' => 'datetime',
+        ];
+    }
+
+    // Relasi ke tabel classes
+    public function classRoom(): BelongsTo
+    {
+        return $this->belongsTo(ClassRoom::class, 'class_id');
+    }
+
+    // Relasi ke tabel schedules
+    public function schedule(): BelongsTo
+    {
+        return $this->belongsTo(Schedule::class, 'schedule_id');
+    }
+
+    // Relasi ke tabel users sebagai dosen
+    public function lecturer(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'lecturer_id');
+    }
+
+    // Relasi ke tabel locations
+    public function location(): BelongsTo
+    {
+        return $this->belongsTo(Location::class, 'location_id');
+    }
+
+    // Relasi ke tabel attendances
+    public function attendances(): HasMany
+    {
+        return $this->hasMany(Attendance::class, 'session_id');
+    }
+}
