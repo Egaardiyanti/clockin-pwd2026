@@ -10,71 +10,173 @@ use App\Models\Course;
 use App\Models\Location;
 use App\Models\Schedule;
 use App\Models\User;
+use Carbon\Carbon;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\DB;
 
-// Data contoh untuk uji coba dashboard dosen (khusus lokal)
+// Data contoh bagian dosen (khusus lokal). Aman dijalankan berulang.
 class DosenDemoSeeder extends Seeder
 {
+    // Nama, NIDN, dan koordinat di bawah hanya contoh, silakan diganti
+    private const DOSEN = [
+        // kunci => [email, password, nama, nidn, kode MK, nama MK]
+        'pwd' => ['pwd@gmail.com', 'pwd123', 'Dosen Pemrograman Web Dinamis', 'DEMO-D01', 'DEMO-PWD', 'Pemrograman Web Dinamis'],
+        'bda' => ['bda@gmail.com', 'bda123', 'Dosen Basis Data', 'DEMO-D02', 'DEMO-BDA', 'Basis Data'],
+        'alpro' => ['alpro@gmail.com', 'alpro123', 'Dosen Algoritma Pemrograman', 'DEMO-D03', 'DEMO-ALPRO', 'Algoritma Pemrograman'],
+        'jarkom' => ['jarkom@gmail.com', 'jarkom123', 'Dosen Jaringan Komputer', 'DEMO-D04', 'DEMO-JARKOM', 'Jaringan Komputer'],
+        'rpl' => ['rpl@gmail.com', 'rpl123', 'Dosen Rekayasa Perangkat Lunak', 'DEMO-D05', 'DEMO-RPL', 'Rekayasa Perangkat Lunak'],
+    ];
+
+    private const LOKASI = [
+        'Gedung A' => [-7.8332, 110.3831],
+        'Gedung B' => [-7.8336, 110.3836],
+    ];
+
+    private const JADWAL = [
+        // hari, mulai, selesai, matkul, kelas, ruangan, lokasi
+        ['Senin', '08:00', '10:00', 'pwd', 'TI-3A', 'R.201', 'Gedung B'],
+        ['Senin', '10:00', '12:00', 'bda', 'TI-3B', 'R.105', 'Gedung A'],
+        ['Selasa', '08:00', '10:00', 'alpro', 'TI-3A', 'R.101', 'Gedung A'],
+        ['Selasa', '10:00', '12:00', 'jarkom', 'TI-3B', 'Lab Jaringan', 'Gedung B'],
+        ['Rabu', '08:00', '10:00', 'rpl', 'TI-3A', 'R.102', 'Gedung A'],
+        ['Rabu', '13:00', '15:00', 'pwd', 'TI-3B', 'R.201', 'Gedung B'],
+        ['Kamis', '08:00', '10:00', 'bda', 'TI-3A', 'R.105', 'Gedung A'],
+        ['Kamis', '10:00', '12:00', 'alpro', 'TI-3B', 'R.101', 'Gedung A'],
+        ['Jumat', '08:00', '10:00', 'jarkom', 'TI-3A', 'Lab Jaringan', 'Gedung B'],
+        ['Jumat', '13:00', '15:00', 'rpl', 'TI-3B', 'R.102', 'Gedung A'],
+    ];
+
+    private const MAHASISWA = [
+        'TI-3A' => ['Andi', 'Budi', 'Siti', 'Dewi', 'Eko', 'Fajar'],
+        'TI-3B' => ['Gita', 'Hadi', 'Indah', 'Joko', 'Kartika', 'Lukman'],
+    ];
+
+    // Data demo versi sebelumnya yang dibersihkan
+    private const EMAIL_LAMA = [
+        'dosen@clockin.com', 'dosendatmin@gmail.com', 'dosenpwd@gmail.com',
+        'dosenrpl@gmail.com', 'dosenimk@gmail.com', 'dosengrafkom@gmail.com',
+    ];
+
+    // Pola hadir 8 pertemuan (1 = hadir), satu baris per mahasiswa
+    private const POLA = [
+        '11111101', '11111111', '11010101', '11111111', '11101111', '10111011',
+    ];
+
+    private const HARI = [
+        'Senin' => Carbon::MONDAY, 'Selasa' => Carbon::TUESDAY, 'Rabu' => Carbon::WEDNESDAY,
+        'Kamis' => Carbon::THURSDAY, 'Jumat' => Carbon::FRIDAY,
+    ];
+
     public function run(): void
     {
-        // Password otomatis di-hash oleh model User
-        $dosen = User::firstOrCreate(['email' => 'dosen@clockin.com'], [
-            'nama' => 'Dosen Contoh', 'nidn' => 'DEMO-D01',
-            'password' => 'password_dosen', 'role' => 'dosen', 'status' => true,
-        ]);
+        DB::transaction(function () {
+            $this->bersihkanDataLama();
+            $this->isi();
+        });
+    }
 
-        $students = collect(range(1, 5))->map(fn ($i) => User::firstOrCreate(
-            ['email' => "mhs$i@clockin.com"],
-            [
-                'nama' => "Mahasiswa Contoh $i", 'nim' => "DEMO-M0$i",
-                'password' => 'password_mhs', 'role' => 'mahasiswa', 'status' => true,
-            ]
-        ));
+    private function bersihkanDataLama(): void
+    {
+        // Kelas, jadwal, sesi, dan presensi milik akun ini ikut terhapus (cascade)
+        User::whereIn('email', self::EMAIL_LAMA)->where('nidn', 'like', 'DEMO-%')->delete();
 
-        $course = Course::firstOrCreate(['kode_mata_kuliah' => 'DEMO-PWD'], [
-            'nama_mata_kuliah' => 'Pemrograman Web Dinamis', 'sks' => 3,
-        ]);
+        Course::whereIn('kode_mata_kuliah', ['DEMO-DM', 'DEMO-IMK', 'DEMO-GK'])
+            ->whereNotIn('id', ClassRoom::select('course_id'))
+            ->delete();
 
-        $location = Location::firstOrCreate(['nama_lokasi' => 'Lokasi Contoh'], [
-            'latitude' => -7.8332, 'longitude' => 110.3831, 'radius' => 100,
-        ]);
+        Location::where('nama_lokasi', 'Lokasi Contoh')
+            ->whereNotIn('id', Schedule::select('location_id'))
+            ->whereNotIn('id', AttendanceSession::select('location_id'))
+            ->delete();
+    }
 
-        $class = ClassRoom::firstOrCreate(
-            ['course_id' => $course->id, 'lecturer_id' => $dosen->id, 'nama_kelas' => 'A']
-        );
-
-        foreach ($students as $student) {
-            ClassMember::firstOrCreate(['class_id' => $class->id, 'student_id' => $student->id]);
+    private function isi(): void
+    {
+        $dosen = [];
+        $course = [];
+        foreach (self::DOSEN as $kunci => [$email, $password, $nama, $nidn, $kode, $mk]) {
+            // Password otomatis di-hash oleh cast 'hashed' pada model User
+            $dosen[$kunci] = User::updateOrCreate(['email' => $email], [
+                'nama' => $nama, 'nidn' => $nidn, 'password' => $password,
+                'role' => 'dosen', 'status' => true,
+            ]);
+            $course[$kunci] = Course::firstOrCreate(
+                ['kode_mata_kuliah' => $kode],
+                ['nama_mata_kuliah' => $mk, 'sks' => 3]
+            );
         }
 
-        // Jadwal dibuat untuk hari saat seeder dijalankan
-        $hari = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'][now()->dayOfWeek];
-        $schedule = Schedule::firstOrCreate(['class_id' => $class->id], [
-            'location_id' => $location->id, 'hari' => $hari,
-            'jam_mulai' => '08:00', 'jam_selesai' => '10:30', 'ruangan' => 'Lab 1',
-        ]);
+        $lokasi = [];
+        foreach (self::LOKASI as $nama => [$lat, $lng]) {
+            $lokasi[$nama] = Location::firstOrCreate(
+                ['nama_lokasi' => $nama],
+                ['latitude' => $lat, 'longitude' => $lng, 'radius' => 100]
+            );
+        }
 
-        // 4 pertemuan yang sudah ditutup: hadir 5, 4, 4, dan 3 orang
-        if (AttendanceSession::where('class_id', $class->id)->exists()) {
+        $mahasiswa = [];
+        $nomor = 0;
+        foreach (self::MAHASISWA as $kelas => $daftar) {
+            foreach ($daftar as $nama) {
+                $nomor++;
+                // mhs1@clockin.com dst. dipertahankan agar login mahasiswa lama tetap bisa
+                $mahasiswa[$kelas][] = User::firstOrCreate(['email' => "mhs$nomor@clockin.com"], [
+                    'nama' => $nama, 'nim' => sprintf('DEMO-M%02d', $nomor),
+                    'password' => 'password_mhs', 'role' => 'mahasiswa', 'status' => true,
+                ]);
+            }
+        }
+
+        foreach (self::JADWAL as [$hari, $mulai, $selesai, $mk, $namaKelas, $ruangan, $gedung]) {
+            $kelas = ClassRoom::firstOrCreate([
+                'course_id' => $course[$mk]->id,
+                'lecturer_id' => $dosen[$mk]->id,
+                'nama_kelas' => $namaKelas,
+            ]);
+
+            foreach ($mahasiswa[$namaKelas] as $m) {
+                ClassMember::firstOrCreate(['class_id' => $kelas->id, 'student_id' => $m->id]);
+            }
+
+            $jadwal = Schedule::updateOrCreate(['class_id' => $kelas->id, 'hari' => $hari], [
+                'location_id' => $lokasi[$gedung]->id,
+                'jam_mulai' => $mulai, 'jam_selesai' => $selesai, 'ruangan' => $ruangan,
+            ]);
+
+            $this->buatRiwayat($jadwal, $kelas, $mahasiswa[$namaKelas]);
+        }
+    }
+
+    // 8 pertemuan sebelum hari ini. Hari ini dikosongkan supaya Buka Sesi bisa dicoba.
+    private function buatRiwayat(Schedule $jadwal, ClassRoom $kelas, array $mahasiswa): void
+    {
+        if (AttendanceSession::where('class_id', $kelas->id)->exists()) {
             return;
         }
 
-        foreach ([5, 4, 4, 3] as $index => $jumlahHadir) {
-            $start = now()->subWeeks(4 - $index)->setTime(8, 0);
-            $session = AttendanceSession::create([
-                'class_id' => $class->id, 'schedule_id' => $schedule->id,
-                'lecturer_id' => $dosen->id, 'location_id' => $location->id,
-                'start_time' => $start, 'end_time' => $start->copy()->addMinutes(150),
+        $terakhir = today()->previous(self::HARI[$jadwal->hari]);
+        $lokasi = Location::findOrFail($jadwal->location_id);
+
+        for ($i = 0; $i < 8; $i++) {
+            $mulai = $terakhir->copy()->subWeeks(7 - $i)->setTimeFromTimeString($jadwal->jam_mulai);
+            $sesi = AttendanceSession::create([
+                'class_id' => $kelas->id, 'schedule_id' => $jadwal->id,
+                'lecturer_id' => $kelas->lecturer_id, 'location_id' => $lokasi->id,
+                'start_time' => $mulai,
+                'end_time' => $mulai->copy()->setTimeFromTimeString($jadwal->jam_selesai),
                 'status' => 'ditutup',
             ]);
 
-            foreach ($students->take($jumlahHadir) as $student) {
+            foreach ($mahasiswa as $urutan => $m) {
+                if (self::POLA[$urutan][$i] !== '1') {
+                    continue;
+                }
                 Attendance::create([
-                    'session_id' => $session->id, 'student_id' => $student->id,
-                    'photo_path' => 'demo/tanpa-foto.jpg',
-                    'latitude' => $location->latitude, 'longitude' => $location->longitude,
-                    'accuracy_meter' => 10, 'distance_meter' => 5,
-                    'attendance_time' => $start->copy()->addMinutes(5), 'status' => 'hadir',
+                    'session_id' => $sesi->id, 'student_id' => $m->id,
+                    'photo_path' => 'demo/tanpa-foto.jpg', // sengaja tidak ada berkasnya
+                    'latitude' => $lokasi->latitude, 'longitude' => $lokasi->longitude,
+                    'accuracy_meter' => 8, 'distance_meter' => 12,
+                    'attendance_time' => $mulai->copy()->addMinutes(2 + $urutan), 'status' => 'hadir',
                 ]);
             }
         }

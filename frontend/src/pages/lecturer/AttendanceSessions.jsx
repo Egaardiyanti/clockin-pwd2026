@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { useSearchParams } from "react-router-dom";
 import { pesanError, tutupSesi } from "../../services/dosenService";
 import { jam, namaKelas, tanggal } from "./format";
 import { Isian, Kartu, Pilihan, Status, Tabel } from "./ui";
@@ -68,7 +69,10 @@ function DetailSesi({ id, onDitutup }) {
 export default function AttendanceSessions() {
   const [classId, setClassId] = useState("");
   const [tgl, setTgl] = useState("");
-  const [dipilih, setDipilih] = useState(null);
+  // Sesi yang dipilih disimpan di URL (?sesi=ID), jadi bisa dibuka langsung dari Dashboard
+  const [params, setParams] = useSearchParams();
+  const dipilih = Number(params.get("sesi")) || null;
+  const setDipilih = (id) => setParams({ sesi: id }, { replace: true });
 
   const kelas = useData("/classes");
   const aktif = useData("/dashboard");

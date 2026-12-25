@@ -11,12 +11,13 @@ export default function Dashboard() {
   const [proses, setProses] = useState(false);
   const [error, setError] = useState("");
 
+  const lihatSesi = (id) => navigate(`/lecturer/sesi?sesi=${id}`);
+
   const jalankan = async (aksi, lanjut) => {
     setProses(true);
     setError("");
     try {
-      await aksi();
-      lanjut();
+      lanjut(await aksi());
     } catch (e) {
       setError(pesanError(e));
     } finally {
@@ -36,18 +37,17 @@ export default function Dashboard() {
         <>
           {error && <p className="dsn-error" role="alert">{error}</p>}
 
-          <Kartu judul="Sesi aktif">
-            {d.sesi_aktif.length === 0 && <p className="dsn-redup">Belum ada sesi dibuka.</p>}
+          <Kartu judul="Hari ini">
             {d.sesi_aktif.map((s) => (
               <div key={s.id} className="dsn-aktif">
                 <div>
                   <strong>{s.kelas}</strong>
                   <p>
-                    {s.ruangan && `${s.ruangan} · `}Mulai {jam(s.mulai)} · {s.hadir} dari {s.total} hadir
+                    Sesi aktif sejak {tanggal(s.mulai)}, {jam(s.mulai)}. {s.hadir} dari {s.total} hadir.
                   </p>
                 </div>
                 <div className="dsn-aksi">
-                  <button type="button" className="dsn-btn sekunder" onClick={() => navigate("/lecturer/sesi")}>
+                  <button type="button" className="dsn-btn sekunder" onClick={() => lihatSesi(s.id)}>
                     Lihat daftar hadir
                   </button>
                   <button type="button" className="dsn-btn" disabled={proses} onClick={() => tutup(s.id)}>
@@ -56,39 +56,38 @@ export default function Dashboard() {
                 </div>
               </div>
             ))}
-          </Kartu>
-
-          <Kartu judul="Jadwal hari ini">
-            <Tabel
-              baris={d.jadwal_hari_ini}
-              kosong="Tidak ada jadwal hari ini."
-              kolom={[
-                { judul: "Kelas", isi: (j) => j.kelas },
-                { judul: "Jam", isi: (j) => `${j.jam_mulai} - ${j.jam_selesai}` },
-                { judul: "Ruangan", isi: (j) => j.ruangan },
-                {
-                  judul: "Aksi",
-                  isi: (j) =>
-                    j.status_sesi ? (
-                      <span className="dsn-redup">Sesi {j.status_sesi}</span>
-                    ) : (
-                      <button
-                        type="button"
-                        className="dsn-btn"
-                        disabled={proses}
-                        onClick={() => jalankan(() => bukaSesi(j.id), () => navigate("/lecturer/sesi"))}
-                      >
-                        Buka Sesi
-                      </button>
-                    ),
-                },
-              ]}
-            />
+            {/* Jadwal yang sesinya aktif sudah tampil di atas */}
+            {(d.sesi_aktif.length === 0 || d.jadwal_hari_ini.some((j) => j.status_sesi !== "aktif")) && (
+              <Tabel
+                baris={d.jadwal_hari_ini.filter((j) => j.status_sesi !== "aktif")}
+                kosong="Tidak ada jadwal hari ini."
+                kolom={[
+                  { judul: "Kelas", isi: (j) => j.kelas },
+                  { judul: "Jam", isi: (j) => `${j.jam_mulai} - ${j.jam_selesai}` },
+                  { judul: "Ruangan", isi: (j) => j.ruangan },
+                  {
+                    judul: "Aksi",
+                    isi: (j) =>
+                      j.status_sesi ? (
+                        <span className="dsn-redup">Sesi {j.status_sesi}</span>
+                      ) : (
+                        <button
+                          type="button"
+                          className="dsn-btn"
+                          disabled={proses}
+                          onClick={() => jalankan(() => bukaSesi(j.id), (sesi) => lihatSesi(sesi.id))}
+                        >
+                          Buka Sesi
+                        </button>
+                      ),
+                  },
+                ]}
+              />
+            )}
           </Kartu>
 
           <dl className="dsn-statistik">
             {[
-              ["Kelas", d.statistik.jumlah_kelas],
               ["Mahasiswa", d.statistik.jumlah_mahasiswa],
               ["Sesi terlaksana", d.statistik.sesi_terlaksana],
               ["Rata-rata kehadiran", persen(d.statistik.rata_kehadiran)],
@@ -100,33 +99,20 @@ export default function Dashboard() {
             ))}
           </dl>
 
-          <div className="dsn-dua">
-            <Kartu judul="Kehadiran di bawah 75%">
-              <Tabel
-                baris={d.perlu_perhatian}
-                kunci={(m) => `${m.nim}-${m.kelas}`}
-                kosong="Tidak ada mahasiswa di bawah 75%."
-                kolom={[
-                  { judul: "Nama", isi: (m) => m.nama },
-                  { judul: "NIM", isi: (m) => m.nim },
-                  { judul: "Kelas", isi: (m) => m.kelas },
-                  { judul: "Hadir", isi: (m) => `${m.hadir}/${m.total}` },
-                  { judul: "%", isi: (m) => persen(m.persentase) },
-                ]}
-              />
-            </Kartu>
-            <Kartu judul="Sesi terakhir">
-              <Tabel
-                baris={d.sesi_terakhir}
-                kosong="Belum ada sesi yang ditutup."
-                kolom={[
-                  { judul: "Tanggal", isi: (s) => tanggal(s.mulai) },
-                  { judul: "Kelas", isi: (s) => s.kelas },
-                  { judul: "Hadir", isi: (s) => `${s.hadir}/${s.total}` },
-                ]}
-              />
-            </Kartu>
-          </div>
+          <Kartu judul="Kehadiran di bawah 75%">
+            <Tabel
+              baris={d.perlu_perhatian}
+              kunci={(m) => `${m.nim}-${m.kelas}`}
+              kosong="Tidak ada mahasiswa di bawah 75%."
+              kolom={[
+                { judul: "Nama", isi: (m) => m.nama },
+                { judul: "NIM", isi: (m) => m.nim },
+                { judul: "Kelas", isi: (m) => m.kelas },
+                { judul: "Hadir", isi: (m) => `${m.hadir}/${m.total}` },
+                { judul: "Persentase", isi: (m) => persen(m.persentase) },
+              ]}
+            />
+          </Kartu>
         </>
       )}
     </Status>

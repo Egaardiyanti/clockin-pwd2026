@@ -1,4 +1,4 @@
-export const persen = (n) => (n === null || n === undefined ? "-" : `${n}%`);
+export const persen = (n) => (n === null || n === undefined ? "-" : `${n.toLocaleString("id-ID", { maximumFractionDigits: 1 })}%`);
 
 export const namaKelas = (k) => `${k.mata_kuliah} - ${k.nama_kelas}`;
 

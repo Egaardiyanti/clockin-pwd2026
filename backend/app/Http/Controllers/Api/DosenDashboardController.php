@@ -65,7 +65,7 @@ class DosenDashboardController extends Controller
                 'kelas' => $namaKelas($m->class_id),
                 'hadir' => $hadir,
                 'total' => $sesiKelas->count(),
-                'persentase' => $sesiKelas->count() ? round($hadir / $sesiKelas->count() * 100) : null,
+                'persentase' => $sesiKelas->count() ? round($hadir / $sesiKelas->count() * 100, 1) : null,
             ];
         });
 
@@ -80,7 +80,7 @@ class DosenDashboardController extends Controller
                     'jumlah_mahasiswa' => $members->unique('student_id')->count(),
                     'sesi_terlaksana' => $ditutup->count(),
                     'rata_kehadiran' => $totalSeharusnya
-                        ? round($kehadiran->sum('hadir') / $totalSeharusnya * 100) : null,
+                        ? round($kehadiran->sum('hadir') / $totalSeharusnya * 100, 1) : null,
                 ],
                 'sesi_aktif' => $sessions->where('status', 'aktif')->map($ringkasSesi)->values(),
                 'jadwal_hari_ini' => $jadwal,

@@ -30,11 +30,10 @@
 .dsn :focus-visible { outline: 3px solid #60a5fa; outline-offset: 2px; }
 .dsn-aksi { display: flex; flex-wrap: wrap; gap: .5rem; }
 .dsn-aktif { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: .75rem; }
-.dsn-statistik { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin: 0; }
+.dsn-statistik { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin: 0; }
 .dsn-statistik div { background: #fff; border-radius: 12px; padding: 1.25rem; }
 .dsn-statistik dt { color: var(--redup); font-size: .9rem; }
 .dsn-statistik dd { margin: 0; font-size: 1.8rem; font-weight: 700; }
-.dsn-dua { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr)); gap: 1rem; }
 .dsn-gulir { overflow-x: auto; }
 .dsn-tabel { width: 100%; border-collapse: collapse; text-align: left; font-size: .9rem; }
 .dsn-tabel th, .dsn-tabel td { padding: .65rem .75rem .65rem 0; border-bottom: 1px solid var(--muda); text-align: left; }
@@ -51,7 +50,7 @@
   .dsn-tirai { display: block; position: fixed; inset: 0; z-index: 15; background: #0b1f4b80; border-radius: 0; }
   .dsn-menu { display: block; }
   .dsn-isi { padding: 1rem; }
-  .dsn-statistik { grid-template-columns: repeat(2, 1fr); }
+  .dsn-statistik { grid-template-columns: 1fr; }
   .dsn-field { flex-basis: 100%; }
   .dsn-tabel thead { display: none; }
   .dsn-tabel, .dsn-tabel tbody, .dsn-tabel tr { display: block; }

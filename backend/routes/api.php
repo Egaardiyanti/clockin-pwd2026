@@ -68,6 +68,21 @@ Route::middleware('auth:api')->group(function () {
     // RBAC DOSEN
     Route::middleware('role:dosen')->group(function () {
         Route::get('/dosen/dashboard', [\App\Http\Controllers\Api\DosenDashboardController::class, 'index']);
+
+        Route::prefix('dosen')->group(function () {
+            $dosen = \App\Http\Controllers\Api\DosenController::class;
+            $sesi = \App\Http\Controllers\Api\DosenSessionController::class;
+
+            Route::get('/schedules', [$dosen, 'schedules']);
+            Route::get('/classes', [$dosen, 'classes']);
+            Route::get('/classes/{id}', [$dosen, 'classDetail'])->whereNumber('id');
+            Route::get('/reports/attendance', [$dosen, 'attendanceReport']);
+
+            Route::get('/attendance-sessions', [$sesi, 'index']);
+            Route::post('/attendance-sessions', [$sesi, 'store']);
+            Route::get('/attendance-sessions/{id}', [$sesi, 'show'])->whereNumber('id');
+            Route::patch('/attendance-sessions/{id}/close', [$sesi, 'close'])->whereNumber('id');
+        });
     });
     
     // RBAC MAHASISWA
