@@ -30,9 +30,16 @@ export default function Reports() {
       (!status || sesi.some((s) => Boolean(m.kehadiran[s.id]) === (status === "hadir")))
   );
 
+  // Nama file memakai mata kuliah dan kelas, bukan ID database
+  const kelasDipilih = kelas.data?.find((k) => String(k.id) === classId);
+  const namaFile = kelasDipilih
+    ? namaKelas(kelasDipilih).toLowerCase().replace(/[^a-z0-9]+/g, "-")
+    : classId;
+
+  // Judul kolom diawali "Sesi" agar Excel membacanya sebagai teks, bukan tanggal (########)
   const ekspor = () =>
-    unduhCsv(`rekap-presensi-kelas-${classId}.csv`, [
-      ["Nama", "NIM", ...sesi.map((s) => s.tanggal), "Persentase"],
+    unduhCsv(`rekap-presensi-${namaFile}.csv`, [
+      ["Nama", "NIM", ...sesi.map((s) => `Sesi ${tanggal(s.tanggal)}`), "Persentase"],
       ...tampil.map((m) => [m.nama, m.nim, ...sesi.map((s) => teks(m, s)), persen(m.persentase)]),
     ]);
 
@@ -60,6 +67,7 @@ export default function Reports() {
                   <option value="belum_hadir">Pernah belum hadir</option>
                 </Pilihan>
               </div>
+              <p className="dsn-redup">Persentase dihitung dari sesi tertutup pada rentang tanggal yang dipilih.</p>
               <button type="button" className="dsn-btn" disabled={!tampil.length} onClick={ekspor}>Ekspor CSV</button>
             </Kartu>
 
@@ -71,6 +79,7 @@ export default function Reports() {
                     kosong="Tidak ada data untuk filter ini."
                     kolom={[
                       { judul: "Nama", isi: (m) => m.nama },
+                      { judul: "NIM", isi: (m) => m.nim },
                       ...sesi.map((s) => ({
                         judul: tanggal(s.tanggal),
                         isi: (m) => <span className={m.kehadiran[s.id] ? "dsn-hadir" : "dsn-belum"}>{teks(m, s)}</span>,

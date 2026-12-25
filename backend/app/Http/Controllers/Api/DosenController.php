@@ -58,6 +58,8 @@ class DosenController extends Controller
             'id' => $kelas->id,
             'mata_kuliah' => $kelas->course->nama_mata_kuliah,
             'nama_kelas' => $kelas->nama_kelas,
+            'mode' => $kelas->mode,
+            'link_pertemuan' => $kelas->link_pertemuan,
             'mahasiswa' => $this->rekapMahasiswa($kelas->id, $sesi),
         ]);
     }
