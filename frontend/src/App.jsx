@@ -1,6 +1,6 @@
 import { Routes, Route, Navigate, Outlet } from "react-router-dom";
 import Login from "./pages/Login";
-import AdminDashboard from "./pages/admin/Dashboard";
+import AdminDashboard from "./pages/admin/Dashboard/Dashboard";
 import LecturerDashboard from "./pages/lecturer/Dashboard";
 import StudentDashboard from "./pages/student/Dashboard";
 import Schedule from "./pages/student/Schedule";
@@ -25,17 +25,30 @@ export default function App() {
   return (
     <Routes>
       <Route path="/login" element={<Login />} />
-      <Route path="/admin" element={<ProtectedRoute role="admin"><AdminDashboard /></ProtectedRoute>} />
-      <Route path="/lecturer" element={<ProtectedRoute role="dosen"><LecturerDashboard /></ProtectedRoute>} />
-      <Route path="/student" element={<ProtectedRoute role="mahasiswa"><StudentLayout /></ProtectedRoute>}>
-        <Route index element={<StudentDashboard />} />
-        <Route path="schedule" element={<Schedule />} />
-        <Route path="attendance" element={<AttendanceView />} />
-        <Route path="history" element={<HistoryView />} />
-        <Route path="courses" element={<Courses />} />
-        <Route path="courses/detail" element={<CourseDetail />} />
-        <Route path="profile" element={<Profile />} />
-      </Route>
+      <Route
+        path="/admin"
+        element={
+          <ProtectedRoute role="admin">
+            <AdminDashboard />
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/lecturer"
+        element={
+          <ProtectedRoute role="dosen">
+            <LecturerDashboard />
+          </ProtectedRoute>
+        }
+      />
+      <Route
+        path="/student"
+        element={
+          <ProtectedRoute role="mahasiswa">
+            <StudentDashboard />
+          </ProtectedRoute>
+        }
+      />
       <Route path="*" element={<Navigate to="/login" replace />} />
     </Routes>
   );
