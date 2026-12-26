@@ -1,0 +1,24 @@
+.sd .sd-row { display: flex; justify-content: space-between; gap: 12px; padding: 11px 4px; border-bottom: 1px solid #e5ecf8; font-size: 14px; }
+.sd-row span { color: #5b6b8c; }
+.sd .sd-btn { display: block; width: 100%; margin-top: 14px; padding: 12px; border: 0; border-radius: 8px; background: #0b55e0; color: #fff; font: 700 14px 'Plus Jakarta Sans', sans-serif; text-align: center; text-decoration: none; cursor: pointer; }
+.sd .sd-btn:disabled { background: #cbd5e1; color: #334155; cursor: not-allowed; }
+.sd .sd-tools { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; }
+.sd .sd-input { flex: 1; min-width: 180px; padding: 11px 16px; border: 1px solid #dde7f8; border-radius: 22px; background: #fff; color: #102a5c; font: 14px 'Plus Jakarta Sans', sans-serif; }
+.sd .sd-card .sd-input { background: #f4f8fe; border-radius: 8px; }
+.sd .sd-full { grid-column: 1 / -1; }
+.sd-grid.sd-three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.sd .sd-slot { margin-top: 10px; padding: 14px 16px; border: 1px solid #dde7f8; border-radius: 10px; background: #f4f8fe; }
+.sd-slot strong, .sd-slot small { display: block; }
+.sd .sd-photo { display: grid; place-items: center; align-content: center; gap: 10px; min-height: 220px; border: 2px dashed #60a5fa; border-radius: 10px; background: #eef4fd; color: #0b55e0; }
+.sd .sd-camera { background: #0a2668; border: 0; color: #fff; }
+.sd .sd-success { display: grid; place-content: center; justify-items: center; gap: 8px; min-height: 220px; border-radius: 10px; background: #dcf7e8; color: #0b6b3a; text-align: center; }
+.sd .sd-success b { font-size: 28px; }
+.sd .sd-danger { margin-top: 20px; background: #fff1f3; border-color: #fbb6c0; color: #a3132c; }
+.sd .sd-danger h2, .sd-danger .sd-head h2 .sd-icon { color: #a3132c; }
+.sd-scroll { overflow-x: auto; }
+.sd table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.sd th, .sd td { padding: 12px 10px; text-align: left; border-bottom: 1px solid #e5ecf8; }
+.sd th { background: #eef4fd; color: #102a5c; font-weight: 700; }
+.sd .sd-link { padding: 5px 14px; border: 0; border-radius: 6px; background: #0b55e0; color: #fff; font: 700 12.5px 'Plus Jakarta Sans', sans-serif; cursor: pointer; }
+@media (max-width: 1200px) { .sd-grid.sd-three { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 860px) { .sd-grid.sd-three { grid-template-columns: minmax(0, 1fr); } }

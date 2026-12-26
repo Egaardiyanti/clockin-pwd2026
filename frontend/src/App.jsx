@@ -1,6 +1,13 @@
 import { Routes, Route, Navigate, Outlet } from "react-router-dom";
 import Login from "./pages/Login";
+import AdminLayout from "./pages/admin/AdminLayout";
 import AdminDashboard from "./pages/admin/Dashboard/Dashboard";
+import AdminUsers from "./pages/admin/Users/Users";
+import AdminCourses from "./pages/admin/Courses/Courses";
+import AdminClasses from "./pages/admin/Classes/Classes";
+import AdminLocations from "./pages/admin/Locations/Locations";
+import AdminSchedules from "./pages/admin/Schedules/Schedules";
+import { AdminSessions, AdminAttendances, AdminLogs } from "./pages/admin/Monitoring";
 import LecturerDashboard from "./pages/lecturer/Dashboard";
 import StudentDashboard from "./pages/student/Dashboard";
 import Schedule from "./pages/student/Schedule";
@@ -31,7 +38,17 @@ export default function App() {
   return (
     <Routes>
       <Route path="/login" element={<Login />} />
-      <Route path="/admin" element={<ProtectedRoute role="admin"><AdminDashboard /></ProtectedRoute>} />
+      <Route path="/admin" element={<ProtectedRoute role="admin"><AdminLayout /></ProtectedRoute>}>
+        <Route index element={<AdminDashboard />} />
+        <Route path="users" element={<AdminUsers />} />
+        <Route path="courses" element={<AdminCourses />} />
+        <Route path="classes" element={<AdminClasses />} />
+        <Route path="locations" element={<AdminLocations />} />
+        <Route path="schedules" element={<AdminSchedules />} />
+        <Route path="sessions" element={<AdminSessions />} />
+        <Route path="attendances" element={<AdminAttendances />} />
+        <Route path="activity-logs" element={<AdminLogs />} />
+      </Route>
             <Route path="/lecturer" element={<ProtectedRoute role="dosen"><LecturerLayout /></ProtectedRoute>}>
         <Route index element={<LecturerDashboard />} />
         <Route path="jadwal" element={<LecturerSchedules />} />

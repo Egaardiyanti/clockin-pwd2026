@@ -2,11 +2,14 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\IsiIdManual;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class ClassMember extends Model
 {
+    use IsiIdManual;
+
     // Nama tabel di database
     protected $table = 'class_members';
 

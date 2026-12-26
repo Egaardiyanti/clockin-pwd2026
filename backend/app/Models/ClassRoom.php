@@ -2,11 +2,14 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\IsiIdManual;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class ClassRoom extends Model
 {
+    use IsiIdManual;
+
     protected $table = 'classes';
 
     protected $fillable = [

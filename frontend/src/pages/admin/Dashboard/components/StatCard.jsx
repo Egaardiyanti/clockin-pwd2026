@@ -10,12 +10,12 @@ export default function StatCard({ title, value, icon, color, change }) {
         <p>{title}</p>
         <strong>{value}</strong>
       </div>
-      <small>
+      {change !== undefined && <small>
         <b className={change ? "up" : ""}>
           {change ? `↑ +${change.toLocaleString("id-ID")}%` : "→ 0%"}
         </b>{" "}
         dari bulan lalu
-      </small>
+      </small>}
     </div>
   );
 }

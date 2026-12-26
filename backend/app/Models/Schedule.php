@@ -2,12 +2,15 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\IsiIdManual;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Schedule extends Model
 {
+    use IsiIdManual;
+
     protected $fillable = [
         'class_id',
         'location_id',

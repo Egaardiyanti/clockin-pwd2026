@@ -25,7 +25,7 @@ Route::middleware('auth:api')->group(function () {
     Route::get('/user', [AuthController::class, 'me']);
 
     // RBAC ADMIN
-    Route::middleware('role:admin')->group(function () {
+    Route::middleware(['role:admin', \App\Http\Middleware\CatatAktivitas::class])->group(function () {
 
         Route::get('/admin/dashboard', function () {
             return response()->json([
@@ -107,15 +107,9 @@ Route::middleware('auth:api')->group(function () {
             [AttendanceSessionController::class, 'close']
         );
     });
-    
+
     // RBAC MAHASISWA
     Route::middleware('role:mahasiswa')->group(function () {
-
-        Route::get('/mahasiswa/dashboard', function () {
-            return response()->json([
-                'success' => true,
-                'message' => 'Selamat datang Mahasiswa ClockIn!'
-            ]);
-        });
+        Route::get('/mahasiswa/dashboard', [\App\Http\Controllers\Api\MahasiswaDashboardController::class, 'index']);
     });
 });
