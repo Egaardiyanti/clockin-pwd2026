@@ -1,0 +1,162 @@
+<?php
+
+namespace App\Http\Controllers\Api;
+
+use App\Http\Controllers\Controller;
+use App\Models\AttendanceSession;
+use App\Models\ClassMember;
+use App\Models\ClassRoom;
+use App\Models\Schedule;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Storage;
+use Illuminate\Validation\ValidationException;
+
+// Sesi presensi milik dosen pemilik token
+class DosenSessionController extends Controller
+{
+    private const HARI = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
+
+    public function index(Request $request)
+    {
+        $filter = $request->validate([
+            'class_id' => 'nullable|integer',
+            'tanggal' => 'nullable|date_format:Y-m-d',
+        ]);
+
+        $sesi = AttendanceSession::with(['classRoom.course', 'attendances'])
+            ->whereIn('class_id', $this->idKelasSaya())
+            ->when($filter['class_id'] ?? null, fn ($q, $id) => $q->where('class_id', $id))
+            ->when($filter['tanggal'] ?? null, fn ($q, $t) => $q->whereDate('start_time', $t))
+            ->orderByDesc('start_time')
+            ->get();
+
+        $total = ClassMember::whereIn('class_id', $sesi->pluck('class_id'))->get()->countBy('class_id');
+
+        return response()->json([
+            'success' => true,
+            'data' => $sesi->map(fn ($s) => [
+                'id' => $s->id,
+                'kelas' => $this->namaKelas($s->classRoom),
+                'mulai' => $s->start_time->format('Y-m-d H:i'),
+                'status' => $s->status,
+                'hadir' => $s->attendances->count(),
+                'total' => $total[$s->class_id] ?? 0,
+            ]),
+        ]);
+    }
+
+    public function show(int $id)
+    {
+        $sesi = $this->sesiSaya($id);
+        $hadir = $sesi->attendances->keyBy('student_id');
+
+        $mahasiswa = ClassMember::with('student')->where('class_id', $sesi->class_id)->get()
+            ->sortBy(fn ($m) => $m->student->nim)
+            ->map(function ($m) use ($hadir) {
+                $p = $hadir->get($m->student_id);
+
+                return [
+                    'id' => $m->student_id,
+                    'nama' => $m->student->nama,
+                    'nim' => $m->student->nim,
+                    'hadir' => (bool) $p,
+                    'foto_url' => $p && Storage::disk('public')->exists($p->photo_path)
+                        ? asset('storage/' . $p->photo_path) : null,
+                    'waktu' => $p?->attendance_time->format('Y-m-d H:i'),
+                    'jarak' => $p ? (float) $p->distance_meter : null,
+                    'akurasi' => $p ? (float) $p->accuracy_meter : null,
+                ];
+            })
+            ->values();
+
+        return response()->json([
+            'success' => true,
+            'data' => [
+                'id' => $sesi->id,
+                'kelas' => $this->namaKelas($sesi->classRoom),
+                'ruangan' => $sesi->schedule?->ruangan,
+                'mulai' => $sesi->start_time->format('Y-m-d H:i'),
+                'status' => $sesi->status,
+                'mahasiswa' => $mahasiswa,
+            ],
+        ]);
+    }
+
+    // Hanya pada hari jadwalnya, dan sekali per jadwal per hari
+    public function store(Request $request)
+    {
+        $data = $request->validate(['schedule_id' => 'required|integer']);
+
+        $sesi = DB::transaction(function () use ($data) {
+            $jadwal = Schedule::whereIn('class_id', $this->idKelasSaya())
+                ->lockForUpdate()
+                ->findOrFail($data['schedule_id']);
+
+            if ($jadwal->hari !== self::HARI[now()->dayOfWeek]) {
+                throw ValidationException::withMessages([
+                    'schedule_id' => "Sesi hanya bisa dibuka pada hari {$jadwal->hari}.",
+                ]);
+            }
+
+            $sudahAda = AttendanceSession::where('schedule_id', $jadwal->id)
+                ->whereDate('start_time', today())
+                ->exists();
+
+            if ($sudahAda) {
+                throw ValidationException::withMessages([
+                    'schedule_id' => 'Sesi untuk jadwal ini sudah dibuka hari ini.',
+                ]);
+            }
+
+            return AttendanceSession::create([
+                'class_id' => $jadwal->class_id,
+                'schedule_id' => $jadwal->id,
+                'lecturer_id' => auth('api')->id(),
+                'location_id' => $jadwal->location_id,
+                'start_time' => now(),
+                'status' => 'aktif',
+            ]);
+        });
+
+        return response()->json([
+            'success' => true,
+            'message' => 'Sesi presensi dibuka.',
+            'data' => ['id' => $sesi->id, 'status' => $sesi->status],
+        ], 201);
+    }
+
+    public function close(int $id)
+    {
+        $sesi = $this->sesiSaya($id);
+
+        if ($sesi->status !== 'aktif') {
+            throw ValidationException::withMessages(['status' => 'Sesi ini sudah ditutup.']);
+        }
+
+        $sesi->update(['status' => 'ditutup', 'end_time' => now()]);
+
+        return response()->json([
+            'success' => true,
+            'message' => 'Sesi presensi ditutup.',
+            'data' => ['id' => $sesi->id, 'status' => $sesi->status],
+        ]);
+    }
+
+    private function idKelasSaya()
+    {
+        return ClassRoom::where('lecturer_id', auth('api')->id())->pluck('id');
+    }
+
+    private function sesiSaya(int $id): AttendanceSession
+    {
+        return AttendanceSession::with(['classRoom.course', 'schedule', 'attendances'])
+            ->whereIn('class_id', $this->idKelasSaya())
+            ->findOrFail($id);
+    }
+
+    private function namaKelas(ClassRoom $k): string
+    {
+        return $k->course->nama_mata_kuliah . ' - ' . $k->nama_kelas;
+    }
+}

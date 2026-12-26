@@ -64,13 +64,35 @@ Route::middleware('auth:api')->group(function () {
 
     // RBAC DOSEN
     Route::middleware('role:dosen')->group(function () {
+        Route::get('/dosen/dashboard', [\App\Http\Controllers\Api\DosenDashboardController::class, 'index']);
 
-        // Dashboard Dosen
-        Route::get('/dosen/dashboard', function () {
-            return response()->json([
-                'success' => true,
-                'message' => 'Selamat datang Dosen ClockIn!'
-            ]);
+        Route::prefix('dosen')->group(function () {
+            $dosen = \App\Http\Controllers\Api\DosenController::class;
+            $sesi = \App\Http\Controllers\Api\DosenSessionController::class;
+
+            Route::get('/schedules', [$dosen, 'schedules']);
+            Route::get('/classes', [$dosen, 'classes']);
+            Route::get('/classes/{id}', [$dosen, 'classDetail'])->whereNumber('id');
+            Route::get('/reports/attendance', [$dosen, 'attendanceReport']);
+
+            Route::get('/attendance-sessions', [$sesi, 'index']);
+            Route::post('/attendance-sessions', [$sesi, 'store']);
+            Route::get('/attendance-sessions/{id}', [$sesi, 'show'])->whereNumber('id');
+            Route::patch('/attendance-sessions/{id}/close', [$sesi, 'close'])->whereNumber('id');
+
+            $info = \App\Http\Controllers\Api\DosenInformationController::class;
+
+            Route::get('/announcements', [$info, 'announcements']);
+            Route::post('/announcements', [$info, 'storeAnnouncement']);
+            Route::put('/announcements/{id}', [$info, 'updateAnnouncement'])->whereNumber('id');
+            Route::delete('/announcements/{id}', [$info, 'destroyAnnouncement'])->whereNumber('id');
+            Route::get('/materials', [$info, 'materials']);
+            Route::post('/materials', [$info, 'storeMaterial']);
+            Route::put('/materials/{id}', [$info, 'updateMaterial'])->whereNumber('id');
+            Route::get('/agendas', [$info, 'agendas']);
+            Route::post('/agendas', [$info, 'storeAgenda']);
+            Route::put('/agendas/{id}', [$info, 'updateAgenda'])->whereNumber('id');
+            Route::put('/classes/{id}/meeting', [$info, 'updateMeeting'])->whereNumber('id');
         });
 
         // Membuka sesi presensi
@@ -85,7 +107,7 @@ Route::middleware('auth:api')->group(function () {
             [AttendanceSessionController::class, 'close']
         );
     });
-
+    
     // RBAC MAHASISWA
     Route::middleware('role:mahasiswa')->group(function () {
 
