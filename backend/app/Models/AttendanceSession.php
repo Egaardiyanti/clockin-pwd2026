@@ -29,6 +29,14 @@ class AttendanceSession extends Model
         ];
     }
 
+    // Mode sesi mengikuti mode kelas saat sesi dibuka
+    protected static function booted(): void
+    {
+        static::creating(function ($session) {
+            $session->mode = ClassRoom::find($session->class_id)?->mode ?: 'offline';
+        });
+    }
+
     // Relasi ke tabel classes
     public function classRoom(): BelongsTo
     {

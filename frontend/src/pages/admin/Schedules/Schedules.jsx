@@ -1,6 +1,6 @@
 import { Crud, Halaman, useData } from '../ui'
 
-const hari = ['Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu', 'Minggu']
+const hari = ['Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat']
 const kosong = { class_id: '', location_id: '', hari: '', jam_mulai: '', jam_selesai: '', ruangan: '' }
 const jam = (t) => t.slice(0, 5)
 

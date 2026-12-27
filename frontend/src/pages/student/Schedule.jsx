@@ -1,30 +1,28 @@
 import Page, { Card } from './Page'
-
-const jadwal = {
-  Senin: [['Pemrograman Web', '07.00–08.40 · Lab 3']],
-  Selasa: [['Basis Data', '09.00–10.40 · Ruang 4.2']],
-  Rabu: [['Jaringan Komputer', '10.00–11.40 · Ruang 2.1']],
-  Kamis: [['RPL', '13.00–14.40 · Online']],
-  Jumat: [],
-  Sabtu: [],
-  Minggu: [],
-}
+import useData from './useData'
 
 export default function Schedule() {
+  const { data, error } = useData('/mahasiswa/classes')
   return (
     <Page judul="Jadwal Kuliah">
+      {error && <p role="alert">{error}</p>}
       <div className="sd-grid sd-three">
-        {Object.entries(jadwal).map(([hari, kelas]) => (
-          <Card key={hari} judul={hari} icon="calendar" className={hari === 'Minggu' ? 'sd-full' : ''}>
-            {kelas.length === 0 && <p className="sd-empty">Tidak ada kuliah</p>}
-            {kelas.map(([nama, info]) => (
-              <div className="sd-slot" key={nama}>
-                <strong>{nama}</strong>
-                <small>{info}</small>
-              </div>
-            ))}
-          </Card>
-        ))}
+        {['Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat'].map((hari) => {
+          const isi = (data ?? []).flatMap((k) => k.jadwal.filter((j) => j.hari === hari).map((j) => ({ ...k, ...j })))
+            .sort((a, b) => a.jam.localeCompare(b.jam))
+          return (
+            <Card key={hari} judul={hari} icon="calendar">
+              {isi.length === 0 && <p className="sd-empty">Tidak ada kuliah</p>}
+              {isi.map((k) => (
+                <div className="sd-slot" key={k.id + k.jam}>
+                  <strong>{k.nama} - {k.kelas}</strong>
+                  <small>{k.jam}, {k.mode === 'online' ? 'Online' : k.ruangan}</small>
+                  <small>{k.dosen}</small>
+                </div>
+              ))}
+            </Card>
+          )
+        })}
       </div>
     </Page>
   )

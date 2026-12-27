@@ -64,8 +64,8 @@ class DosenSessionController extends Controller
                     'foto_url' => $p && Storage::disk('public')->exists($p->photo_path)
                         ? asset('storage/' . $p->photo_path) : null,
                     'waktu' => $p?->attendance_time->format('Y-m-d H:i'),
-                    'jarak' => $p ? (float) $p->distance_meter : null,
-                    'akurasi' => $p ? (float) $p->accuracy_meter : null,
+                    'jarak' => $p?->distance_meter === null ? null : (float) $p->distance_meter,
+                    'akurasi' => $p?->accuracy_meter === null ? null : (float) $p->accuracy_meter,
                 ];
             })
             ->values();

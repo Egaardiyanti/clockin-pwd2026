@@ -111,6 +111,8 @@ Route::middleware('auth:api')->group(function () {
 
     // RBAC MAHASISWA
     Route::middleware('role:mahasiswa')->group(function () {
+        Route::get('/mahasiswa/classes', [\App\Http\Controllers\Api\MahasiswaDataController::class, 'classes']);
+        Route::get('/mahasiswa/history', [\App\Http\Controllers\Api\MahasiswaDataController::class, 'history']);
         Route::get('/mahasiswa/dashboard', [\App\Http\Controllers\Api\MahasiswaDashboardController::class, 'index']);
         Route::get(
             '/mahasiswa/attendance-sessions',

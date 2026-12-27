@@ -46,6 +46,8 @@ class MahasiswaAttendanceController extends Controller
                         'longitude' => (float) $session->location->longitude,
                         'radius' => (int) $session->location->radius,
                     ],
+                    'mode' => $session->mode,
+                    'link' => $session->classRoom->link_pertemuan,
                     'sudah_presensi' => (bool) $attendance,
                     'waktu_presensi' => $attendance?->attendance_time?->format('Y-m-d H:i'),
                 ];
@@ -59,11 +61,14 @@ class MahasiswaAttendanceController extends Controller
 
     public function store(Request $request, AttendanceSession $attendanceSession)
     {
+        $online = $attendanceSession->mode === 'online';
+        $gps = $online ? 'exclude' : 'required';
+
         $data = $request->validate([
             'foto' => 'required|image|mimes:jpeg,jpg,png,webp|max:5120',
-            'latitude' => 'required|numeric|between:-90,90',
-            'longitude' => 'required|numeric|between:-180,180',
-            'accuracy_meter' => 'required|numeric|min:0|max:999999',
+            'latitude' => [$gps, 'numeric', 'between:-90,90'],
+            'longitude' => [$gps, 'numeric', 'between:-180,180'],
+            'accuracy_meter' => [$gps, 'numeric', 'min:0', 'max:999999'],
         ]);
 
         $studentId = auth('api')->id();
@@ -95,17 +100,20 @@ class MahasiswaAttendanceController extends Controller
                     ]);
                 }
 
-                $distance = $this->jarakMeter(
-                    (float) $data['latitude'],
-                    (float) $data['longitude'],
-                    (float) $session->location->latitude,
-                    (float) $session->location->longitude,
-                );
+                $distance = null;
+                if ($session->mode !== 'online') {
+                    $distance = $this->jarakMeter(
+                        (float) $data['latitude'],
+                        (float) $data['longitude'],
+                        (float) $session->location->latitude,
+                        (float) $session->location->longitude,
+                    );
 
-                if ($distance > (float) $session->location->radius) {
-                    throw ValidationException::withMessages([
-                        'lokasi' => 'Anda berada di luar radius lokasi presensi.',
-                    ]);
+                    if ($distance > (float) $session->location->radius) {
+                        throw ValidationException::withMessages([
+                            'lokasi' => 'Anda berada di luar radius lokasi presensi.',
+                        ]);
+                    }
                 }
 
                 $photoPath = $data['foto']->store('attendance-photos', 'public');
@@ -117,10 +125,10 @@ class MahasiswaAttendanceController extends Controller
                     'session_id' => $session->id,
                     'student_id' => $studentId,
                     'photo_path' => $photoPath,
-                    'latitude' => $data['latitude'],
-                    'longitude' => $data['longitude'],
-                    'accuracy_meter' => $data['accuracy_meter'],
-                    'distance_meter' => round($distance, 2),
+                    'latitude' => $data['latitude'] ?? null,
+                    'longitude' => $data['longitude'] ?? null,
+                    'accuracy_meter' => $data['accuracy_meter'] ?? null,
+                    'distance_meter' => $distance === null ? null : round($distance, 2),
                     'attendance_time' => now(),
                     'status' => 'hadir',
                 ]);
