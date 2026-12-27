@@ -8,6 +8,12 @@ export const get = (url, params) => api.get(`/dosen${url}`, { params }).then(dat
 export const bukaSesi = (scheduleId) =>
   api.post("/dosen/attendance-sessions", { schedule_id: scheduleId }).then(data);
 
+export const bukaSesiManual = (classId, locationId) =>
+  api.post("/dosen/attendance-sessions/open", {
+    class_id: classId,
+    location_id: locationId,
+  }).then(data);
+
 export const tutupSesi = (id) => api.patch(`/dosen/attendance-sessions/${id}/close`).then(data);
 
 // Tanpa id = tambah (POST), dengan id = ubah (PUT)

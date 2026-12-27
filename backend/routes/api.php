@@ -73,6 +73,7 @@ Route::middleware('auth:api')->group(function () {
             Route::get('/schedules', [$dosen, 'schedules']);
             Route::get('/classes', [$dosen, 'classes']);
             Route::get('/classes/{id}', [$dosen, 'classDetail'])->whereNumber('id');
+            Route::get('/locations', [$dosen, 'locations']);
             Route::get('/reports/attendance', [$dosen, 'attendanceReport']);
 
             Route::get('/attendance-sessions', [$sesi, 'index']);
@@ -111,5 +112,13 @@ Route::middleware('auth:api')->group(function () {
     // RBAC MAHASISWA
     Route::middleware('role:mahasiswa')->group(function () {
         Route::get('/mahasiswa/dashboard', [\App\Http\Controllers\Api\MahasiswaDashboardController::class, 'index']);
+        Route::get(
+            '/mahasiswa/attendance-sessions',
+            [\App\Http\Controllers\Api\MahasiswaAttendanceController::class, 'index'],
+        );
+        Route::post(
+            '/mahasiswa/attendance-sessions/{attendanceSession}/presensi',
+            [\App\Http\Controllers\Api\MahasiswaAttendanceController::class, 'store'],
+        )->whereNumber('attendanceSession');
     });
 });

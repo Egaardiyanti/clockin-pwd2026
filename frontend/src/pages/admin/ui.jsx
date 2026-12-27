@@ -64,7 +64,7 @@ export function Tabel({ kolom, baris, aksi }) {
 }
 
 // Form tambah/ubah + tabel + hapus untuk satu jenis data
-export function Crud({ endpoint, nama, baris, muat, kolom, fields, kosong, keForm, keKirim = (f) => f, peringatan, aksiLain, bolehHapus = () => true }) {
+export function Crud({ endpoint, nama, baris, muat, kolom, fields, kosong, keForm, keKirim = (f) => f, peringatan, aksiLain, listHeader, bolehHapus = () => true }) {
   const [form, setForm] = useState(kosong)
   const [editId, setEditId] = useState(null)
   const [error, setError] = useState('')
@@ -136,6 +136,7 @@ export function Crud({ endpoint, nama, baris, muat, kolom, fields, kosong, keFor
 
       <section className="panel">
         <div className="ad-head"><h3>Daftar {nama}</h3></div>
+        {listHeader}
         <Tabel
           kolom={kolom}
           baris={baris}

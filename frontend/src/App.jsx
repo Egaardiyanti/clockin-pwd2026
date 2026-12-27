@@ -17,7 +17,7 @@ import Courses from "./pages/student/Courses";
 import CourseDetail from "./pages/student/CourseDetail";
 import Profile from "./pages/student/Profile";
 import ProtectedRoute from "./components/ProtectedRoute";
-import Sidebar from "./components/Sidebar";
+import StudentSidebar from "./pages/student/Sidebar";
 import LecturerLayout from "./pages/lecturer/Layout";
 import LecturerSchedules from "./pages/lecturer/Schedules";
 import LecturerClasses from "./pages/lecturer/Classes";
@@ -26,9 +26,17 @@ import LecturerReports from "./pages/lecturer/Reports";
 import LecturerInformation from "./pages/lecturer/Information";
 
 function StudentLayout() {
+  const closeSidebar = () => document.body.classList.remove("sd-side-toggle");
+
   return (
     <div className="student-layout">
-      <Sidebar />
+      <StudentSidebar />
+      <button
+        type="button"
+        className="sd-sidebar-overlay"
+        aria-label="Tutup menu"
+        onClick={closeSidebar}
+      />
       <Outlet />
     </div>
   );

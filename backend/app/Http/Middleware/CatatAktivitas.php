@@ -17,7 +17,18 @@ class CatatAktivitas
         $aksi = ['POST' => 'Tambah', 'PUT' => 'Ubah', 'PATCH' => 'Ubah', 'DELETE' => 'Hapus'][$request->method()] ?? null;
 
         if ($aksi && $response->isSuccessful() && ! $request->is('api/activity-logs*')) {
-            $data = str_replace('-', ' ', $request->segment(2) ?? 'data');
+            $segmen = $request->segment(2) ?? 'data';
+            $namaData = [
+                'users' => 'pengguna',
+                'courses' => 'mata kuliah',
+                'classes' => 'kelas',
+                'class-members' => 'anggota kelas',
+                'locations' => 'lokasi',
+                'schedules' => 'jadwal',
+                'attendance-sessions' => 'sesi presensi',
+                'attendances' => 'presensi',
+            ];
+            $data = $namaData[$segmen] ?? str_replace('-', ' ', $segmen);
 
             try {
                 ActivityLog::create([

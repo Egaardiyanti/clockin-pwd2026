@@ -3,15 +3,16 @@ import Icon from './components/Icon'
 import { Halaman, useData } from '../ui'
 import { jam, waktu } from '../waktu'
 import { getUser } from '../../../services/authService'
+import RoleWelcomeBanner from '../../../components/RoleWelcomeBanner'
 
 export default function Dashboard() {
   const { data, error } = useData(['users', 'courses', 'classes', 'class-members', 'locations', 'schedules', 'attendance-sessions', 'attendances', 'activity-logs'])
   return (
     <>
-      <section className="admin-hero">
-        <h2>Selamat Datang, <span>{getUser()?.nama || 'Administrator'}</span> 👋</h2>
-        <p>Berikut ringkasan aktivitas presensi pada sistem ClockIn.</p>
-      </section>
+      <RoleWelcomeBanner
+        title={<>Selamat Datang, <span>{getUser()?.nama || 'Admin'}</span> 👋</>}
+        description="Berikut ringkasan aktivitas presensi pada sistem ClockIn."
+      />
       <Halaman error={error} memuat={!data}>
         {data && <Isi data={data} />}
       </Halaman>

@@ -1,10 +1,10 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import api from '../../services/api'
+import RoleWelcomeBanner from '../../components/RoleWelcomeBanner'
 import Topbar from './Topbar'
 import Icon from './Icons'
-import { Card, Jam } from './Page'
-import mahasiswa from './assets/mahasiswa.png'
+import { Card } from './Page'
 import gedung from './assets/gedung.png'
 
 const Lihat = ({ to, teks = 'Lihat Semua' }) => (
@@ -23,8 +23,8 @@ export default function Dashboard() {
       .catch((e) => setError(e.response?.data?.message || 'Gagal memuat dashboard'))
   }, [])
 
-  if (error) return <div className="sd"><p className="sd-empty">{error}</p></div>
-  if (!data) return <div className="sd"><p className="sd-empty">Memuat...</p></div>
+  if (error) return <div className="sd"><Topbar judul="Dashboard" /><p className="sd-empty">{error}</p></div>
+  if (!data) return <div className="sd"><Topbar judul="Dashboard" /><p className="sd-empty">Memuat...</p></div>
 
   const { mahasiswa: mhs, statistik, jadwal_hari_ini: jadwal, rekap_kelas: rekap } = data
 
@@ -42,17 +42,11 @@ export default function Dashboard() {
     <div className="sd">
       <Topbar judul="Dashboard" nama={mhs.nama} notifikasi={0} />
 
-      <header className="sd-banner sd-hero">
-        <img src={mahasiswa} alt="" />
-        <div>
-          <h1>{sapaan}, {mhs.nama.split(' ')[0]}! 👋</h1>
-          <p>Semangat menjalani perkuliahan hari ini!</p>
-          <p className="sd-date">
-            <Icon name="calendar" size={19} /> {tanggal} <span>•</span> {jadwal.length} kelas hari ini
-          </p>
-        </div>
-        <Jam />
-      </header>
+      <RoleWelcomeBanner
+        title={<>{sapaan}, <span>{mhs.nama.split(' ')[0]}</span>! 👋</>}
+        description="Semangat menjalani perkuliahan hari ini!"
+        details={<><Icon name="calendar" size={19} /> {tanggal} <span>•</span> {jadwal.length} kelas hari ini</>}
+      />
 
       <div className="sd-grid sd-dash">
         <Card judul="Rekap Kehadiran" icon="clipboard" className="sd-announce">

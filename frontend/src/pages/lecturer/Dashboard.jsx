@@ -1,15 +1,21 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { bukaSesi, pesanError, tutupSesi } from "../../services/dosenService";
+import { bukaSesi, bukaSesiManual, pesanError, tutupSesi } from "../../services/dosenService";
 import { jam, persen, tanggal } from "./format";
-import { Kartu, Status, Tabel } from "./ui";
+import RoleWelcomeBanner from "../../components/RoleWelcomeBanner";
+import Icon from "../student/Icons";
+import { Kartu, Pilihan, Status, Tabel } from "./ui";
 import useData from "./useData";
 
 export default function Dashboard() {
   const navigate = useNavigate();
   const sumber = useData("/dashboard");
+  const daftarKelas = useData("/classes");
+  const daftarLokasi = useData("/locations");
   const [proses, setProses] = useState(false);
   const [error, setError] = useState("");
+  const [kelasDipilih, setKelasDipilih] = useState("");
+  const [lokasiDipilih, setLokasiDipilih] = useState("");
 
   const lihatSesi = (id) => navigate(`/lecturer/sesi?sesi=${id}`);
 
@@ -31,11 +37,69 @@ export default function Dashboard() {
     }
   };
 
+  const bukaSesiTanpaJadwal = () =>
+    jalankan(
+      () => bukaSesiManual(kelasDipilih, lokasiDipilih),
+      (sesi) => {
+        sumber.muatUlang();
+        lihatSesi(sesi.id);
+      },
+    );
+
+  const sekarang = new Date();
+  const jamSekarang = sekarang.getHours();
+  const sapaan =
+    jamSekarang < 11 ? "pagi" : jamSekarang < 15 ? "siang" : jamSekarang < 18 ? "sore" : "malam";
+  const tanggalHariIni = sekarang.toLocaleDateString("id-ID", {
+    weekday: "long",
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+  });
+
   return (
     <Status sumber={sumber}>
       {(d) => (
         <>
           {error && <p className="dsn-error" role="alert">{error}</p>}
+
+          <RoleWelcomeBanner
+            title={<>Selamat {sapaan}, <span>{d.dosen.nama.split(" ")[0]}</span>! 👋</>}
+            description="Pantau kegiatan mengajar dan presensi Anda hari ini."
+            details={<><Icon name="calendar" size={18} /> {tanggalHariIni} <span>•</span> {d.jadwal_hari_ini.length} kelas hari ini</>}
+          />
+
+          <Kartu judul="Buka sesi presensi">
+            <p className="dsn-redup">Pilih kelas dan lokasi untuk membuka sesi tanpa jadwal yang dibuat admin.</p>
+            <div className="dsn-filter">
+              <Status sumber={daftarKelas}>
+                {(kelas) => (
+                  <Pilihan label="Kelas" value={kelasDipilih} onChange={setKelasDipilih}>
+                    <option value="">Pilih kelas</option>
+                    {kelas.map((k) => (
+                      <option key={k.id} value={k.id}>{k.mata_kuliah} - {k.nama_kelas}</option>
+                    ))}
+                  </Pilihan>
+                )}
+              </Status>
+              <Status sumber={daftarLokasi}>
+                {(lokasi) => (
+                  <Pilihan label="Lokasi presensi" value={lokasiDipilih} onChange={setLokasiDipilih}>
+                    <option value="">Pilih lokasi</option>
+                    {lokasi.map((l) => <option key={l.id} value={l.id}>{l.nama_lokasi}</option>)}
+                  </Pilihan>
+                )}
+              </Status>
+            </div>
+            <button
+              type="button"
+              className="dsn-btn"
+              disabled={proses || !kelasDipilih || !lokasiDipilih}
+              onClick={bukaSesiTanpaJadwal}
+            >
+              Buka Sesi
+            </button>
+          </Kartu>
 
           <Kartu judul="Hari ini">
             {d.sesi_aktif.map((s) => (

@@ -22,3 +22,38 @@
 .sd .sd-link { padding: 5px 14px; border: 0; border-radius: 6px; background: #0b55e0; color: #fff; font: 700 12.5px 'Plus Jakarta Sans', sans-serif; cursor: pointer; }
 @media (max-width: 1200px) { .sd-grid.sd-three { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 860px) { .sd-grid.sd-three { grid-template-columns: minmax(0, 1fr); } }
+
+.sd .sd-presensi-intro { margin: 0 0 14px; color: #5b6b8c; font-size: 14px; }
+.sd .sd-presensi-message { margin: 0 0 14px; padding: 11px 14px; border-radius: 9px; font-size: 13px; }
+.sd .sd-presensi-message.error { background: #ffe4e8; color: #a3132c; }
+.sd .sd-presensi-message.success { background: #dcf7e8; color: #0b6b3a; }
+.sd .sd-attendance-empty { color: #64748b; font-size: 13px; line-height: 1.6; }
+.sd .sd-attendance-sessions { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; }
+.sd .sd-session-option { display: grid; gap: 6px; min-width: 0; padding: 13px 14px; border: 1px solid #dde7f8; border-radius: 10px; background: #fff; color: #33476e; font: 500 13px 'Plus Jakarta Sans', sans-serif; text-align: left; cursor: pointer; transition: border-color .16s ease,background .16s ease,box-shadow .16s ease; }
+.sd .sd-session-option:hover { border-color: #8eb6f5; background: #f7faff; }
+.sd .sd-session-option.selected { border-color: #145de8; background: #f0f6ff; box-shadow: 0 0 0 2px rgba(20,93,232,.1); }
+.sd .sd-session-option strong { color: #102a5c; font-size: 14px; }
+.sd .sd-session-option small { color: #64748b; font-size: 11px; }
+.sd .sd-session-option em { justify-self: start; padding: 4px 9px; border-radius: 20px; background: #dceafe; color: #0b55e0; font-size: 11px; font-style: normal; font-weight: 700; }
+.sd .sd-session-option em.done { background: #dcf7e8; color: #0b6b3a; }
+.sd .sd-btn-secondary { background: #e3edff; color: #145de8; }
+.sd .sd-btn-secondary:hover:not(:disabled) { background: #d5e5ff; }
+.sd .sd-refresh-sessions { display: inline-block; width: auto; margin-top: 13px; }
+.sd .sd-attendance-steps { margin-top: 18px; }
+.sd .sd-attendance-camera { display: grid; place-items: center; min-height: 220px; aspect-ratio: 4 / 3; overflow: hidden; border-radius: 10px; background: #0a2668; }
+.sd .sd-attendance-camera video, .sd .sd-attendance-camera img { display: block; width: 100%; height: 100%; min-height: 220px; object-fit: cover; }
+.sd .sd-attendance-placeholder { display: grid; justify-items: center; gap: 10px; padding: 20px; color: #dbeafe; font-size: 12px; text-align: center; }
+.sd .sd-attendance-canvas { display: none; }
+.sd .sd-attendance-actions { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 8px; }
+.sd .sd-attendance-actions .sd-btn { margin-top: 10px; }
+.sd .sd-location-panel, .sd .sd-attendance-summary { display: grid; gap: 10px; width: 100%; color: #5b6b8c; font-size: 13px; line-height: 1.5; }
+.sd .sd-location-panel strong, .sd .sd-attendance-summary strong { color: #102a5c; font-size: 14px; }
+.sd .sd-location-panel .inside { color: #0b8a4a; font-weight: 700; }
+.sd .sd-location-panel .outside { color: #d91c3c; font-weight: 700; }
+.sd .sd-attendance-complete { padding: 9px 11px; border-radius: 8px; background: #dcf7e8; color: #0b6b3a; }
+
+@media (max-width: 480px) {
+  .sd .sd-attendance-sessions { grid-template-columns: minmax(0, 1fr); }
+  .sd .sd-attendance-camera { min-height: 190px; }
+  .sd .sd-attendance-camera video, .sd .sd-attendance-camera img { min-height: 190px; }
+}

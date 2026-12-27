@@ -3,7 +3,7 @@ import { getUser } from "../../../../services/authService";
 import Icon from "./Icon";
 
 const judul = {
-  "/admin": "Dashboard Admin",
+  "/admin": "Dasbor Admin",
   "/admin/users": "Manajemen Pengguna",
   "/admin/courses": "Mata Kuliah",
   "/admin/classes": "Kelas",
@@ -11,17 +11,17 @@ const judul = {
   "/admin/schedules": "Jadwal Perkuliahan",
   "/admin/sessions": "Sesi Presensi",
   "/admin/attendances": "Rekapitulasi Presensi",
-  "/admin/activity-logs": "Activity Logs",
+  "/admin/activity-logs": "Log Aktivitas",
 };
 
 export default function AdminNavbar() {
   const { pathname } = useLocation();
-  const nama = getUser()?.nama || "Administrator";
+  const nama = getUser()?.nama || "Admin";
 
   return (
     <header className="admin-navbar">
       <div className="navbar-title">
-        <h1>{judul[pathname] || "Dashboard Admin"}</h1>
+        <h1>{judul[pathname] || "Dasbor Admin"}</h1>
         <p>Pantau dan kelola seluruh aktivitas sistem ClockIn.</p>
       </div>
 

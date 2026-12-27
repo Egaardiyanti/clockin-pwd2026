@@ -1,5 +1,7 @@
 import { NavLink, useNavigate } from "react-router-dom";
 import { logout } from "../../../../services/authService";
+import LogoutConfirmation from "../../../../components/LogoutConfirmation";
+import campus from "../../../student/assets/kampus.png";
 import Icon from "./Icon";
 
 const menuGroups = [
@@ -31,7 +33,7 @@ const menuGroups = [
   {
     title: "SISTEM",
     items: [
-      { label: "Activity Logs", path: "/admin/activity-logs", icon: "clock" },
+      { label: "Log Aktivitas", path: "/admin/activity-logs", icon: "clock" },
     ],
   },
 ];
@@ -77,7 +79,7 @@ export default function AdminSidebar() {
           <span className="nav-icon">
             <Icon name="home" />
           </span>
-          <span>Dashboard</span>
+          <span>Dasbor</span>
         </NavLink>
 
         {/* KELOMPOK MENU */}
@@ -105,47 +107,17 @@ export default function AdminSidebar() {
 
       {/* BAGIAN BAWAH */}
       <div className="admin-sidebar-bottom">
-        <div className="campus-illustration">
-          <svg viewBox="0 0 240 130" fill="none">
-            <g
-              stroke="currentColor"
-              strokeWidth="2"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            >
-              <path d="M15 112H225" />
-              <path d="M28 105V58H83V105" />
-              <path d="M157 105V58H212V105" />
-              <path d="M85 105V43H155V105" />
-              <path d="M76 43L120 17L164 43H76Z" />
-              <path d="M103 43V31H137V43" />
-              <path d="M111 105V81H129V105" />
-              <path d="M96 55H108V68H96Z" />
-              <path d="M132 55H144V68H132Z" />
-              <path d="M39 69H51V82H39Z" />
-              <path d="M60 69H72V82H60Z" />
-              <path d="M168 69H180V82H168Z" />
-              <path d="M189 69H201V82H189Z" />
-              <path d="M35 91H47V105H35Z" />
-              <path d="M64 91H76V105H64Z" />
-              <path d="M164 91H176V105H164Z" />
-              <path d="M193 91H205V105H193Z" />
-              <path d="M120 17V8" />
-              <path d="M14 45C20 36 32 36 38 45C45 36 56 38 60 46" />
-              <path d="M184 43C190 34 202 34 208 43C215 34 226 37 230 45" />
-            </g>
-          </svg>
-        </div>
+        <img className="campus-illustration" src={campus} alt="" />
 
         <div className="campus-information">
           <strong>Universitas Ahmad Dahlan</strong>
           <span>ClockIn v1.0.0</span>
         </div>
 
-        <button className="admin-logout" onClick={handleLogout}>
+        <LogoutConfirmation className="admin-logout" onConfirm={handleLogout}>
           <Icon name="logout" />
-          Logout
-        </button>
+          Keluar
+        </LogoutConfirmation>
       </div>
     </aside>
   );

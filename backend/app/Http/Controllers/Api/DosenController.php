@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\AttendanceSession;
 use App\Models\ClassMember;
 use App\Models\ClassRoom;
+use App\Models\Location;
 use App\Models\Schedule;
 use Illuminate\Http\Request;
 
@@ -46,6 +47,11 @@ class DosenController extends Controller
             'nama_kelas' => $k->nama_kelas,
             'jumlah_mahasiswa' => $jumlah[$k->id] ?? 0,
         ]));
+    }
+
+    public function locations()
+    {
+        return $this->sukses(Location::query()->orderBy('nama_lokasi')->get(['id', 'nama_lokasi']));
     }
 
     public function classDetail(int $id)
