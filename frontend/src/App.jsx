@@ -1,22 +1,21 @@
+
 import { Routes, Route, Navigate, Outlet } from "react-router-dom";
+
 import Login from "./pages/Login";
-import AdminDashboard from "./pages/admin/Dashboard";
+
+import AdminDashboard from "./pages/admin/Dashboard/Dashboard";
 import LecturerDashboard from "./pages/lecturer/Dashboard";
 import StudentDashboard from "./pages/student/Dashboard";
+
 import Schedule from "./pages/student/Schedule";
 import AttendanceView from "./pages/student/AttendanceView";
 import HistoryView from "./pages/student/HistoryView";
 import Courses from "./pages/student/Courses";
 import CourseDetail from "./pages/student/CourseDetail";
 import Profile from "./pages/student/Profile";
+
 import ProtectedRoute from "./components/ProtectedRoute";
 import Sidebar from "./components/Sidebar";
-import LecturerLayout from "./pages/lecturer/Layout";
-import LecturerSchedules from "./pages/lecturer/Schedules";
-import LecturerClasses from "./pages/lecturer/Classes";
-import LecturerSessions from "./pages/lecturer/AttendanceSessions";
-import LecturerReports from "./pages/lecturer/Reports";
-import LecturerInformation from "./pages/lecturer/Information";
 
 function StudentLayout() {
   return (
@@ -30,17 +29,38 @@ function StudentLayout() {
 export default function App() {
   return (
     <Routes>
+      {/* Login */}
       <Route path="/login" element={<Login />} />
-      <Route path="/admin" element={<ProtectedRoute role="admin"><AdminDashboard /></ProtectedRoute>} />
-            <Route path="/lecturer" element={<ProtectedRoute role="dosen"><LecturerLayout /></ProtectedRoute>}>
-        <Route index element={<LecturerDashboard />} />
-        <Route path="jadwal" element={<LecturerSchedules />} />
-        <Route path="kelas" element={<LecturerClasses />} />
-        <Route path="sesi" element={<LecturerSessions />} />
-        <Route path="rekap" element={<LecturerReports />} />
-        <Route path="informasi" element={<LecturerInformation />} />
-      </Route>
-      <Route path="/student" element={<ProtectedRoute role="mahasiswa"><StudentLayout /></ProtectedRoute>}>
+
+      {/* Admin */}
+      <Route
+        path="/admin"
+        element={
+          <ProtectedRoute role="admin">
+            <AdminDashboard />
+          </ProtectedRoute>
+        }
+      />
+
+      {/* Dosen */}
+      <Route
+        path="/lecturer"
+        element={
+          <ProtectedRoute role="dosen">
+            <LecturerDashboard />
+          </ProtectedRoute>
+        }
+      />
+
+      {/* Mahasiswa */}
+      <Route
+        path="/student"
+        element={
+          <ProtectedRoute role="mahasiswa">
+            <StudentLayout />
+          </ProtectedRoute>
+        }
+      >
         <Route index element={<StudentDashboard />} />
         <Route path="schedule" element={<Schedule />} />
         <Route path="attendance" element={<AttendanceView />} />
@@ -49,7 +69,12 @@ export default function App() {
         <Route path="courses/detail" element={<CourseDetail />} />
         <Route path="profile" element={<Profile />} />
       </Route>
-      <Route path="*" element={<Navigate to="/login" replace />} />
+
+      {/* Halaman tidak ditemukan */}
+      <Route
+        path="*"
+        element={<Navigate to="/login" replace />}
+      />
     </Routes>
   );
 }
