@@ -1,0 +1,114 @@
+.role-welcome-banner {
+  position: relative;
+  isolation: isolate;
+  min-height: 150px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 9px;
+  padding: 25px 30px;
+  border: 1px solid #d6e4fb;
+  border-radius: 15px;
+  background-color: #dceaff;
+  background-image:
+    linear-gradient(
+      90deg,
+      rgba(231, 241, 255, 0.99) 0%,
+      rgba(225, 238, 255, 0.96) 34%,
+      rgba(225, 238, 255, 0.68) 51%,
+      rgba(225, 238, 255, 0.04) 75%
+    ),
+    url("/gedung-uad.jpg");
+  background-position: center, right 48%;
+  background-size: cover, cover;
+  background-repeat: no-repeat;
+  box-shadow: 0 3px 12px rgba(32, 77, 145, 0.05);
+}
+
+.sd .role-welcome-banner {
+  padding: 25px 30px;
+  margin-bottom: 24px;
+}
+
+.role-welcome-banner::before {
+  content: "";
+  width: 48px;
+  height: 4px;
+  border-radius: 5px;
+  background: #f4b323;
+}
+
+.role-welcome-banner h2 {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  color: #102650;
+  font-size: clamp(21px, 2vw, 29px);
+  line-height: 1.2;
+  font-weight: 700;
+  letter-spacing: -0.7px;
+}
+
+.role-welcome-banner h2 span {
+  color: #145de8;
+}
+
+.role-welcome-banner p {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  color: #405879;
+  font-size: 12px;
+}
+
+.role-welcome-banner .role-welcome-details {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+
+.role-welcome-details svg {
+  width: 18px;
+  height: 18px;
+  flex: 0 0 18px;
+}
+
+@media (max-width: 760px) {
+  .role-welcome-banner {
+    min-height: 145px;
+    padding: 20px;
+    background-position: center, 62% center;
+  }
+
+  .sd .role-welcome-banner {
+    padding: 20px;
+  }
+
+  .role-welcome-banner h2 {
+    max-width: 75%;
+    font-size: 20px;
+  }
+
+  .role-welcome-banner p {
+    max-width: 70%;
+    font-size: 10px;
+  }
+}
+
+@media (max-width: 480px) {
+  .role-welcome-banner {
+    min-height: 135px;
+    background-position: center, 65% center;
+  }
+
+  .role-welcome-banner h2 {
+    font-size: 17px;
+  }
+
+  .role-welcome-banner p {
+    font-size: 9px;
+  }
+}

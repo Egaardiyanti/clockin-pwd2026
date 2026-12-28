@@ -2,12 +2,15 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\IsiIdManual;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class AttendanceSession extends Model
 {
+    use IsiIdManual;
+
     protected $fillable = [
         'class_id',
         'schedule_id',
@@ -24,6 +27,14 @@ class AttendanceSession extends Model
             'start_time' => 'datetime',
             'end_time' => 'datetime',
         ];
+    }
+
+    // Mode sesi mengikuti mode kelas saat sesi dibuka
+    protected static function booted(): void
+    {
+        static::creating(function ($session) {
+            $session->mode = ClassRoom::find($session->class_id)?->mode ?: 'offline';
+        });
     }
 
     // Relasi ke tabel classes

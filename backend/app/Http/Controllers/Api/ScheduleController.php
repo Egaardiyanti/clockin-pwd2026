@@ -30,7 +30,7 @@ class ScheduleController extends Controller
                 'required',
                 Rule::in([
                     'Senin', 'Selasa', 'Rabu',
-                    'Kamis', 'Jumat', 'Sabtu', 'Minggu'
+                    'Kamis', 'Jumat'
                 ])
             ],
             'jam_mulai' => 'required|date_format:H:i',
@@ -66,7 +66,7 @@ class ScheduleController extends Controller
                 'required',
                 Rule::in([
                     'Senin', 'Selasa', 'Rabu',
-                    'Kamis', 'Jumat', 'Sabtu', 'Minggu'
+                    'Kamis', 'Jumat'
                 ])
             ],
             'jam_mulai' => 'required|date_format:H:i',

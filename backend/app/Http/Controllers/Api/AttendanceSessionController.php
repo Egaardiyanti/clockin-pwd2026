@@ -124,6 +124,14 @@ public function open(Request $request)
 
     $lecturer = auth('api')->user();
 
+    // Sabtu dan Minggu hanya untuk kelas pengganti online
+    if (now()->isWeekend() && \App\Models\ClassRoom::find($validated['class_id'])?->mode !== 'online') {
+        return response()->json([
+            'success' => false,
+            'message' => 'Sabtu dan Minggu hanya untuk kelas pengganti online. Ubah mode kelas menjadi online dulu.',
+        ], 422);
+    }
+
     // Pastikan kelas merupakan kelas yang diampu dosen
     $classRoom = \App\Models\ClassRoom::findOrFail(
         $validated['class_id']

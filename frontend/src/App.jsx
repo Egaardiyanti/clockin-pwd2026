@@ -1,6 +1,13 @@
 import { Routes, Route, Navigate, Outlet } from "react-router-dom";
 import Login from "./pages/Login";
+import AdminLayout from "./pages/admin/AdminLayout";
 import AdminDashboard from "./pages/admin/Dashboard/Dashboard";
+import AdminUsers from "./pages/admin/Users/Users";
+import AdminCourses from "./pages/admin/Courses/Courses";
+import AdminClasses from "./pages/admin/Classes/Classes";
+import AdminLocations from "./pages/admin/Locations/Locations";
+import AdminSchedules from "./pages/admin/Schedules/Schedules";
+import { AdminSessions, AdminAttendances, AdminLogs } from "./pages/admin/Monitoring";
 import LecturerDashboard from "./pages/lecturer/Dashboard";
 import StudentDashboard from "./pages/student/Dashboard";
 import Schedule from "./pages/student/Schedule";
@@ -10,12 +17,26 @@ import Courses from "./pages/student/Courses";
 import CourseDetail from "./pages/student/CourseDetail";
 import Profile from "./pages/student/Profile";
 import ProtectedRoute from "./components/ProtectedRoute";
-import Sidebar from "./components/Sidebar";
+import StudentSidebar from "./pages/student/Sidebar";
+import LecturerLayout from "./pages/lecturer/Layout";
+import LecturerSchedules from "./pages/lecturer/Schedules";
+import LecturerClasses from "./pages/lecturer/Classes";
+import LecturerSessions from "./pages/lecturer/AttendanceSessions";
+import LecturerReports from "./pages/lecturer/Reports";
+import LecturerInformation from "./pages/lecturer/Information";
 
 function StudentLayout() {
+  const closeSidebar = () => document.body.classList.remove("sd-side-toggle");
+
   return (
     <div className="student-layout">
-      <Sidebar />
+      <StudentSidebar />
+      <button
+        type="button"
+        className="sd-sidebar-overlay"
+        aria-label="Tutup menu"
+        onClick={closeSidebar}
+      />
       <Outlet />
     </div>
   );
@@ -25,30 +46,34 @@ export default function App() {
   return (
     <Routes>
       <Route path="/login" element={<Login />} />
-      <Route
-        path="/admin"
-        element={
-          <ProtectedRoute role="admin">
-            <AdminDashboard />
-          </ProtectedRoute>
-        }
-      />
-      <Route
-        path="/lecturer"
-        element={
-          <ProtectedRoute role="dosen">
-            <LecturerDashboard />
-          </ProtectedRoute>
-        }
-      />
-      <Route
-        path="/student"
-        element={
-          <ProtectedRoute role="mahasiswa">
-            <StudentDashboard />
-          </ProtectedRoute>
-        }
-      />
+      <Route path="/admin" element={<ProtectedRoute role="admin"><AdminLayout /></ProtectedRoute>}>
+        <Route index element={<AdminDashboard />} />
+        <Route path="users" element={<AdminUsers />} />
+        <Route path="courses" element={<AdminCourses />} />
+        <Route path="classes" element={<AdminClasses />} />
+        <Route path="locations" element={<AdminLocations />} />
+        <Route path="schedules" element={<AdminSchedules />} />
+        <Route path="sessions" element={<AdminSessions />} />
+        <Route path="attendances" element={<AdminAttendances />} />
+        <Route path="activity-logs" element={<AdminLogs />} />
+      </Route>
+            <Route path="/lecturer" element={<ProtectedRoute role="dosen"><LecturerLayout /></ProtectedRoute>}>
+        <Route index element={<LecturerDashboard />} />
+        <Route path="jadwal" element={<LecturerSchedules />} />
+        <Route path="kelas" element={<LecturerClasses />} />
+        <Route path="sesi" element={<LecturerSessions />} />
+        <Route path="rekap" element={<LecturerReports />} />
+        <Route path="informasi" element={<LecturerInformation />} />
+      </Route>
+      <Route path="/student" element={<ProtectedRoute role="mahasiswa"><StudentLayout /></ProtectedRoute>}>
+        <Route index element={<StudentDashboard />} />
+        <Route path="schedule" element={<Schedule />} />
+        <Route path="attendance" element={<AttendanceView />} />
+        <Route path="history" element={<HistoryView />} />
+        <Route path="courses" element={<Courses />} />
+        <Route path="courses/detail" element={<CourseDetail />} />
+        <Route path="profile" element={<Profile />} />
+      </Route>
       <Route path="*" element={<Navigate to="/login" replace />} />
     </Routes>
   );

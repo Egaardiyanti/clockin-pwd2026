@@ -71,18 +71,13 @@ const GroupClockIcon = () => (
 );
 
 /* ---------- Logo ---------- */
-/* Kalau kamu punya file logo resmi, ganti isi komponen ini dengan <img src="/logo-uad.png" /> */
 function UadLogo() {
   return (
-    <div className="flex items-center gap-3">
-      <span className="text-4xl font-medium leading-none tracking-tight text-blue-600 lg:text-[3.4vw]">UAD</span>
-      <span className="h-8 w-px bg-slate-400/70 lg:h-[2.6vw]" />
-      <span className="text-[13px] font-semibold leading-tight text-slate-700 lg:text-[1.05vw]">
-        Universitas
-        <br />
-        Ahmad Dahlan
-      </span>
-    </div>
+    <img
+      src="/logo-uad-color.png"
+      alt="Universitas Ahmad Dahlan"
+      className="h-auto w-44 sm:w-52 lg:w-60"
+    />
   );
 }
 
@@ -260,16 +255,14 @@ export default function Login() {
 
       <div className="relative z-10 flex min-h-screen flex-col px-6 pb-8 pt-8 sm:px-12 lg:px-[6.3%] lg:py-[4.2%]">
         {/* Header */}
-        <header className="flex items-start justify-between">
+        <header className="flex flex-col items-start gap-3 sm:flex-row sm:items-center sm:justify-between">
           <UadLogo />
-          <div className="hidden items-center gap-3 lg:flex">
-            <span className="text-[2.3vw] font-medium leading-none text-blue-600">UAD</span>
-            <span className="h-[1.8vw] w-px bg-slate-400/70" />
-            <span className="text-[max(11px,0.85vw)] font-semibold leading-tight text-slate-700">
-              Pertama
-              <br />
-              Mencerahkan
-            </span>
+          <div className="w-full max-w-[560px] sm:w-[48vw]">
+            <img
+              src="/logo-unggul.png"
+              alt="Akreditasi unggul dan pemeringkatan Universitas Ahmad Dahlan"
+              className="block h-auto w-full"
+            />
           </div>
         </header>
 
