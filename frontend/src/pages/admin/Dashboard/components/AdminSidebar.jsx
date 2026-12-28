@@ -38,8 +38,9 @@ const menuGroups = [
   },
 ];
 
-export default function AdminSidebar() {
+export default function AdminSidebar({ onClose }) {
   const navigate = useNavigate();
+
   const handleLogout = async () => {
     await logout();
     navigate("/login", { replace: true });
@@ -65,6 +66,15 @@ export default function AdminSidebar() {
           <h2>ClockIn</h2>
           <p>Sistem Presensi Perkuliahan</p>
         </div>
+
+        <button
+          type="button"
+          className="admin-sidebar-close"
+          onClick={onClose}
+          aria-label="Tutup menu navigasi"
+        >
+          &times;
+        </button>
       </div>
 
       {/* DASHBOARD */}
@@ -72,6 +82,7 @@ export default function AdminSidebar() {
         <NavLink
           to="/admin"
           end
+          onClick={onClose}
           className={({ isActive }) =>
             `admin-nav-link ${isActive ? "active" : ""}`
           }
@@ -91,6 +102,7 @@ export default function AdminSidebar() {
               <NavLink
                 key={menu.path}
                 to={menu.path}
+                onClick={onClose}
                 className={({ isActive }) =>
                   `admin-nav-link ${isActive ? "active" : ""}`
                 }

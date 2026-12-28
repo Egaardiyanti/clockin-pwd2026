@@ -203,7 +203,12 @@
   margin: 0 auto;
   object-fit: cover;
   opacity: 0.76;
-  -webkit-mask-image: linear-gradient(transparent, #000 45%, #000 85%, transparent);
+  -webkit-mask-image: linear-gradient(
+    transparent,
+    #000 45%,
+    #000 85%,
+    transparent
+  );
   mask-image: linear-gradient(transparent, #000 45%, #000 85%, transparent);
 }
 
@@ -227,30 +232,37 @@
 
 .admin-layout .admin-logout {
   width: 100%;
+  min-height: 36px;
   display: flex;
   align-items: center;
-  gap: 10px;
+  justify-content: center;
+  gap: 8px;
+
   margin-top: 7px;
-  padding: 10px 11px;
-  border: 0;
-  border-radius: 8px;
-  background: transparent;
-  color: #ff9ca8;
+  padding: 7px 10px;
+
+  border: 1px solid rgba(237, 105, 142, 0.35);
+  border-radius: 9px;
+  background: rgba(125, 35, 78, 0.25);
+
+  color: #ff9cab;
   font-family: inherit;
-  font-size: 12px;
-  font-weight: 600;
-  text-align: left;
+  font-size: 11px;
+  font-weight: 700;
+  text-align: center;
   cursor: pointer;
-  transition: background 0.18s ease;
+  transition: all 0.2s ease;
 }
 
 .admin-layout .admin-logout:hover {
-  background: rgba(255, 110, 130, 0.12);
+  background: rgba(180, 50, 90, 0.35);
+  border-color: #ff9cab;
 }
 
 .admin-layout .admin-logout svg {
-  width: 18px;
-  height: 18px;
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
 }
 
 /* -------------------- TOP NAVBAR -------------------- */
@@ -737,7 +749,7 @@
   white-space: nowrap;
 }
 
-/* -------------------- RESPONSIVE -------------------- */
+/* -------------------- RESPONSIVE LAPTOP -------------------- */
 
 @media (max-width: 1450px) {
   .stats {
@@ -769,147 +781,810 @@
   }
 }
 
+/* =========================================
+   ADMIN MOBILE SIDEBAR - DRAWER RESPONSIVE
+========================================= */
+
+/* Hamburger disembunyikan di laptop */
+.admin-menu-toggle {
+  display: none;
+}
+
+/* Tombol X */
+.admin-sidebar-close {
+  display: none;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border: none;
+  border-radius: 7px;
+  background: transparent;
+  color: #fff;
+  cursor: pointer;
+}
+
+.admin-sidebar-close:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+/* Overlay */
+.admin-sidebar-overlay {
+  display: none;
+}
+
+/* Pastikan sidebar laptop tetap normal */
+.admin-sidebar {
+  flex-shrink: 0;
+}
+
+.admin-navigation {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+.admin-sidebar-bottom {
+  flex-shrink: 0;
+}
+
+/* Tombol keluar ukuran ringkas */
+.admin-layout .admin-logout {
+  min-height: 36px;
+  justify-content: center;
+  gap: 8px;
+  padding: 7px 10px;
+  border: 1px solid rgba(237, 105, 142, 0.35);
+  border-radius: 9px;
+  background: rgba(125, 35, 78, 0.25);
+  color: #ff9cab;
+  font-size: 11px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.admin-layout .admin-logout:hover {
+  background: rgba(180, 50, 90, 0.35);
+  border-color: #ff9cab;
+}
+
+.admin-layout .admin-logout svg {
+  width: 16px;
+  height: 16px;
+}
+
+/* HP dan tablet */
 @media (max-width: 760px) {
+  /* Konten memenuhi layar */
   .admin-layout {
-    align-items: stretch;
+    display: block;
+    width: 100%;
+    min-height: 100vh;
   }
 
-  .admin-sidebar {
-    width: 76px;
-    min-width: 76px;
-    padding: 18px 9px;
+  .admin-main {
+    width: 100%;
+    min-width: 0;
+    min-height: 100vh;
   }
 
-  .admin-logo {
-    justify-content: center;
-    margin: 0 0 22px;
+  .admin-content {
+    width: 100%;
+    padding: 13px;
   }
 
-  .admin-logo-text,
-  .sidebar-label,
-  .admin-nav-link > span:last-child,
-  .campus-illustration,
-  .campus-information,
+  /* Sidebar menjadi drawer */
+  .admin-layout .admin-sidebar {
+    position: fixed;
+    inset: 0 auto 0 0;
+    z-index: 1001;
+
+    width: min(280px, 82vw);
+    min-width: 0;
+    height: 100vh;
+    height: 100dvh;
+
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+
+    padding: 14px 12px 12px;
+
+    transform: translateX(-105%);
+    visibility: hidden;
+
+    transition:
+      transform 0.24s ease,
+      visibility 0.24s ease;
+  }
+
+  body.admin-sidebar-open .admin-layout .admin-sidebar {
+    transform: translateX(0);
+    visibility: visible;
+  }
+
+  /* Header sidebar */
+  .admin-sidebar .admin-logo {
+    justify-content: flex-start;
+    gap: 10px;
+    margin: 2px 3px 20px;
+    flex-shrink: 0;
+  }
+
+  .admin-sidebar .admin-logo-text {
+    display: block;
+    flex: 1;
+    min-width: 0;
+  }
+
+  .admin-sidebar .admin-logo h2 {
+    font-size: 19px;
+  }
+
+  .admin-sidebar .admin-logo p {
+    font-size: 9px;
+  }
+
+  .admin-sidebar .logo-icon {
+    width: 39px;
+    height: 39px;
+    flex-basis: 39px;
+  }
+
+  .admin-sidebar-close {
+    display: flex;
+  }
+
+  /* Menu lengkap */
+  .admin-sidebar .admin-navigation {
+    display: flex;
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding: 0 5px;
+    gap: 3px;
+  }
+
+  .admin-sidebar .admin-nav-link {
+    justify-content: flex-start;
+    min-height: 37px;
+    gap: 10px;
+    padding: 8px 10px;
+    font-size: 11px;
+  }
+
+  .admin-sidebar .admin-nav-link > span:last-child {
+    display: block;
+  }
+
+  .admin-sidebar .nav-icon {
+    flex: 0 0 20px;
+  }
+
+  .admin-sidebar .sidebar-label {
+    display: block;
+    font-size: 9px;
+  }
+
+  .admin-sidebar .admin-menu-group {
+    margin-top: 8px;
+    padding-top: 9px;
+  }
+
+  /* Ilustrasi dan informasi kampus */
+  .admin-sidebar .admin-sidebar-bottom {
+    display: block;
+    flex-shrink: 0;
+    margin-top: auto;
+    padding: 7px 5px 5px;
+    text-align: center;
+  }
+
+  .admin-sidebar .campus-illustration {
+    display: block;
+    width: 100%;
+    max-width: 210px;
+    height: 85px;
+    margin: 0 auto;
+    object-fit: contain;
+    opacity: 1;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
+  .admin-sidebar .campus-information {
+    display: grid;
+    gap: 5px;
+    padding: 5px 0 9px;
+  }
+
+  .admin-sidebar .campus-information strong,
+  .admin-sidebar .campus-information span {
+    font-size: 9px;
+  }
+
+  /* Tombol keluar tetap tampil */
   .admin-layout .admin-logout {
-    display: none;
-  }
-
-  .admin-nav-link {
+    display: flex;
+    width: 100%;
+    min-height: 36px;
     justify-content: center;
-    padding: 11px 5px;
+    margin-top: 4px;
   }
 
-  .admin-menu-group {
-    margin-top: 9px;
-    padding-top: 8px;
+  /* Overlay gelap */
+  .admin-sidebar-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: block;
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    border: 0;
+    background: rgba(7, 24, 62, 0.48);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition:
+      opacity 0.24s ease,
+      visibility 0.24s ease;
   }
 
+  body.admin-sidebar-open .admin-sidebar-overlay {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+  }
+
+  /* Navbar */
   .admin-navbar {
+    position: relative;
     min-height: 65px;
-    padding: 10px 15px;
+    justify-content: flex-start;
+    gap: 11px;
+    padding: 10px 13px;
+  }
+
+  .admin-menu-toggle {
+    flex: 0 0 36px;
+    width: 36px;
+    height: 36px;
+    display: grid;
+    place-items: center;
+    padding: 0;
+    border: 0;
+    border-radius: 8px;
+    background: #e8f0ff;
+    color: #145de8;
+    cursor: pointer;
+  }
+
+  .navbar-title {
+    flex: 1;
+    min-width: 0;
   }
 
   .navbar-title h1 {
-    font-size: 16px;
+    font-size: 15px;
   }
 
-  .navbar-title p,
+  .navbar-title p {
+    display: none;
+  }
+
+  .navbar-actions {
+    gap: 7px;
+  }
+
+  .navbar-profile {
+    padding-left: 8px;
+    gap: 0;
+  }
+
   .profile-info,
   .profile-arrow {
     display: none;
   }
 
-  .admin-content {
-    padding: 13px;
-  }
-
-  .stats {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 9px;
-  }
-
-  .admin-layout .stat-card {
-    padding: 11px;
-    grid-template-columns: 39px minmax(0, 1fr);
-  }
-
-  .stat-icon {
-    width: 39px;
-    height: 39px;
-  }
-
-  .stat-card strong {
-    font-size: 19px;
-  }
-
-  .stat-card p,
-  .stat-card small {
-    font-size: 9px;
-  }
-
-  .admin-layout .panel {
-    padding: 14px;
-  }
-
-  .rate {
-    gap: 12px;
-  }
-
-  .donut {
-    width: 135px;
-    height: 135px;
-    flex-basis: 135px;
-  }
-
-  .donut > div {
-    width: 102px;
-    height: 102px;
+  .profile-avatar {
+    width: 34px;
+    height: 34px;
+    font-size: 14px;
   }
 }
 
-@media (max-width: 480px) {
-  .admin-sidebar {
-    width: 60px;
-    min-width: 60px;
-    padding-inline: 6px;
+/* HP kecil */
+@media (max-width: 380px) {
+  .admin-layout .admin-sidebar {
+    width: min(270px, 86vw);
   }
 
-  .logo-icon {
-    width: 38px;
-    height: 38px;
-    flex-basis: 38px;
-  }
-
-  .stats {
-    grid-template-columns: 1fr 1fr;
-  }
-
-  .rate {
-    flex-direction: column;
-  }
-
-  .rate ul {
-    width: 100%;
-  }
-
-  .bars {
-    gap: 5px;
-    padding-inline: 0;
-  }
-
-  .axis {
-    flex-basis: 25px;
-  }
-
-  .bar {
-    width: 68%;
-  }
-
-  .row {
+  .admin-navbar {
+    padding-inline: 10px;
     gap: 8px;
   }
 
-  .row time {
+  .navbar-title h1 {
+    font-size: 13px;
+  }
+
+  .admin-menu-toggle {
+    width: 33px;
+    height: 33px;
+    flex-basis: 33px;
+  }
+}
+
+/* =========================================
+   HIDE ADMIN SIDEBAR SCROLLBAR
+========================================= */
+
+/* Sembunyikan scrollbar sidebar */
+.admin-layout .admin-sidebar,
+.admin-layout .admin-navigation {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+/* Chrome, Edge, Safari */
+.admin-layout .admin-sidebar::-webkit-scrollbar,
+.admin-layout .admin-navigation::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+/* =========================================
+   PERBAIKAN SCROLL SIDEBAR ADMIN DESKTOP
+========================================= */
+
+@media (min-width: 761px) {
+  /* Sidebar menjadi satu area scroll */
+  .admin-layout .admin-sidebar {
+    height: 100vh;
+    overflow-y: auto;
+    overflow-x: hidden;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  .admin-layout .admin-sidebar::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* Menu tidak memiliki scroll sendiri */
+  .admin-layout .admin-navigation {
+    flex: 0 0 auto;
+    overflow: visible;
+  }
+
+  /* Bagian bawah tidak dipaksa memenuhi ruang */
+  .admin-layout .admin-sidebar-bottom {
+    flex-shrink: 0;
+    margin-top: 22px;
+    padding-top: 12px;
+    padding-bottom: 12px;
+  }
+
+  /* Ilustrasi kampus tidak terpotong */
+  .admin-layout .campus-illustration {
+    width: 100%;
+    max-width: 205px;
+    height: auto;
+    max-height: 115px;
+    object-fit: contain;
+  }
+}
+
+/* =========================================
+   POSISI ILUSTRASI KAMPUS ADMIN
+========================================= */
+
+@media (min-width: 761px) {
+  .admin-layout .admin-sidebar-bottom {
+    margin-top: 5px;
+    padding-top: 8px;
+    padding-bottom: 15px;
+  }
+
+  .admin-layout .campus-illustration {
+    width: 100%;
+    max-width: 205px;
+    max-height: 105px;
+    height: 100px;
+    margin: 0 auto;
+    object-fit: contain;
+    object-position: center;
+  }
+
+  .admin-layout .campus-information {
+    padding-top: 5px;
+    padding-bottom: 10px;
+    gap: 6px;
+  }
+}
+
+/* =========================================
+   POSISI ILUSTRASI KAMPUS ADMIN
+========================================= */
+
+@media (min-width: 761px) {
+  .admin-layout .admin-sidebar-bottom {
+    margin-top: 5px;
+    padding-top: 8px;
+    padding-bottom: 15px;
+  }
+
+  .admin-layout .campus-illustration {
+    width: 100%;
+    max-width: 205px;
+    max-height: 105px;
+    height: 100px;
+    margin: 0 auto;
+    object-fit: contain;
+    object-position: center;
+  }
+
+  .admin-layout .campus-information {
+    padding-top: 5px;
+    padding-bottom: 10px;
+    gap: 6px;
+  }
+}
+
+/* =========================================
+   POSISI ILUSTRASI KAMPUS ADMIN
+========================================= */
+
+@media (min-width: 761px) {
+  .admin-layout .admin-sidebar-bottom {
+    margin-top: 5px;
+    padding-top: 8px;
+    padding-bottom: 15px;
+  }
+
+  .admin-layout .campus-illustration {
+    width: 100%;
+    max-width: 205px;
+    max-height: 105px;
+    height: 100px;
+    margin: 0 auto;
+    object-fit: contain;
+    object-position: center;
+  }
+
+  .admin-layout .campus-information {
+    padding-top: 5px;
+    padding-bottom: 10px;
+    gap: 6px;
+  }
+}
+
+/* =========================================
+   POSISI ILUSTRASI KAMPUS ADMIN
+========================================= */
+
+@media (min-width: 761px) {
+  .admin-layout .admin-sidebar-bottom {
+    margin-top: 5px;
+    padding-top: 8px;
+    padding-bottom: 15px;
+  }
+
+  .admin-layout .campus-illustration {
+    width: 100%;
+    max-width: 205px;
+    max-height: 105px;
+    height: 100px;
+    margin: 0 auto;
+    object-fit: contain;
+    object-position: center;
+  }
+
+  .admin-layout .campus-information {
+    padding-top: 5px;
+    padding-bottom: 10px;
+    gap: 6px;
+  }
+}
+
+/* =========================================
+   FIX HAMBURGER MENU MOBILE ADMIN
+========================================= */
+
+@media (max-width: 760px) {
+  .admin-menu-toggle {
+    display: flex !important;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    width: 40px;
+    height: 40px;
+    min-width: 40px;
+    flex: 0 0 40px;
+    padding: 0;
+    background: #e8f0ff;
+    border: 1px solid #d5e3ff;
+    border-radius: 9px;
+    cursor: pointer;
+    z-index: 2;
+  }
+
+  .admin-menu-toggle span {
+    display: block !important;
+    width: 19px;
+    height: 2px;
+    margin: 0;
+    border-radius: 3px;
+    background: #145de8 !important;
+  }
+
+  .navbar-left {
+    display: flex;
+    align-items: center;
+    flex: 1;
+    min-width: 0;
+    gap: 10px;
+  }
+
+  .navbar-title {
+    min-width: 0;
+    flex: 1;
+  }
+}
+
+/* =========================================
+   SCROLLBAR TIPIS SIDEBAR ADMIN
+========================================= */
+
+.admin-layout .admin-navigation {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(174, 198, 235, 0.4) transparent;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+.admin-layout .admin-navigation::-webkit-scrollbar {
+  display: block;
+  width: 4px;
+}
+
+.admin-layout .admin-navigation::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.admin-layout .admin-navigation::-webkit-scrollbar-thumb {
+  background: rgba(174, 198, 235, 0.4);
+  border-radius: 10px;
+}
+
+.admin-layout .admin-navigation::-webkit-scrollbar-thumb:hover {
+  background: rgba(210, 225, 250, 0.7);
+}
+
+/* =========================================
+   FIX RESPONSIVE DASHBOARD ADMIN MOBILE
+========================================= */
+
+@media (max-width: 760px) {
+  /* Mencegah halaman melebar ke samping */
+  .admin-layout {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: hidden;
+  }
+
+  .admin-main {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: hidden;
+  }
+
+  .admin-content {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    padding: 12px;
+    overflow-x: hidden;
+  }
+
+  /* Kartu statistik menjadi 2 kolom */
+  .admin-content .stats {
+    width: 100%;
+    min-width: 0;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .admin-content .stat-card {
+    min-width: 0;
+    grid-template-columns: 38px minmax(0, 1fr);
+    gap: 7px;
+    padding: 11px 9px;
+  }
+
+  .admin-content .stat-icon {
+    width: 38px;
+    height: 38px;
+  }
+
+  .admin-content .stat-card p {
+    white-space: normal;
+    overflow-wrap: anywhere;
     font-size: 9px;
+  }
+
+  .admin-content .stat-card strong {
+    font-size: 19px;
+  }
+
+  .admin-content .stat-card small {
+    white-space: normal;
+    font-size: 9px;
+  }
+
+  /* Grafik dan panel mengikuti lebar layar */
+  .admin-content .charts,
+  .admin-content .bottom {
+    width: 100%;
+    min-width: 0;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .admin-content .panel {
+    min-width: 0;
+    width: 100%;
+  }
+
+  .admin-content .bars {
+    min-width: 0;
+    gap: 5px;
+  }
+}
+
+/* HP dengan layar sangat kecil */
+@media (max-width: 380px) {
+  .admin-content {
+    padding: 9px;
+  }
+
+  .admin-content .stats {
+    gap: 8px;
+  }
+
+  .admin-content .stat-card {
+    grid-template-columns: 32px minmax(0, 1fr);
+    padding: 9px 7px;
+  }
+
+  .admin-content .stat-icon {
+    width: 32px;
+    height: 32px;
+  }
+
+  .admin-content .stat-card strong {
+    font-size: 17px;
+  }
+}
+
+/* =========================================
+   ADMIN MOBILE - STATISTIK 2 KOLOM
+========================================= */
+
+@media (max-width: 760px) {
+  .admin-content .stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .admin-content .stat-card {
+    grid-template-columns: 42px minmax(0, 1fr);
+    gap: 8px;
+    padding: 12px;
+  }
+
+  .admin-content .stat-icon {
+    width: 42px;
+    height: 42px;
+  }
+
+  .admin-content .stat-card p {
+    white-space: normal;
+    font-size: 10px;
+    line-height: 1.35;
+  }
+
+  .admin-content .stat-card strong {
+    font-size: 20px;
+  }
+
+  .admin-content .stat-card small {
+    white-space: normal;
+  }
+}
+
+/* =========================================
+   STATISTIK ADMIN 2 KOLOM HP
+========================================= */
+
+@media screen and (max-width: 760px) {
+  .admin-layout .admin-content .stats {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    width: 100%;
+    gap: 10px;
+  }
+
+  .admin-layout .admin-content .stat-card {
+    min-width: 0;
+    grid-template-columns: 42px minmax(0, 1fr);
+    gap: 8px;
+    padding: 12px;
+  }
+
+  .admin-layout .admin-content .stat-icon {
+    width: 42px;
+    height: 42px;
+  }
+
+  .admin-layout .admin-content .stat-card p {
+    white-space: normal;
+    font-size: 10px;
+    line-height: 1.35;
+  }
+
+  .admin-layout .admin-content .stat-card strong {
+    font-size: 20px;
+  }
+}
+
+/* =========================================
+   PERAPIAN PROFIL ADMIN DESKTOP
+========================================= */
+
+@media (min-width: 761px) {
+  .admin-navbar .navbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .admin-navbar .navbar-profile {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding-left: 16px;
+    border-left: 1px solid #e6ebf3;
+  }
+
+  .admin-navbar .profile-avatar {
+    width: 42px;
+    height: 42px;
+    flex: 0 0 42px;
+  }
+
+  .admin-navbar .profile-info {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 4px;
+    min-width: 55px;
+  }
+
+  .admin-navbar .profile-info h4 {
+    margin: 0;
+    font-size: 12px;
+    line-height: 1.3;
+  }
+
+  .admin-navbar .profile-info span {
+    font-size: 10px;
+    line-height: 1.3;
   }
 }

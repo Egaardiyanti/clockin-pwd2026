@@ -14,19 +14,36 @@ const judul = {
   "/admin/activity-logs": "Log Aktivitas",
 };
 
-export default function AdminNavbar() {
+export default function AdminNavbar({ onMenuClick }) {
   const { pathname } = useLocation();
   const nama = getUser()?.nama || "Admin";
 
   return (
     <header className="admin-navbar">
-      <div className="navbar-title">
-        <h1>{judul[pathname] || "Dasbor Admin"}</h1>
-        <p>Pantau dan kelola seluruh aktivitas sistem ClockIn.</p>
+      <div className="navbar-left">
+        <button
+          type="button"
+          className="admin-menu-toggle"
+          onClick={onMenuClick}
+          aria-label="Buka menu navigasi"
+        >
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+
+        <div className="navbar-title">
+          <h1>{judul[pathname] || "Dasbor Admin"}</h1>
+          <p>Pantau dan kelola seluruh aktivitas sistem ClockIn.</p>
+        </div>
       </div>
 
       <div className="navbar-actions">
-        <Link to="/admin/activity-logs" className="notification-button" aria-label="Aktivitas terbaru">
+        <Link
+          to="/admin/activity-logs"
+          className="notification-button"
+          aria-label="Aktivitas terbaru"
+        >
           <Icon name="bell" size={24} />
         </Link>
 
