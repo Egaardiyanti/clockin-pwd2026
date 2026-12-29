@@ -28,7 +28,7 @@ class MahasiswaDashboardController extends Controller
 
         $hari = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'][now()->dayOfWeek];
 
-        $jadwal = Schedule::whereIn('class_id', $classIds)
+        $jadwal = Schedule::whereIn('class_id', $classes->keys())
             ->where('hari', $hari)
             ->orderBy('jam_mulai')
             ->get()
