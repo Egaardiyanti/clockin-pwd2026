@@ -1,6 +1,5 @@
-import { Link, useLocation } from "react-router-dom";
+import { useLocation } from "react-router-dom";
 import { getUser } from "../../../../services/authService";
-import Icon from "./Icon";
 
 const judul = {
   "/admin": "Dasbor Admin",
@@ -39,14 +38,6 @@ export default function AdminNavbar({ onMenuClick }) {
       </div>
 
       <div className="navbar-actions">
-        <Link
-          to="/admin/activity-logs"
-          className="notification-button"
-          aria-label="Aktivitas terbaru"
-        >
-          <Icon name="bell" size={24} />
-        </Link>
-
         <div className="navbar-profile">
           <div className="profile-avatar">{nama.charAt(0).toUpperCase()}</div>
           <div className="profile-info">

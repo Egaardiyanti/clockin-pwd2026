@@ -10,7 +10,6 @@ const p = {
   calendar: "M4 5h16v16H4zM4 10h16M8 3v4M16 3v4",
   clock: "M12 21a9 9 0 100-18 9 9 0 000 18zM12 7v5l3 2",
   chart: "M5 20v-8M12 20V4M19 20v-11",
-  bell: "M6 16V10a6 6 0 0112 0v6l2 2H4zM10 21h4",
   pulse: "M2 12h4l3-8 6 16 3-8h4",
   play: "M12 21a9 9 0 100-18 9 9 0 000 18zM10 8l6 4-6 4z",
   laptop: "M5 5h14v11H5zM2 19h20",

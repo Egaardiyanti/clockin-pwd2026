@@ -40,7 +40,7 @@ export default function Dashboard() {
 
   return (
     <div className="sd">
-      <Topbar judul="Dashboard" nama={mhs.nama} notifikasi={0} />
+      <Topbar judul="Dashboard" nama={mhs.nama} />
 
       <RoleWelcomeBanner
         title={<>{sapaan}, <span>{mhs.nama.split(' ')[0]}</span>! 👋</>}

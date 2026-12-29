@@ -1,5 +1,4 @@
 .admin-layout .admin-content > * { min-width: 0; }
-.admin-layout .notification-button { text-decoration: none; }
 .admin-layout .panel header h3, .admin-layout .ad-head h3 { margin: 0; }
 .admin-layout .ad-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 14px; }
 .admin-layout .ad-head h3 { font-size: 15px; }

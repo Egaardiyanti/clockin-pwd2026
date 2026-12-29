@@ -7,7 +7,6 @@ const d = {
   user: 'M12 3a4.5 4.5 0 100 9 4.5 4.5 0 000-9zM4 21c0-4 3.5-6 8-6s8 2 8 6',
   logout: 'M10 4H4v16h6M9 12h12M17 8l4 4-4 4',
   menu: 'M3 5h18M3 12h18M3 19h18',
-  bell: 'M6 16V10a6 6 0 0112 0v6l2 2H4zM10 21h4',
   down: 'M6 9l6 6 6-6',
   right: 'M9 5l7 7-7 7',
   arrow: 'M4 12h16M14 6l6 6-6 6',
