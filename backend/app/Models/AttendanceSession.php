@@ -6,6 +6,7 @@ use App\Models\Concerns\IsiIdManual;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Support\Facades\DB;
 
 class AttendanceSession extends Model
 {
@@ -18,6 +19,7 @@ class AttendanceSession extends Model
         'location_id',
         'start_time',
         'end_time',
+        'tutup_otomatis_pada',
         'status',
     ];
 
@@ -26,7 +28,17 @@ class AttendanceSession extends Model
         return [
             'start_time' => 'datetime',
             'end_time' => 'datetime',
+            'tutup_otomatis_pada' => 'datetime',
         ];
+    }
+
+    // Menutup sesi yang batas waktunya sudah lewat. Waktu tutup dicatat sesuai batas tersebut.
+    public static function tutupYangKedaluwarsa(): void
+    {
+        static::where('status', 'aktif')
+            ->whereNotNull('tutup_otomatis_pada')
+            ->where('tutup_otomatis_pada', '<=', now())
+            ->update(['status' => 'ditutup', 'end_time' => DB::raw('tutup_otomatis_pada')]);
     }
 
     // Jika dosen tidak memilih, mode sesi mengikuti mode kelas

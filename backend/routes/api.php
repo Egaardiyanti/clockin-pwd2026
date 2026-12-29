@@ -23,7 +23,7 @@ Route::post('/forgot-password', [PasswordResetController::class, 'sendLink'])->m
 Route::post('/reset-password', [PasswordResetController::class, 'reset'])->middleware('throttle:5,1,reset');
 
 // Semua route berikut membutuhkan autentikasi JWT
-Route::middleware('auth:api')->group(function () {
+Route::middleware(['auth:api', \App\Http\Middleware\TutupSesiKedaluwarsa::class])->group(function () {
 
     // AUTHENTICATION
     Route::post('/logout', [AuthController::class, 'logout']);
@@ -86,6 +86,7 @@ Route::middleware('auth:api')->group(function () {
             Route::post('/attendance-sessions', [$sesi, 'store']);
             Route::get('/attendance-sessions/{id}', [$sesi, 'show'])->whereNumber('id');
             Route::patch('/attendance-sessions/{id}/close', [$sesi, 'close'])->whereNumber('id');
+            Route::patch('/attendance-sessions/{id}/timer', [$sesi, 'aturWaktu'])->whereNumber('id');
             Route::put('/attendance-sessions/{id}/students/{studentId}', [$sesi, 'koreksi'])->whereNumber(['id', 'studentId']);
 
             $info = \App\Http\Controllers\Api\DosenInformationController::class;

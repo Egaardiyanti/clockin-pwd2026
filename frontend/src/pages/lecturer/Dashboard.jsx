@@ -1,10 +1,10 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import { bukaSesi, bukaSesiManual, pesanError, tutupSesi } from "../../services/dosenService";
 import { jam, persen, tanggal } from "./format";
 import RoleWelcomeBanner from "../../components/RoleWelcomeBanner";
 import Icon from "../student/Icons";
-import { Kartu, Pilihan, Status, Tabel } from "./ui";
+import { Isian, Kartu, Pilihan, Status, Tabel } from "./ui";
 import useData from "./useData";
 import SesiPresensi from "./AttendanceSessions";
 
@@ -17,6 +17,20 @@ export default function Dashboard() {
   const [error, setError] = useState("");
   const [kelasDipilih, setKelasDipilih] = useState("");
   const [lokasiDipilih, setLokasiDipilih] = useState("");
+
+  const [caraTutup, setCaraTutup] = useState("manual");
+  const [menit, setMenit] = useState("15");
+  const durasi = caraTutup === "otomatis" ? Number(menit) : null;
+  const durasiValid = durasi === null || (Number.isInteger(durasi) && durasi >= 1 && durasi <= 1440);
+
+  // Selama ada sesi berwaktu, muat ulang berkala agar sesi yang habis waktunya hilang dari daftar
+  const adaTimer = sumber.data?.sesi_aktif.some((s) => s.tutup_otomatis);
+  const { muatUlang } = sumber;
+  useEffect(() => {
+    if (!adaTimer) return;
+    const t = setInterval(muatUlang, 15000);
+    return () => clearInterval(t);
+  }, [adaTimer, muatUlang]);
 
   // Daftar hadir tampil di halaman ini, sesi yang dipilih disimpan di URL (?sesi=ID)
   const lihatSesi = (id) => setParams({ sesi: id }, { replace: true });
@@ -41,7 +55,7 @@ export default function Dashboard() {
 
   const bukaSesiTanpaJadwal = () =>
     jalankan(
-      () => bukaSesiManual(kelasDipilih, lokasiDipilih),
+      () => bukaSesiManual(kelasDipilih, lokasiDipilih, durasi),
       (sesi) => {
         sumber.muatUlang();
         lihatSesi(sesi.id);
@@ -93,11 +107,19 @@ export default function Dashboard() {
                   </Pilihan>
                 )}
               </Status>
+              <Pilihan label="Penutupan presensi" value={caraTutup} onChange={setCaraTutup}>
+                <option value="manual">Manual</option>
+                <option value="otomatis">Otomatis</option>
+              </Pilihan>
+              {caraTutup === "otomatis" && (
+                <Isian label="Durasi (menit)" type="number" min="1" max="1440" value={menit} onChange={(e) => setMenit(e.target.value)} />
+              )}
             </div>
+            <p className="dsn-redup">Pengaturan penutupan juga berlaku untuk tombol Buka Sesi pada jadwal hari ini.</p>
             <button
               type="button"
               className="dsn-btn"
-              disabled={proses || !kelasDipilih || !lokasiDipilih}
+              disabled={proses || !durasiValid || !kelasDipilih || !lokasiDipilih}
               onClick={bukaSesiTanpaJadwal}
             >
               Buka Sesi
@@ -111,6 +133,7 @@ export default function Dashboard() {
                   <strong>{s.kelas}</strong>
                   <p>
                     Sesi aktif sejak {tanggal(s.mulai)}, {jam(s.mulai)}. {s.hadir} dari {s.total} hadir.
+                    {s.tutup_otomatis ? ` Ditutup otomatis pukul ${jam(s.tutup_otomatis)}.` : " Ditutup manual."}
                   </p>
                 </div>
                 <div className="dsn-aksi">
@@ -141,8 +164,11 @@ export default function Dashboard() {
                         <button
                           type="button"
                           className="dsn-btn"
-                          disabled={proses}
-                          onClick={() => jalankan(() => bukaSesi(j.id), (sesi) => lihatSesi(sesi.id))}
+                          disabled={proses || !durasiValid}
+                          onClick={() => jalankan(() => bukaSesi(j.id, durasi), (sesi) => {
+                            sumber.muatUlang();
+                            lihatSesi(sesi.id);
+                          })}
                         >
                           Buka Sesi
                         </button>

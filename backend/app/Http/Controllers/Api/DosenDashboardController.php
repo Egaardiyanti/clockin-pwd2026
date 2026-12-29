@@ -29,6 +29,7 @@ class DosenDashboardController extends Controller
             'id' => $s->id,
             'kelas' => $namaKelas($s->class_id),
             'mulai' => $s->start_time->format('Y-m-d H:i'),
+            'tutup_otomatis' => $s->tutup_otomatis_pada?->format('Y-m-d H:i'),
             'hadir' => $s->attendances->count(),
             'total' => $members->where('class_id', $s->class_id)->count(),
         ];

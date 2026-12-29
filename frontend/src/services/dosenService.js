@@ -5,14 +5,19 @@ const data = (res) => res.data.data;
 
 export const get = (url, params) => api.get(`/dosen${url}`, { params }).then(data);
 
-export const bukaSesi = (scheduleId) =>
-  api.post("/dosen/attendance-sessions", { schedule_id: scheduleId }).then(data);
+// durasiMenit null = ditutup manual
+export const bukaSesi = (scheduleId, durasiMenit) =>
+  api.post("/dosen/attendance-sessions", { schedule_id: scheduleId, durasi_menit: durasiMenit }).then(data);
 
-export const bukaSesiManual = (classId, locationId) =>
+export const bukaSesiManual = (classId, locationId, durasiMenit) =>
   api.post("/dosen/attendance-sessions/open", {
     class_id: classId,
+    durasi_menit: durasiMenit,
     ...(locationId === "online" ? { mode: "online" } : { mode: "offline", location_id: locationId }),
   }).then(data);
+
+export const aturWaktuSesi = (id, durasiMenit) =>
+  api.patch(`/dosen/attendance-sessions/${id}/timer`, { durasi_menit: durasiMenit }).then(data);
 
 export const tutupSesi = (id) => api.patch(`/dosen/attendance-sessions/${id}/close`).then(data);
 

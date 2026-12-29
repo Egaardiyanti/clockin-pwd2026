@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { useSearchParams } from "react-router-dom";
-import { pesanError, tutupSesi } from "../../services/dosenService";
+import { aturWaktuSesi, pesanError, tutupSesi } from "../../services/dosenService";
 import { jam, namaKelas, tanggal } from "./format";
 import { Isian, Kartu, Pilihan, Status, Tabel } from "./ui";
 import useData from "./useData";
@@ -12,6 +12,7 @@ function DetailSesi({ id, onDitutup }) {
   const sumber = useData(`/attendance-sessions/${id}`);
   const [proses, setProses] = useState(false);
   const [error, setError] = useState("");
+  const [menit, setMenit] = useState("10");
   const aktif = sumber.data?.status === "aktif";
   const { muatUlang } = sumber;
 
@@ -28,6 +29,20 @@ function DetailSesi({ id, onDitutup }) {
     setError("");
     try {
       await tutupSesi(id);
+      muatUlang();
+      onDitutup();
+    } catch (e) {
+      setError(pesanError(e));
+    } finally {
+      setProses(false);
+    }
+  };
+
+  const aturWaktu = async (durasi) => {
+    setProses(true);
+    setError("");
+    try {
+      await aturWaktuSesi(id, durasi);
       muatUlang();
       onDitutup();
     } catch (e) {
@@ -81,7 +96,28 @@ function DetailSesi({ id, onDitutup }) {
           />
           {error && <p className="dsn-error" role="alert">{error}</p>}
           {s.status === "aktif" && (
-            <button type="button" className="dsn-btn" disabled={proses} onClick={tutup}>Tutup Sesi</button>
+            <>
+              <p>{s.tutup_otomatis ? `Ditutup otomatis pada ${tanggal(s.tutup_otomatis)} pukul ${jam(s.tutup_otomatis)}.` : "Sesi ini ditutup manual."}</p>
+              <div className="dsn-filter">
+                <Isian label="Tutup otomatis dalam (menit)" type="number" min="1" max="1440" value={menit} onChange={(e) => setMenit(e.target.value)} />
+              </div>
+              <div className="dsn-aksi">
+                <button
+                  type="button"
+                  className="dsn-btn sekunder"
+                  disabled={proses || !Number.isInteger(Number(menit)) || Number(menit) < 1 || Number(menit) > 1440}
+                  onClick={() => aturWaktu(Number(menit))}
+                >
+                  Atur waktu
+                </button>
+                {s.tutup_otomatis && (
+                  <button type="button" className="dsn-btn sekunder" disabled={proses} onClick={() => aturWaktu(null)}>
+                    Ubah ke manual
+                  </button>
+                )}
+                <button type="button" className="dsn-btn" disabled={proses} onClick={tutup}>Tutup Sekarang</button>
+              </div>
+            </>
           )}
         </Kartu>
       )}

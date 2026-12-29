@@ -121,6 +121,7 @@ public function open(Request $request)
         'schedule_id' => 'nullable|exists:schedules,id',
         'location_id' => 'required_unless:mode,online|nullable|exists:locations,id',
         'mode' => 'nullable|in:offline,online',
+        'durasi_menit' => 'nullable|integer|between:1,1440',
     ]);
 
     $mode = $validated['mode']
@@ -196,6 +197,7 @@ public function open(Request $request)
         'location_id' => $locationId,
         'start_time' => now(),
         'end_time' => null,
+        'tutup_otomatis_pada' => isset($validated['durasi_menit']) ? now()->addMinutes((int) $validated['durasi_menit']) : null,
         'status' => 'aktif',
     ]);
     $session->mode = $mode ?: 'offline';

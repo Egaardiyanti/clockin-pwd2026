@@ -116,6 +116,7 @@ function Sesi({ sesi, selesai }) {
       <div className="sd-attendance-summary">
         <span>Dosen: {sesi.dosen}</span>
         <span>Dibuka: {formatWaktu(sesi.mulai)}</span>
+        {sesi.tutup_otomatis && <span>Ditutup otomatis: {formatWaktu(sesi.tutup_otomatis)}</span>}
         <span>{online ? 'Kelas online, tanpa GPS' : `${sesi.lokasi.nama}, radius ${sesi.lokasi.radius} m`}</span>
         {online && sesi.link && <a href={sesi.link} target="_blank" rel="noreferrer">Buka link pertemuan</a>}
       </div>
