@@ -81,6 +81,7 @@ Route::middleware('auth:api')->group(function () {
             Route::post('/attendance-sessions', [$sesi, 'store']);
             Route::get('/attendance-sessions/{id}', [$sesi, 'show'])->whereNumber('id');
             Route::patch('/attendance-sessions/{id}/close', [$sesi, 'close'])->whereNumber('id');
+            Route::put('/attendance-sessions/{id}/students/{studentId}', [$sesi, 'koreksi'])->whereNumber(['id', 'studentId']);
 
             $info = \App\Http\Controllers\Api\DosenInformationController::class;
 

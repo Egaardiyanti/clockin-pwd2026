@@ -4,6 +4,7 @@ import { pesanError, tutupSesi } from "../../services/dosenService";
 import { jam, namaKelas, tanggal } from "./format";
 import { Isian, Kartu, Pilihan, Status, Tabel } from "./ui";
 import useData from "./useData";
+import api from "../../services/api";
 
 const meter = (n) => (n === null || n === undefined ? "-" : `${Math.round(n)} m`);
 
@@ -36,6 +37,23 @@ function DetailSesi({ id, onDitutup }) {
     }
   };
 
+  const koreksi = async (m) => {
+    const aksi = m.hadir ? "Batalkan kehadiran" : "Tandai hadir";
+    const alasan = window.prompt(`${aksi} untuk ${m.nama}. Tulis alasannya:`)?.trim();
+    if (!alasan) return;
+    setProses(true);
+    setError("");
+    try {
+      await api.put(`/dosen/attendance-sessions/${id}/students/${m.id}`, { hadir: !m.hadir, alasan });
+      muatUlang();
+      onDitutup();
+    } catch (e) {
+      setError(pesanError(e));
+    } finally {
+      setProses(false);
+    }
+  };
+
   return (
     <Status sumber={sumber}>
       {(s) => (
@@ -50,10 +68,15 @@ function DetailSesi({ id, onDitutup }) {
             kolom={[
               { judul: "Nama", isi: (m) => m.nama },
               { judul: "Status", isi: (m) => <span className={m.hadir ? "dsn-hadir" : "dsn-belum"}>{m.hadir ? "Hadir" : "Belum hadir"}</span> },
-              { judul: "Foto", isi: (m) => (m.foto_url ? <a href={m.foto_url} target="_blank" rel="noreferrer">Lihat foto</a> : "-") },
+              { judul: "Foto", isi: (m) => (m.foto_url ? <a href={m.foto_url} target="_blank" rel="noreferrer">Lihat foto</a> : m.manual ? "Diinput dosen" : "-") },
               { judul: "Waktu", isi: (m) => jam(m.waktu) },
               { judul: "Jarak", isi: (m) => meter(m.jarak) },
               { judul: "Akurasi GPS", isi: (m) => meter(m.akurasi) },
+              { judul: "Koreksi", isi: (m) => (
+                <button type="button" className="dsn-btn sekunder" disabled={proses} onClick={() => koreksi(m)}>
+                  {m.hadir ? "Batalkan" : "Tandai hadir"}
+                </button>
+              ) },
             ]}
           />
           {error && <p className="dsn-error" role="alert">{error}</p>}
@@ -66,53 +89,39 @@ function DetailSesi({ id, onDitutup }) {
   );
 }
 
-export default function AttendanceSessions() {
+// Bagian presensi di Dashboard: daftar hadir sesi yang dipilih dan riwayat sesi
+export default function SesiPresensi({ sesiAktif, onBerubah }) {
   const [classId, setClassId] = useState("");
   const [tgl, setTgl] = useState("");
-  // Sesi yang dipilih disimpan di URL (?sesi=ID), jadi bisa dibuka langsung dari Dashboard
   const [params, setParams] = useSearchParams();
   const dipilih = Number(params.get("sesi")) || null;
   const setDipilih = (id) => setParams({ sesi: id }, { replace: true });
 
   const kelas = useData("/classes");
-  const aktif = useData("/dashboard");
   const riwayat = useData("/attendance-sessions", {
     class_id: classId || undefined,
     tanggal: tgl || undefined,
   });
 
-  const idDetail = dipilih ?? aktif.data?.sesi_aktif[0]?.id;
+  const idDetail = dipilih ?? sesiAktif[0]?.id;
+  const aktif = sesiAktif.some((s) => s.id === idDetail);
 
-  const setelahDitutup = () => {
+  // Riwayat dimuat ulang saat ada sesi dibuka atau ditutup
+  const tanda = sesiAktif.map((s) => s.id).join();
+  const { muatUlang } = riwayat;
+  useEffect(() => {
+    muatUlang();
+  }, [tanda, muatUlang]);
+
+  const setelahBerubah = () => {
     setDipilih(idDetail);
-    aktif.muatUlang();
-    riwayat.muatUlang();
+    onBerubah();
+    muatUlang();
   };
 
   return (
     <>
-      <Status sumber={aktif}>
-        {(d) => (
-          <>
-            {!idDetail && (
-              <Kartu judul="Sesi aktif">
-                <p className="dsn-redup">Belum ada sesi dibuka. Buka sesi dari jadwal hari ini di Dashboard.</p>
-              </Kartu>
-            )}
-            {d.sesi_aktif.length > 1 && (
-              <div className="dsn-aksi">
-                {d.sesi_aktif.map((s) => (
-                  <button type="button" key={s.id} className="dsn-btn sekunder" aria-pressed={idDetail === s.id} onClick={() => setDipilih(s.id)}>
-                    {s.kelas}
-                  </button>
-                ))}
-              </div>
-            )}
-          </>
-        )}
-      </Status>
-
-      {idDetail && <DetailSesi key={idDetail} id={idDetail} onDitutup={setelahDitutup} />}
+      {idDetail && <DetailSesi key={`${idDetail}-${aktif}`} id={idDetail} onDitutup={setelahBerubah} />}
 
       <Kartu judul="Riwayat sesi">
         <div className="dsn-filter">
