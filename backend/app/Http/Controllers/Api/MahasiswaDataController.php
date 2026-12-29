@@ -45,7 +45,8 @@ class MahasiswaDataController extends Controller
                 'latitude' => $a->latitude,
                 'longitude' => $a->longitude,
                 'jarak' => $a->distance_meter,
-                'foto' => asset('storage/'.$a->photo_path),
+                'manual' => $a->photo_path === '',
+                'foto' => $a->photo_path ? asset('storage/'.$a->photo_path) : null,
             ])]);
     }
 }
