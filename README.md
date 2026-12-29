@@ -99,10 +99,15 @@ npm run build
 
 Koleksi API untuk Postman tersedia di [ClockIn - Milestone 2.postman_collection.json](./ClockIn%20-%20Milestone%202.postman_collection.json). URL default menunjuk ke backend lokal `http://127.0.0.1:8000`.
 
-1. Buat dan pilih environment lokal di Postman. Isi `email` dan `password` dengan akun admin lokal; jangan masukkan nilainya ke collection atau commit.
-2. Jalankan **Login**. Test collection menyimpan JWT ke variable environment `admin_token` lokal. Untuk skenario 403, login sebagai mahasiswa secara terpisah lalu isi `mahasiswa_token` di environment lokal.
-3. Request detail/update/delete menggunakan ID contoh. Pastikan ID tersebut ada di database lokal dan jangan jalankan request delete terhadap database bersama atau production.
-4. Test **Server Error (500) - isolated local DB failure** adalah fault injection manual. Jalankan hanya pada backend lokal terisolasi yang koneksi databasenya sengaja dibuat tidak tersedia; lewati saat menjalankan regression collection biasa. Pulihkan `.env` dan jalankan `php artisan config:clear` setelahnya.
+Folder **11 - Milestone 2 Error Scenarios** berisi hanya enam skenario error yang diminta. Jalankan terhadap backend dan database lokal yang terisolasi; jangan gunakan database online atau database bersama. Jangan jalankan seluruh collection untuk pengujian ini karena folder lain berisi request CRUD, termasuk DELETE.
+
+1. Buat dan pilih environment lokal di Postman. Isi `email` dan `password` dengan akun lokal; jangan masukkan kredensial ke collection atau commit.
+2. Jalankan request **Login** dengan akun admin, lalu jalankan lagi dengan akun mahasiswa. Script Login menyimpan token menurut role ke `admin_token` atau `mahasiswa_token`.
+3. Jalankan folder **11 - Milestone 2 Error Scenarios**. Request 401 memakai **No Auth**; 403 memakai token mahasiswa; 404 dan 422 memakai token admin. Body 422 adalah JSON kosong `{}`.
+4. Untuk 429, tunggu setidaknya 60 detik sejak pemanggilan `forgot-password` sebelumnya, lalu jalankan subfolder **429 Too Many Requests** secara berurutan. Lima request pertama diharapkan 200, request keenam 429. Email memakai domain `.test` dan sebaiknya tidak terdaftar pada database lokal.
+5. Skenario 500 adalah manual dan harus dijalankan paling akhir. Hanya gunakan backend dengan database MySQL/MariaDB lokal yang terisolasi; SQLite tidak memakai `DB_HOST`. Simpan salinan `.env` secara privat, set `APP_DEBUG=false` dan `DB_HOST` ke host lokal yang tidak valid, jalankan `php artisan config:clear`, lalu restart backend dan kirim request **500 Internal Server Error - Local DB Unavailable** sekali. Setelah itu pulihkan `.env`, jalankan `php artisan config:clear`, lalu restart backend. Jangan lakukan pada database bersama/online. Jika tidak ada MySQL/MariaDB lokal terisolasi, tandai 500 belum diuji.
+
+Hasil test otomatis backend tidak membuktikan request Postman sudah dijalankan. Catat PASS/FAIL hanya setelah melihat status aktual di Postman.
 
 Collection memeriksa status HTTP, payload sukses, dan bentuk respons error 4xx/5xx. Request dengan input SQL/XSS adalah smoke test, bukan pengganti audit keamanan atau pengujian XSS di browser.
 
