@@ -29,11 +29,11 @@ class AttendanceSession extends Model
         ];
     }
 
-    // Mode sesi mengikuti mode kelas saat sesi dibuka
+    // Jika dosen tidak memilih, mode sesi mengikuti mode kelas
     protected static function booted(): void
     {
         static::creating(function ($session) {
-            $session->mode = ClassRoom::find($session->class_id)?->mode ?: 'offline';
+            $session->mode = $session->mode ?: (ClassRoom::find($session->class_id)?->mode ?: 'offline');
         });
     }
 

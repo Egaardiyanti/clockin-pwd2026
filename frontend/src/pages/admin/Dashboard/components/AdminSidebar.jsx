@@ -34,6 +34,7 @@ const menuGroups = [
     title: "SISTEM",
     items: [
       { label: "Log Aktivitas", path: "/admin/activity-logs", icon: "clock" },
+      { label: "Ganti Password", path: "/admin/password", icon: "user" },
     ],
   },
 ];

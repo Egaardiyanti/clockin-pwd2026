@@ -3,6 +3,8 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
+use App\Models\ActivityLog;
+use App\Models\Attendance;
 use App\Models\AttendanceSession;
 use App\Models\ClassMember;
 use App\Models\ClassRoom;
@@ -61,7 +63,8 @@ class DosenSessionController extends Controller
                     'nama' => $m->student->nama,
                     'nim' => $m->student->nim,
                     'hadir' => (bool) $p,
-                    'foto_url' => $p && Storage::disk('public')->exists($p->photo_path)
+                    'manual' => $p && $p->photo_path === '',
+                    'foto_url' => $p && $p->photo_path && Storage::disk('public')->exists($p->photo_path)
                         ? asset('storage/' . $p->photo_path) : null,
                     'waktu' => $p?->attendance_time->format('Y-m-d H:i'),
                     'jarak' => $p?->distance_meter === null ? null : (float) $p->distance_meter,
@@ -75,7 +78,7 @@ class DosenSessionController extends Controller
             'data' => [
                 'id' => $sesi->id,
                 'kelas' => $this->namaKelas($sesi->classRoom),
-                'ruangan' => $sesi->schedule?->ruangan,
+                'ruangan' => $sesi->mode === 'online' ? 'Online' : $sesi->schedule?->ruangan,
                 'mulai' => $sesi->start_time->format('Y-m-d H:i'),
                 'status' => $sesi->status,
                 'mahasiswa' => $mahasiswa,
@@ -146,6 +149,44 @@ class DosenSessionController extends Controller
     private function idKelasSaya()
     {
         return ClassRoom::where('lecturer_id', auth('api')->id())->pluck('id');
+    }
+
+    // Koreksi oleh dosen: tandai hadir atau batalkan, alasannya masuk log aktivitas
+    public function koreksi(Request $request, int $id, int $studentId)
+    {
+        $data = $request->validate([
+            'hadir' => 'required|boolean',
+            'alasan' => 'required|string|max:255',
+        ]);
+        $sesi = $this->sesiSaya($id);
+        $anggota = ClassMember::with('student')->where('class_id', $sesi->class_id)
+            ->where('student_id', $studentId)->firstOrFail();
+
+        DB::transaction(function () use ($sesi, $anggota, $data) {
+            $kunci = ['session_id' => $sesi->id, 'student_id' => $anggota->student_id];
+
+            if ($data['hadir']) {
+                // photo_path kosong menandai presensi yang diinput dosen
+                $berubah = Attendance::firstOrCreate($kunci, [
+                    'photo_path' => '',
+                    'attendance_time' => $sesi->status === 'aktif' ? now() : $sesi->start_time,
+                    'status' => 'hadir',
+                ])->wasRecentlyCreated;
+            } else {
+                $berubah = Attendance::where($kunci)->delete() > 0;
+            }
+
+            if ($berubah) {
+                ActivityLog::create([
+                    'user_id' => auth('api')->id(),
+                    'action' => 'koreksi_presensi',
+                    'description' => ($data['hadir'] ? 'Menandai hadir ' : 'Membatalkan kehadiran ')
+                        . "{$anggota->student->nama} ({$anggota->student->nim}), sesi #{$sesi->id}. Alasan: {$data['alasan']}",
+                ]);
+            }
+        });
+
+        return response()->json(['success' => true, 'message' => 'Presensi diperbarui.']);
     }
 
     private function sesiSaya(int $id): AttendanceSession

@@ -11,6 +11,7 @@ const menuGroups = [
     items: [
       { to: '/student/schedule', label: 'Jadwal Kuliah', icon: 'calendar' },
       { to: '/student/courses', label: 'Mata Kuliah Saya', icon: 'book' },
+      { to: '/student/information', label: 'Informasi Kuliah', icon: 'megaphone' },
     ],
   },
   {

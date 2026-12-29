@@ -14,6 +14,7 @@ import Schedule from "./pages/student/Schedule";
 import AttendanceView from "./pages/student/AttendanceView";
 import HistoryView from "./pages/student/HistoryView";
 import Courses from "./pages/student/Courses";
+import StudentInformation from "./pages/student/Information";
 import CourseDetail from "./pages/student/CourseDetail";
 import Profile from "./pages/student/Profile";
 import ProtectedRoute from "./components/ProtectedRoute";
@@ -21,9 +22,10 @@ import StudentSidebar from "./pages/student/Sidebar";
 import LecturerLayout from "./pages/lecturer/Layout";
 import LecturerSchedules from "./pages/lecturer/Schedules";
 import LecturerClasses from "./pages/lecturer/Classes";
-import LecturerSessions from "./pages/lecturer/AttendanceSessions";
 import LecturerReports from "./pages/lecturer/Reports";
 import LecturerInformation from "./pages/lecturer/Information";
+
+import GantiPassword from "./components/GantiPassword";
 
 function StudentLayout() {
   const closeSidebar = () => document.body.classList.remove("sd-side-toggle");
@@ -56,14 +58,16 @@ export default function App() {
         <Route path="sessions" element={<AdminSessions />} />
         <Route path="attendances" element={<AdminAttendances />} />
         <Route path="activity-logs" element={<AdminLogs />} />
+        <Route path="password" element={<GantiPassword />} />
       </Route>
             <Route path="/lecturer" element={<ProtectedRoute role="dosen"><LecturerLayout /></ProtectedRoute>}>
         <Route index element={<LecturerDashboard />} />
         <Route path="jadwal" element={<LecturerSchedules />} />
         <Route path="kelas" element={<LecturerClasses />} />
-        <Route path="sesi" element={<LecturerSessions />} />
+        <Route path="sesi" element={<Navigate to="/lecturer" replace />} />
         <Route path="rekap" element={<LecturerReports />} />
         <Route path="informasi" element={<LecturerInformation />} />
+        <Route path="password" element={<GantiPassword />} />
       </Route>
       <Route path="/student" element={<ProtectedRoute role="mahasiswa"><StudentLayout /></ProtectedRoute>}>
         <Route index element={<StudentDashboard />} />
@@ -71,6 +75,7 @@ export default function App() {
         <Route path="attendance" element={<AttendanceView />} />
         <Route path="history" element={<HistoryView />} />
         <Route path="courses" element={<Courses />} />
+        <Route path="information" element={<StudentInformation />} />
         <Route path="courses/detail" element={<CourseDetail />} />
         <Route path="profile" element={<Profile />} />
       </Route>

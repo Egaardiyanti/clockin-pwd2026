@@ -18,8 +18,8 @@ const menuGroups = [
   {
     title: "PRESENSI",
     items: [
-      { to: "/lecturer/sesi", label: "Sesi Presensi", icon: "clock" },
       { to: "/lecturer/rekap", label: "Rekap Presensi", icon: "clipboard" },
+      { to: "/lecturer/password", label: "Ganti Password", icon: "file" },
     ],
   },
 ];

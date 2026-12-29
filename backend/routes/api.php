@@ -23,6 +23,7 @@ Route::middleware('auth:api')->group(function () {
     // AUTHENTICATION
     Route::post('/logout', [AuthController::class, 'logout']);
     Route::get('/user', [AuthController::class, 'me']);
+    Route::put('/password', [AuthController::class, 'changePassword'])->middleware('throttle:5,1');
 
     // RBAC ADMIN
     Route::middleware(['role:admin', \App\Http\Middleware\CatatAktivitas::class])->group(function () {
@@ -80,6 +81,7 @@ Route::middleware('auth:api')->group(function () {
             Route::post('/attendance-sessions', [$sesi, 'store']);
             Route::get('/attendance-sessions/{id}', [$sesi, 'show'])->whereNumber('id');
             Route::patch('/attendance-sessions/{id}/close', [$sesi, 'close'])->whereNumber('id');
+            Route::put('/attendance-sessions/{id}/students/{studentId}', [$sesi, 'koreksi'])->whereNumber(['id', 'studentId']);
 
             $info = \App\Http\Controllers\Api\DosenInformationController::class;
 
@@ -116,6 +118,7 @@ Route::middleware('auth:api')->group(function () {
         Route::post('/mahasiswa/profile/photo', [\App\Http\Controllers\Api\MahasiswaProfileController::class, 'updatePhoto']);
         Route::put('/mahasiswa/profile/password', [\App\Http\Controllers\Api\MahasiswaProfileController::class, 'updatePassword']);
         Route::get('/mahasiswa/classes', [\App\Http\Controllers\Api\MahasiswaDataController::class, 'classes']);
+        Route::get('/mahasiswa/information', [\App\Http\Controllers\Api\MahasiswaDataController::class, 'information']);
         Route::get('/mahasiswa/history', [\App\Http\Controllers\Api\MahasiswaDataController::class, 'history']);
         Route::get('/mahasiswa/dashboard', [\App\Http\Controllers\Api\MahasiswaDashboardController::class, 'index']);
         Route::get(

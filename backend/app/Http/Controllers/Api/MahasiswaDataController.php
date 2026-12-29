@@ -3,6 +3,9 @@
 namespace App\Http\Controllers\Api;
 
 use App\Http\Controllers\Controller;
+use App\Models\Agenda;
+use App\Models\Announcement;
+use App\Models\Material;
 use App\Models\Attendance;
 use App\Models\ClassMember;
 use App\Models\ClassRoom;
@@ -34,6 +37,37 @@ class MahasiswaDataController extends Controller
             ])]);
     }
 
+    // Pengumuman, materi, dan agenda dari kelas yang diikuti mahasiswa
+    public function information()
+    {
+        $ids = ClassMember::where('student_id', auth('api')->id())->pluck('class_id');
+        $pengumuman = Announcement::whereIn('class_id', $ids)->latest('id')->get()->groupBy('class_id');
+        $materi = Material::whereIn('class_id', $ids)->latest('id')->get()->groupBy('class_id');
+        $agenda = Agenda::whereIn('class_id', $ids)->orderBy('tenggat')->get()->groupBy('class_id');
+        $jam = fn ($j) => $j ? substr($j, 0, 5) : null;
+
+        return response()->json(['data' => ClassRoom::with('course')->whereIn('id', $ids)->get()
+            ->map(fn ($k) => [
+                'id' => $k->id,
+                'kelas' => $k->course->nama_mata_kuliah.' - '.$k->nama_kelas,
+                'pengumuman' => $pengumuman->get($k->id, collect())->map(fn ($p) => [
+                    'id' => $p->id,
+                    'jenis' => $p->jenis,
+                    'isi' => $p->isi,
+                    'tanggal' => $p->tanggal,
+                    'tanggal_baru' => $p->tanggal_baru,
+                    'jam_mulai' => $jam($p->jam_mulai),
+                    'jam_selesai' => $jam($p->jam_selesai),
+                ])->values(),
+                'materi' => $materi->get($k->id, collect())->map(fn ($m) => [
+                    'id' => $m->id,
+                    'judul' => $m->judul,
+                    'file_url' => asset('storage/'.$m->file_path),
+                ])->values(),
+                'agenda' => $agenda->get($k->id, collect())->map->only(['id', 'judul', 'tenggat'])->values(),
+            ])]);
+    }
+
     public function history()
     {
         return response()->json(['data' => Attendance::with('session.classRoom.course')
@@ -46,8 +80,9 @@ class MahasiswaDataController extends Controller
                 'latitude' => $a->latitude,
                 'longitude' => $a->longitude,
                 'jarak' => $a->distance_meter,
+                'manual' => $a->photo_path === '',
                 'foto' => $a->photo_path && Storage::disk('public')->exists($a->photo_path)
-                    ? '/storage/'.$a->photo_path
+                    ? asset('storage/'.$a->photo_path)
                     : null,
             ])]);
     }

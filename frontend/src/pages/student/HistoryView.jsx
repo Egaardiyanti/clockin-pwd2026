@@ -42,18 +42,22 @@ export default function HistoryView() {
               </button>
             ) : (
               <div className="sd-history-photo-missing" role="status">
-                Selfie tidak tersedia untuk presensi ini.
+                  {record.manual
+                    ? 'Presensi diinput dosen; selfie tidak tersedia.'
+                    : 'Selfie tidak tersedia untuk presensi ini.'}
               </div>
             )}
             <Rows data={[
               ['Waktu', record.waktu],
               ['Status', 'Hadir'],
-              ['Lokasi', record.online
-                ? 'Online'
-                : <a href={`https://www.google.com/maps?q=${record.latitude},${record.longitude}`} target="_blank" rel="noreferrer">
+                ['Lokasi', record.manual
+                  ? 'Diinput dosen'
+                  : record.online
+                    ? 'Online'
+                    : <a href={`https://www.google.com/maps?q=${record.latitude},${record.longitude}`} target="_blank" rel="noreferrer">
                     {record.latitude}, {record.longitude}
                   </a>],
-              ...(record.online ? [] : [['Jarak', `${Math.round(record.jarak)} m`]]),
+                ...(record.online || record.manual ? [] : [['Jarak', `${Math.round(record.jarak)} m`]]),
             ]} />
           </Card>
         ))}

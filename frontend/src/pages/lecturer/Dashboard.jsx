@@ -1,14 +1,15 @@
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useSearchParams } from "react-router-dom";
 import { bukaSesi, bukaSesiManual, pesanError, tutupSesi } from "../../services/dosenService";
 import { jam, persen, tanggal } from "./format";
 import RoleWelcomeBanner from "../../components/RoleWelcomeBanner";
 import Icon from "../student/Icons";
 import { Kartu, Pilihan, Status, Tabel } from "./ui";
 import useData from "./useData";
+import SesiPresensi from "./AttendanceSessions";
 
 export default function Dashboard() {
-  const navigate = useNavigate();
+  const [, setParams] = useSearchParams();
   const sumber = useData("/dashboard");
   const daftarKelas = useData("/classes");
   const daftarLokasi = useData("/locations");
@@ -17,7 +18,8 @@ export default function Dashboard() {
   const [kelasDipilih, setKelasDipilih] = useState("");
   const [lokasiDipilih, setLokasiDipilih] = useState("");
 
-  const lihatSesi = (id) => navigate(`/lecturer/sesi?sesi=${id}`);
+  // Daftar hadir tampil di halaman ini, sesi yang dipilih disimpan di URL (?sesi=ID)
+  const lihatSesi = (id) => setParams({ sesi: id }, { replace: true });
 
   const jalankan = async (aksi, lanjut) => {
     setProses(true);
@@ -86,6 +88,7 @@ export default function Dashboard() {
                 {(lokasi) => (
                   <Pilihan label="Lokasi presensi" value={lokasiDipilih} onChange={setLokasiDipilih}>
                     <option value="">Pilih lokasi</option>
+                    <option value="online">Online</option>
                     {lokasi.map((l) => <option key={l.id} value={l.id}>{l.nama_lokasi}</option>)}
                   </Pilihan>
                 )}
@@ -149,6 +152,8 @@ export default function Dashboard() {
               />
             )}
           </Kartu>
+
+          <SesiPresensi sesiAktif={d.sesi_aktif} onBerubah={sumber.muatUlang} />
 
           <dl className="dsn-statistik">
             {[

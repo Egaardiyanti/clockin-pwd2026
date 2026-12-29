@@ -119,16 +119,31 @@ public function open(Request $request)
     $validated = $request->validate([
         'class_id' => 'required|exists:classes,id',
         'schedule_id' => 'nullable|exists:schedules,id',
-        'location_id' => 'required|exists:locations,id',
+        'location_id' => 'required_unless:mode,online|nullable|exists:locations,id',
+        'mode' => 'nullable|in:offline,online',
     ]);
+
+    $mode = $validated['mode']
+        ?? \App\Models\ClassRoom::find($validated['class_id'])?->mode;
+
+    // Kolom location_id wajib diisi, tetapi tidak dipakai untuk sesi online
+    $locationId = $validated['location_id']
+        ?? \App\Models\Location::orderBy('id')->value('id');
+
+    if (!$locationId) {
+        return response()->json([
+            'success' => false,
+            'message' => 'Belum ada data lokasi. Minta admin menambahkannya.',
+        ], 422);
+    }
 
     $lecturer = auth('api')->user();
 
     // Sabtu dan Minggu hanya untuk kelas pengganti online
-    if (now()->isWeekend() && \App\Models\ClassRoom::find($validated['class_id'])?->mode !== 'online') {
+    if (now()->isWeekend() && $mode !== 'online') {
         return response()->json([
             'success' => false,
-            'message' => 'Sabtu dan Minggu hanya untuk kelas pengganti online. Ubah mode kelas menjadi online dulu.',
+            'message' => 'Sabtu dan Minggu hanya untuk kelas pengganti online. Pilih Online pada lokasi presensi.',
         ], 422);
     }
 
@@ -174,15 +189,17 @@ public function open(Request $request)
         ], 409);
     }
 
-    $session = AttendanceSession::create([
+    $session = new AttendanceSession([
         'class_id' => $validated['class_id'],
         'schedule_id' => $validated['schedule_id'] ?? null,
         'lecturer_id' => $lecturer->id,
-        'location_id' => $validated['location_id'],
+        'location_id' => $locationId,
         'start_time' => now(),
         'end_time' => null,
         'status' => 'aktif',
     ]);
+    $session->mode = $mode ?: 'offline';
+    $session->save();
 
     return response()->json([
         'success' => true,
