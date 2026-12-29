@@ -1,5 +1,23 @@
 .sd .sd-row { display: flex; justify-content: space-between; gap: 12px; padding: 11px 4px; border-bottom: 1px solid #e5ecf8; font-size: 14px; }
 .sd-row span { color: #5b6b8c; }
+.sd .sd-profile-photo { display: grid; place-items: center; min-height: 150px; overflow: hidden; border: 1px dashed #60a5fa; border-radius: 10px; background: #eef4fd; color: #0b55e0; font-size: 14px; }
+.sd .sd-profile-photo img { display: block; width: 100%; height: 220px; object-fit: cover; }
+.sd .sd-profile-file { display: none; }
+.sd .sd-profile-field { display: grid; flex: 1; min-width: 180px; gap: 6px; color: #5b6b8c; font-size: 12px; }
+.sd .sd-profile-field .sd-input { width: 100%; min-width: 0; box-sizing: border-box; }
+.sd .sd-profile-message { margin: 0 0 14px; padding: 11px 14px; border-radius: 9px; font-size: 13px; }
+.sd .sd-profile-message.error { background: #ffe4e8; color: #a3132c; }
+.sd .sd-profile-message.success { background: #dcf7e8; color: #0b6b3a; }
+.sd .sd-profile-loading { color: #5b6b8c; }
+.sd .sd-history-photo-button { position: relative; display: block; width: 100%; padding: 0; overflow: hidden; border: 0; border-radius: 8px; background: #eaf1fd; cursor: zoom-in; }
+.sd .sd-history-photo { display: block; width: 100%; max-height: 220px; object-fit: cover; }
+.sd .sd-history-photo-button span { position: absolute; right: 8px; bottom: 8px; padding: 5px 9px; border-radius: 20px; background: rgba(8, 28, 67, .78); color: #fff; font-size: 11px; }
+.sd .sd-history-photo-missing { display: grid; min-height: 120px; place-items: center; padding: 14px; border: 1px dashed #b6c8e8; border-radius: 8px; background: #f4f8fe; color: #64748b; font-size: 13px; text-align: center; }
+.sd-history-photo-overlay { position: fixed; z-index: 1200; inset: 0; display: grid; place-items: center; padding: 24px; background: rgba(8, 19, 42, .78); }
+.sd-history-photo-dialog { position: relative; width: min(900px, 100%); max-height: calc(100vh - 48px); padding: 16px; overflow: auto; border-radius: 14px; background: #fff; box-shadow: 0 24px 80px rgba(0, 0, 0, .35); }
+.sd-history-photo-dialog img { display: block; width: 100%; max-height: calc(100vh - 130px); object-fit: contain; border-radius: 8px; background: #0a2668; }
+.sd-history-photo-dialog p { margin: 12px 36px 0 0; color: #102a5c; font-size: 13px; font-weight: 600; }
+.sd-history-photo-close { position: absolute; z-index: 1; top: 20px; right: 20px; width: 36px; height: 36px; border: 0; border-radius: 50%; background: rgba(8, 19, 42, .78); color: #fff; font-size: 25px; line-height: 1; cursor: pointer; }
 .sd .sd-btn { display: block; width: 100%; margin-top: 14px; padding: 12px; border: 0; border-radius: 8px; background: #0b55e0; color: #fff; font: 700 14px 'Plus Jakarta Sans', sans-serif; text-align: center; text-decoration: none; cursor: pointer; }
 .sd .sd-btn:disabled { background: #cbd5e1; color: #334155; cursor: not-allowed; }
 .sd .sd-tools { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; }

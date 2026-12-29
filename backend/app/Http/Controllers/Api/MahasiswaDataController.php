@@ -7,6 +7,7 @@ use App\Models\Attendance;
 use App\Models\ClassMember;
 use App\Models\ClassRoom;
 use App\Models\Schedule;
+use Illuminate\Support\Facades\Storage;
 
 // Data milik mahasiswa yang sedang login
 class MahasiswaDataController extends Controller
@@ -45,7 +46,9 @@ class MahasiswaDataController extends Controller
                 'latitude' => $a->latitude,
                 'longitude' => $a->longitude,
                 'jarak' => $a->distance_meter,
-                'foto' => asset('storage/'.$a->photo_path),
+                'foto' => $a->photo_path && Storage::disk('public')->exists($a->photo_path)
+                    ? '/storage/'.$a->photo_path
+                    : null,
             ])]);
     }
 }

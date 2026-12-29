@@ -76,6 +76,54 @@ class MahasiswaAttendanceTest extends TestCase
         $this->assertDatabaseCount('attendances', 0);
     }
 
+    public function test_student_history_returns_a_viewable_url_for_uploaded_selfie(): void
+    {
+        Storage::fake('public');
+        [$student, $session, $location] = $this->makeStudentSession();
+        $photoPath = 'attendance-photos/selfie.png';
+        Storage::disk('public')->put($photoPath, 'test selfie');
+
+        Attendance::create([
+            'session_id' => $session->id,
+            'student_id' => $student->id,
+            'photo_path' => $photoPath,
+            'latitude' => $location->latitude,
+            'longitude' => $location->longitude,
+            'accuracy_meter' => 10,
+            'distance_meter' => 0,
+            'attendance_time' => now(),
+            'status' => 'hadir',
+        ]);
+
+        $this->actingAs($student, 'api')
+            ->getJson('/api/mahasiswa/history')
+            ->assertOk()
+            ->assertJsonPath('data.0.foto', '/storage/'.$photoPath);
+    }
+
+    public function test_student_history_does_not_link_to_a_missing_selfie_file(): void
+    {
+        Storage::fake('public');
+        [$student, $session, $location] = $this->makeStudentSession();
+
+        Attendance::create([
+            'session_id' => $session->id,
+            'student_id' => $student->id,
+            'photo_path' => 'attendance-photos/missing.png',
+            'latitude' => $location->latitude,
+            'longitude' => $location->longitude,
+            'accuracy_meter' => 10,
+            'distance_meter' => 0,
+            'attendance_time' => now(),
+            'status' => 'hadir',
+        ]);
+
+        $this->actingAs($student, 'api')
+            ->getJson('/api/mahasiswa/history')
+            ->assertOk()
+            ->assertJsonPath('data.0.foto', null);
+    }
+
     private function makeStudentSession(): array
     {
         $student = User::create([
