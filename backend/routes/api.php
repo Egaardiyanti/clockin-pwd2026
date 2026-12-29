@@ -2,6 +2,7 @@
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Api\AuthController;
+use App\Http\Controllers\Api\PasswordResetController;
 use App\Http\Controllers\Api\CourseController;
 use App\Http\Controllers\Api\UserController;
 use App\Http\Controllers\Api\LocationController;
@@ -16,6 +17,10 @@ use App\Http\Controllers\Api\ActivityLogController;
 
 // Login tidak membutuhkan token
 Route::post('/login', [AuthController::class, 'login']);
+
+// Lupa password (khusus dosen dan mahasiswa)
+Route::post('/forgot-password', [PasswordResetController::class, 'sendLink'])->middleware('throttle:5,1,forgot');
+Route::post('/reset-password', [PasswordResetController::class, 'reset'])->middleware('throttle:5,1,reset');
 
 // Semua route berikut membutuhkan autentikasi JWT
 Route::middleware('auth:api')->group(function () {
