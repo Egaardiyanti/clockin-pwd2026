@@ -21,7 +21,6 @@ import StudentSidebar from "./pages/student/Sidebar";
 import LecturerLayout from "./pages/lecturer/Layout";
 import LecturerSchedules from "./pages/lecturer/Schedules";
 import LecturerClasses from "./pages/lecturer/Classes";
-import LecturerSessions from "./pages/lecturer/AttendanceSessions";
 import LecturerReports from "./pages/lecturer/Reports";
 import LecturerInformation from "./pages/lecturer/Information";
 
@@ -64,7 +63,7 @@ export default function App() {
         <Route index element={<LecturerDashboard />} />
         <Route path="jadwal" element={<LecturerSchedules />} />
         <Route path="kelas" element={<LecturerClasses />} />
-        <Route path="sesi" element={<LecturerSessions />} />
+        <Route path="sesi" element={<Navigate to="/lecturer" replace />} />
         <Route path="rekap" element={<LecturerReports />} />
         <Route path="informasi" element={<LecturerInformation />} />
         <Route path="password" element={<GantiPassword />} />

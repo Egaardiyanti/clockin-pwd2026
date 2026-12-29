@@ -11,7 +11,7 @@ export const bukaSesi = (scheduleId) =>
 export const bukaSesiManual = (classId, locationId) =>
   api.post("/dosen/attendance-sessions/open", {
     class_id: classId,
-    location_id: locationId,
+    ...(locationId === "online" ? { mode: "online" } : { mode: "offline", location_id: locationId }),
   }).then(data);
 
 export const tutupSesi = (id) => api.patch(`/dosen/attendance-sessions/${id}/close`).then(data);

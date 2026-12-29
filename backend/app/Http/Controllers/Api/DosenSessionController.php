@@ -78,7 +78,7 @@ class DosenSessionController extends Controller
             'data' => [
                 'id' => $sesi->id,
                 'kelas' => $this->namaKelas($sesi->classRoom),
-                'ruangan' => $sesi->schedule?->ruangan,
+                'ruangan' => $sesi->mode === 'online' ? 'Online' : $sesi->schedule?->ruangan,
                 'mulai' => $sesi->start_time->format('Y-m-d H:i'),
                 'status' => $sesi->status,
                 'mahasiswa' => $mahasiswa,
