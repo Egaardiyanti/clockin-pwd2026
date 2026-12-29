@@ -47,6 +47,7 @@ class MahasiswaAttendanceController extends Controller
                         'radius' => (int) $session->location->radius,
                     ],
                     'mode' => $session->mode,
+                    'tutup_otomatis' => $session->tutup_otomatis_pada?->format('Y-m-d H:i'),
                     'link' => $session->classRoom->link_pertemuan,
                     'sudah_presensi' => (bool) $attendance,
                     'waktu_presensi' => $attendance?->attendance_time?->format('Y-m-d H:i'),
@@ -88,7 +89,7 @@ class MahasiswaAttendanceController extends Controller
                     'Anda bukan anggota kelas pada sesi ini.',
                 );
 
-                if ($session->status !== 'aktif') {
+                if ($session->status !== 'aktif' || $session->tutup_otomatis_pada?->lte(now())) {
                     throw ValidationException::withMessages([
                         'sesi' => 'Sesi presensi ini sudah ditutup.',
                     ]);

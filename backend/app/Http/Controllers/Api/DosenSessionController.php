@@ -81,6 +81,7 @@ class DosenSessionController extends Controller
                 'ruangan' => $sesi->mode === 'online' ? 'Online' : $sesi->schedule?->ruangan,
                 'mulai' => $sesi->start_time->format('Y-m-d H:i'),
                 'status' => $sesi->status,
+                'tutup_otomatis' => $sesi->tutup_otomatis_pada?->format('Y-m-d H:i'),
                 'mahasiswa' => $mahasiswa,
             ],
         ]);
@@ -89,7 +90,10 @@ class DosenSessionController extends Controller
     // Hanya pada hari jadwalnya, dan sekali per jadwal per hari
     public function store(Request $request)
     {
-        $data = $request->validate(['schedule_id' => 'required|integer']);
+        $data = $request->validate([
+            'schedule_id' => 'required|integer',
+            'durasi_menit' => 'nullable|integer|between:1,1440',
+        ]);
 
         $sesi = DB::transaction(function () use ($data) {
             $jadwal = Schedule::whereIn('class_id', $this->idKelasSaya())
@@ -118,6 +122,7 @@ class DosenSessionController extends Controller
                 'lecturer_id' => auth('api')->id(),
                 'location_id' => $jadwal->location_id,
                 'start_time' => now(),
+                'tutup_otomatis_pada' => isset($data['durasi_menit']) ? now()->addMinutes((int) $data['durasi_menit']) : null,
                 'status' => 'aktif',
             ]);
         });
@@ -144,6 +149,23 @@ class DosenSessionController extends Controller
             'message' => 'Sesi presensi ditutup.',
             'data' => ['id' => $sesi->id, 'status' => $sesi->status],
         ]);
+    }
+
+    // durasi_menit dihitung dari sekarang; null = kembali ke tutup manual
+    public function aturWaktu(Request $request, int $id)
+    {
+        $data = $request->validate(['durasi_menit' => 'present|nullable|integer|between:1,1440']);
+        $sesi = $this->sesiSaya($id);
+
+        if ($sesi->status !== 'aktif') {
+            throw ValidationException::withMessages(['status' => 'Sesi ini sudah ditutup.']);
+        }
+
+        $sesi->update([
+            'tutup_otomatis_pada' => $data['durasi_menit'] === null ? null : now()->addMinutes((int) $data['durasi_menit']),
+        ]);
+
+        return response()->json(['success' => true, 'message' => 'Waktu penutupan diperbarui.', 'data' => ['id' => $sesi->id]]);
     }
 
     private function idKelasSaya()
