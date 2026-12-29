@@ -57,6 +57,26 @@ class AuthController extends Controller
         ], 200);
     }
 
+    // GANTI PASSWORD (semua peran)
+    public function changePassword(Request $request)
+    {
+        $data = $request->validate([
+            'password_lama' => 'required|current_password:api',
+            'password_baru' => 'required|string|min:8|max:72|different:password_lama|confirmed',
+        ], [
+            'password_lama.current_password' => 'Password lama salah.',
+            'password_baru.min' => 'Password baru minimal 8 karakter.',
+            'password_baru.max' => 'Password baru maksimal 72 karakter.',
+            'password_baru.different' => 'Password baru harus berbeda dari yang lama.',
+            'password_baru.confirmed' => 'Konfirmasi password tidak sama.',
+        ]);
+
+        // otomatis di-hash oleh cast 'hashed' pada model User
+        JWTAuth::user()->update(['password' => $data['password_baru']]);
+
+        return response()->json(['success' => true, 'message' => 'Password berhasil diganti.']);
+    }
+
     // PROFILE / ME
     public function me()
     {
