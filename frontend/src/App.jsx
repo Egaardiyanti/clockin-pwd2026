@@ -14,6 +14,7 @@ import Schedule from "./pages/student/Schedule";
 import AttendanceView from "./pages/student/AttendanceView";
 import HistoryView from "./pages/student/HistoryView";
 import Courses from "./pages/student/Courses";
+import StudentInformation from "./pages/student/Information";
 import CourseDetail from "./pages/student/CourseDetail";
 import Profile from "./pages/student/Profile";
 import ProtectedRoute from "./components/ProtectedRoute";
@@ -74,6 +75,7 @@ export default function App() {
         <Route path="attendance" element={<AttendanceView />} />
         <Route path="history" element={<HistoryView />} />
         <Route path="courses" element={<Courses />} />
+        <Route path="information" element={<StudentInformation />} />
         <Route path="courses/detail" element={<CourseDetail />} />
         <Route path="profile" element={<Profile />} />
       </Route>
