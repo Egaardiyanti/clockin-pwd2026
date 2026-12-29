@@ -1,6 +1,7 @@
 import Page, { Card, Rows } from './Page'
+import GantiPassword from '../../components/GantiPassword'
 
-// Tampilan saja: tombol simpan dan upload belum tersambung ke backend.
+// Tampilan saja: tombol simpan dan upload foto belum tersambung ke backend.
 export default function Profile() {
   return (
     <Page judul="Profil Saya">
@@ -18,12 +19,7 @@ export default function Profile() {
           <button className="sd-btn">Simpan perubahan</button>
         </Card>
         <Card judul="Ubah password" icon="lock" className="sd-full">
-          <div className="sd-tools">
-            <input className="sd-input" type="password" placeholder="Password lama" />
-            <input className="sd-input" type="password" placeholder="Password baru" />
-            <input className="sd-input" type="password" placeholder="Konfirmasi" />
-          </div>
-          <button className="sd-btn">Ubah password</button>
+          <GantiPassword />
         </Card>
       </div>
     </Page>

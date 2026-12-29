@@ -25,6 +25,8 @@ import LecturerSessions from "./pages/lecturer/AttendanceSessions";
 import LecturerReports from "./pages/lecturer/Reports";
 import LecturerInformation from "./pages/lecturer/Information";
 
+import GantiPassword from "./components/GantiPassword";
+
 function StudentLayout() {
   const closeSidebar = () => document.body.classList.remove("sd-side-toggle");
 
@@ -56,6 +58,7 @@ export default function App() {
         <Route path="sessions" element={<AdminSessions />} />
         <Route path="attendances" element={<AdminAttendances />} />
         <Route path="activity-logs" element={<AdminLogs />} />
+        <Route path="password" element={<GantiPassword />} />
       </Route>
             <Route path="/lecturer" element={<ProtectedRoute role="dosen"><LecturerLayout /></ProtectedRoute>}>
         <Route index element={<LecturerDashboard />} />
@@ -64,6 +67,7 @@ export default function App() {
         <Route path="sesi" element={<LecturerSessions />} />
         <Route path="rekap" element={<LecturerReports />} />
         <Route path="informasi" element={<LecturerInformation />} />
+        <Route path="password" element={<GantiPassword />} />
       </Route>
       <Route path="/student" element={<ProtectedRoute role="mahasiswa"><StudentLayout /></ProtectedRoute>}>
         <Route index element={<StudentDashboard />} />

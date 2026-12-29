@@ -23,6 +23,7 @@ Route::middleware('auth:api')->group(function () {
     // AUTHENTICATION
     Route::post('/logout', [AuthController::class, 'logout']);
     Route::get('/user', [AuthController::class, 'me']);
+    Route::put('/password', [AuthController::class, 'changePassword'])->middleware('throttle:5,1');
 
     // RBAC ADMIN
     Route::middleware(['role:admin', \App\Http\Middleware\CatatAktivitas::class])->group(function () {
