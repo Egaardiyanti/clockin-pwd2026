@@ -772,7 +772,9 @@
 .sd-side .sd-navigation {
   flex: 1;
   min-height: 0;
-  overflow: hidden;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
   gap: 2px;
   padding: 0 14px;
 }

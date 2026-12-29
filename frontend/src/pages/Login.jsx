@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { login } from "../services/authService";
 import { homeByRole } from "../components/ProtectedRoute";
 
@@ -516,6 +516,12 @@ export default function Login() {
                     <EyeIcon off={!showPassword} />
                   </button>
                 </label>
+
+                <div className="text-right">
+                  <Link to="/lupa-password" className="text-sm font-medium text-blue-600 hover:underline">
+                    Lupa password?
+                  </Link>
+                </div>
 
                 {error && (
                   <p

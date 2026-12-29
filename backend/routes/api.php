@@ -2,6 +2,7 @@
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Api\AuthController;
+use App\Http\Controllers\Api\PasswordResetController;
 use App\Http\Controllers\Api\CourseController;
 use App\Http\Controllers\Api\UserController;
 use App\Http\Controllers\Api\LocationController;
@@ -17,8 +18,12 @@ use App\Http\Controllers\Api\ActivityLogController;
 // Login tidak membutuhkan token
 Route::post('/login', [AuthController::class, 'login']);
 
+// Lupa password (khusus dosen dan mahasiswa)
+Route::post('/forgot-password', [PasswordResetController::class, 'sendLink'])->middleware('throttle:5,1,forgot');
+Route::post('/reset-password', [PasswordResetController::class, 'reset'])->middleware('throttle:5,1,reset');
+
 // Semua route berikut membutuhkan autentikasi JWT
-Route::middleware('auth:api')->group(function () {
+Route::middleware(['auth:api', \App\Http\Middleware\TutupSesiKedaluwarsa::class])->group(function () {
 
     // AUTHENTICATION
     Route::post('/logout', [AuthController::class, 'logout']);
@@ -81,6 +86,7 @@ Route::middleware('auth:api')->group(function () {
             Route::post('/attendance-sessions', [$sesi, 'store']);
             Route::get('/attendance-sessions/{id}', [$sesi, 'show'])->whereNumber('id');
             Route::patch('/attendance-sessions/{id}/close', [$sesi, 'close'])->whereNumber('id');
+            Route::patch('/attendance-sessions/{id}/timer', [$sesi, 'aturWaktu'])->whereNumber('id');
             Route::put('/attendance-sessions/{id}/students/{studentId}', [$sesi, 'koreksi'])->whereNumber(['id', 'studentId']);
 
             $info = \App\Http\Controllers\Api\DosenInformationController::class;
