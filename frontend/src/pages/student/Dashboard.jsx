@@ -18,9 +18,24 @@ export default function Dashboard() {
   const [error, setError] = useState('')
 
   useEffect(() => {
-    api.get('/mahasiswa/dashboard')
-      .then((res) => setData(res.data.data))
-      .catch((e) => setError(e.response?.data?.message || 'Gagal memuat dashboard'))
+    let batal = false
+
+    async function muatDashboard() {
+      try {
+        const response = await api.get('/mahasiswa/dashboard')
+        if (!batal) setData(response.data.data)
+      } catch (requestError) {
+        if (!batal) {
+          setError(
+            requestError.response?.data?.message
+              || 'Tidak dapat memuat dashboard. Periksa koneksi backend lalu coba lagi.',
+          )
+        }
+      }
+    }
+
+    muatDashboard()
+    return () => { batal = true }
   }, [])
 
   if (error) return <div className="sd"><Topbar judul="Dashboard" /><p className="sd-empty">{error}</p></div>

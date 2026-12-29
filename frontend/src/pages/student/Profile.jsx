@@ -26,20 +26,22 @@ export default function Profile() {
 
   useEffect(() => {
     let active = true
-    api.get('/mahasiswa/profile')
-      .then(({ data }) => {
+
+    async function muatProfil() {
+      try {
+        const { data } = await api.get('/mahasiswa/profile')
         if (!active) return
         setProfile(data.data)
         setNama(data.data.nama || '')
         setNomorHp(data.data.nomor_hp || '')
-      })
-      .catch((requestError) => {
+      } catch (requestError) {
         if (active) setError(pesanError(requestError))
-      })
-      .finally(() => {
+      } finally {
         if (active) setLoading(false)
-      })
+      }
+    }
 
+    muatProfil()
     return () => {
       active = false
     }

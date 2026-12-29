@@ -1,4 +1,5 @@
-import { Crud, Halaman, useData } from '../ui'
+import { Crud, Halaman } from '../ui'
+import { useData } from '../data'
 
 const kosong = { kode_mata_kuliah: '', nama_mata_kuliah: '', sks: '' }
 

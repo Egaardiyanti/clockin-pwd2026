@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import api from '../../services/api'
-import { Halaman, Tabel, pesanError, useData } from './ui'
+import { Halaman, Tabel } from './ui'
+import { pesanError, useData } from './data'
 import { waktu } from './waktu'
 
 const namaKelas = (classes, id) => {
@@ -19,7 +20,7 @@ export function AdminSessions() {
   const { data, error, muat } = useData(['attendance-sessions', 'classes'])
   const [gagal, setGagal] = useState('')
 
-  async function tutup(s) {
+  async function tutup(s, waktuSekarang) {
     if (!window.confirm('Tutup sesi presensi ini?')) return
     setGagal('')
     // API meminta waktu dalam format lengkap saat memperbarui sesi
@@ -31,7 +32,7 @@ export function AdminSessions() {
         lecturer_id: s.lecturer_id,
         location_id: s.location_id,
         start_time: mulai.toISOString(),
-        end_time: new Date(Math.max(Date.now(), mulai.getTime() + 1000)).toISOString(),
+        end_time: new Date(Math.max(waktuSekarang, mulai.getTime() + 1000)).toISOString(),
         status: 'ditutup',
       })
       await muat()
@@ -54,7 +55,7 @@ export function AdminSessions() {
               ['Selesai', (s) => waktu(s.end_time)],
               ['Status', (s) => s.status],
             ]}
-            aksi={(s) => (s.status === 'aktif' ? <button type="button" className="ad-btn ad-kecil ad-merah" onClick={() => tutup(s)}>Tutup</button> : '-')}
+            aksi={(s) => (s.status === 'aktif' ? <button type="button" className="ad-btn ad-kecil ad-merah" onClick={() => tutup(s, Date.now())}>Tutup</button> : '-')}
           />
         </Kartu>
       )}

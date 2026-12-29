@@ -145,10 +145,11 @@ function Sesi({ sesi, selesai }) {
 }
 
 export default function AttendanceView() {
-  const { data, error, muat } = useData('/mahasiswa/attendance-sessions')
+  const { data, error, memuat, muat } = useData('/mahasiswa/attendance-sessions')
   return (
     <Page judul="Presensi">
       {error && <p className="sd-presensi-message error" role="alert">{error}</p>}
+      {memuat && <p className="sd-empty" role="status">Memuat sesi presensi...</p>}
       {data?.length === 0 && <p className="sd-empty">Belum ada sesi presensi aktif untuk kelas Anda.</p>}
       <div className="sd-grid">
         {data?.map((s) => <Sesi key={s.id} sesi={s} selesai={muat} />)}

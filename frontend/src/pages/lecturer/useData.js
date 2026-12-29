@@ -10,10 +10,18 @@ export default function useData(url, params) {
   useEffect(() => {
     if (!kunci) return;
     let batal = false;
-    const [u, p] = JSON.parse(kunci);
-    get(u, p)
-      .then((data) => !batal && setHasil({ kunci, data, error: "" }))
-      .catch((e) => !batal && setHasil({ kunci, data: null, error: pesanError(e) }));
+
+    async function muatData() {
+      const [u, p] = JSON.parse(kunci);
+      try {
+        const data = await get(u, p);
+        if (!batal) setHasil({ kunci, data, error: "" });
+      } catch (error) {
+        if (!batal) setHasil({ kunci, data: null, error: pesanError(error) });
+      }
+    }
+
+    muatData();
     return () => {
       batal = true;
     };

@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import api from '../../../services/api'
-import { Crud, Halaman, Tabel, pesanError, useData } from '../ui'
+import { Crud, Halaman, Tabel } from '../ui'
+import { pesanError, useData } from '../data'
 
 const kosong = { course_id: '', lecturer_id: '', nama_kelas: '' }
 

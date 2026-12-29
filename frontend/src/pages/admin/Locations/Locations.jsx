@@ -1,4 +1,5 @@
-import { Crud, Halaman, useData } from '../ui'
+import { Crud, Halaman } from '../ui'
+import { useData } from '../data'
 
 const kosong = { nama_lokasi: '', latitude: '', longitude: '', radius: '100' }
 

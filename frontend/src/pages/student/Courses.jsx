@@ -3,10 +3,11 @@ import Page, { Card, Rows } from './Page'
 import useData from './useData'
 
 export default function Courses() {
-  const { data, error } = useData('/mahasiswa/classes')
+  const { data, error, memuat } = useData('/mahasiswa/classes')
   return (
     <Page judul="Mata Kuliah Saya">
       {error && <p role="alert">{error}</p>}
+      {memuat && <p className="sd-empty" role="status">Memuat mata kuliah...</p>}
       {data?.length === 0 && <p className="sd-empty">Belum ada mata kuliah. Admin belum mendaftarkan Anda ke kelas.</p>}
       <div className="sd-grid">
         {data?.map((m) => (

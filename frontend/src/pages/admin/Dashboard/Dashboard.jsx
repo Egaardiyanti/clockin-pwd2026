@@ -1,6 +1,7 @@
 import StatCard from './components/StatCard'
 import Icon from './components/Icon'
-import { Halaman, useData } from '../ui'
+import { Halaman } from '../ui'
+import { useData } from '../data'
 import { jam, waktu } from '../waktu'
 import { getUser } from '../../../services/authService'
 import RoleWelcomeBanner from '../../../components/RoleWelcomeBanner'

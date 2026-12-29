@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { login } from "../services/authService";
-import { homeByRole } from "../components/ProtectedRoute";
+import { homeByRole } from "../services/roleRoutes";
 
 const FONT = "'Inter', system-ui, sans-serif";
 const FONT_LOGO = "'Poppins', 'Inter', system-ui, sans-serif";

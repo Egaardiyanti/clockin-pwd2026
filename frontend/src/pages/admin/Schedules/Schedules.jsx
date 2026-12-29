@@ -1,4 +1,5 @@
-import { Crud, Halaman, useData } from '../ui'
+import { Crud, Halaman } from '../ui'
+import { useData } from '../data'
 
 const hari = ['Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat']
 const kosong = { class_id: '', location_id: '', hari: '', jam_mulai: '', jam_selesai: '', ruangan: '' }

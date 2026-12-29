@@ -1,11 +1,6 @@
 import { Navigate } from "react-router-dom";
 import { getUser } from "../services/authService";
-
-const homeByRole = {
-  admin: "/admin",
-  dosen: "/lecturer",
-  mahasiswa: "/student",
-};
+import { homeByRole } from "../services/roleRoutes";
 
 export default function ProtectedRoute({ role, children }) {
   const user = getUser();
@@ -15,5 +10,3 @@ export default function ProtectedRoute({ role, children }) {
   }
   return children;
 }
-
-export { homeByRole };

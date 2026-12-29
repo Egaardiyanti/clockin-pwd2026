@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { getUser } from '../../../services/authService'
-import { Crud, Halaman, useData } from '../ui'
+import { Crud, Halaman } from '../ui'
+import { useData } from '../data'
 
 const kosong = { nama: '', email: '', password: '', role: '', nim: '', nidn: '', status: '1' }
 const filterPeran = [

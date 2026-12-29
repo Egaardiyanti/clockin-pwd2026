@@ -1,16 +1,16 @@
-# React + Vite
+# ClockIn frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+React/Vite frontend untuk aplikasi ClockIn. Panduan konfigurasi environment, backend, database tim, dan deployment tersedia di [README utama](../README.md).
 
-Currently, two official plugins are available:
+## Menjalankan frontend lokal
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Dari PowerShell:
 
-## React Compiler
+```powershell
+Set-Location frontend
+npm ci
+if (!(Test-Path .env.local)) { Copy-Item .env.example .env.local }
+npm run dev -- --host 0.0.0.0 --port 5173
+```
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+Jalankan pemeriksaan dengan `npm run lint` dan build produksi dengan `npm run build`.

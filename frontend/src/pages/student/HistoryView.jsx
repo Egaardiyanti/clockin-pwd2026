@@ -3,7 +3,7 @@ import Page, { Card, Rows } from './Page'
 import useData from './useData'
 
 export default function HistoryView() {
-  const { data, error } = useData('/mahasiswa/history')
+  const { data, error, memuat } = useData('/mahasiswa/history')
   const [selectedPhoto, setSelectedPhoto] = useState(null)
   const [failedPhotos, setFailedPhotos] = useState({})
 
@@ -21,6 +21,7 @@ export default function HistoryView() {
   return (
     <Page judul="Riwayat Presensi">
       {error && <p role="alert">{error}</p>}
+      {memuat && <p className="sd-empty" role="status">Memuat riwayat presensi...</p>}
       {data?.length === 0 && <p className="sd-empty">Belum ada riwayat presensi.</p>}
       <div className="sd-grid">
         {data?.map((record) => (

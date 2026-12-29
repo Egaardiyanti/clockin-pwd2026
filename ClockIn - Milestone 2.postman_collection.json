@@ -47,48 +47,9 @@
                 "api",
                 "login"
               ]
-            }
-          },
-          "response": []
-        },
-        {
-          "name": "Logout",
-          "request": {
+            },
             "auth": {
-              "type": "bearer",
-              "bearer": [
-                {
-                  "key": "token",
-                  "value": "",
-                  "type": "string"
-                }
-              ]
-            },
-            "method": "POST",
-            "header": [],
-            "body": {
-              "mode": "raw",
-              "raw": "",
-              "options": {
-                "raw": {
-                  "language": "json"
-                }
-              }
-            },
-            "url": {
-              "raw": "http://127.0.0.1:8000/api/logout",
-              "protocol": "http",
-              "host": [
-                "127",
-                "0",
-                "0",
-                "1"
-              ],
-              "port": "8000",
-              "path": [
-                "api",
-                "logout"
-              ]
+              "type": "noauth"
             }
           },
           "response": []
@@ -96,18 +57,13 @@
         {
           "name": "Get User",
           "request": {
-            "auth": {
-              "type": "bearer",
-              "bearer": [
-                {
-                  "key": "token",
-                  "value": "",
-                  "type": "string"
-                }
-              ]
-            },
             "method": "GET",
-            "header": [],
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
             "body": {
               "mode": "raw",
               "raw": "{\r\n    \"email\": \"mahasiswa@clockin.com\",\r\n    \"password\": \"MhsClockin123!\"\r\n}",
@@ -143,24 +99,10 @@
         {
           "name": "Get All Courses",
           "request": {
-            "auth": {
-              "type": "bearer",
-              "bearer": [
-                {
-                  "key": "token",
-                  "value": "",
-                  "type": "string"
-                }
-              ]
-            },
             "method": "GET",
             "header": [
               {
                 "key": "Accept",
-                "value": "application/json"
-              },
-              {
-                "key": "Content-Type",
                 "value": "application/json"
               }
             ],
@@ -185,16 +127,6 @@
         {
           "name": "Get Course Detail",
           "request": {
-            "auth": {
-              "type": "bearer",
-              "bearer": [
-                {
-                  "key": "token",
-                  "value": "",
-                  "type": "string"
-                }
-              ]
-            },
             "method": "GET",
             "header": [
               {
@@ -224,18 +156,17 @@
         {
           "name": "Create Course",
           "request": {
-            "auth": {
-              "type": "bearer",
-              "bearer": [
-                {
-                  "key": "token",
-                  "value": "",
-                  "type": "string"
-                }
-              ]
-            },
             "method": "POST",
-            "header": [],
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
             "body": {
               "mode": "raw",
               "raw": "{\r\n    \"kode_mata_kuliah\": \"IF202\",\r\n    \"nama_mata_kuliah\": \"Pengujian API\",\r\n    \"sks\": 3\r\n}",
@@ -266,20 +197,14 @@
         {
           "name": "Update Course",
           "request": {
-            "auth": {
-              "type": "bearer",
-              "bearer": [
-                {
-                  "key": "token",
-                  "value": "",
-                  "type": "string"
-                }
-              ]
-            },
             "method": "PUT",
             "header": [
               {
                 "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
                 "value": "application/json"
               }
             ],
@@ -314,16 +239,6 @@
         {
           "name": "Delete Course",
           "request": {
-            "auth": {
-              "type": "bearer",
-              "bearer": [
-                {
-                  "key": "token",
-                  "value": "",
-                  "type": "string"
-                }
-              ]
-            },
             "method": "DELETE",
             "header": [
               {
@@ -358,9 +273,6 @@
         {
           "name": "Get All Users",
           "request": {
-            "auth": {
-              "type": "bearer"
-            },
             "method": "GET",
             "header": [
               {
@@ -389,9 +301,6 @@
         {
           "name": "Get User Detail",
           "request": {
-            "auth": {
-              "type": "bearer"
-            },
             "method": "GET",
             "header": [
               {
@@ -421,11 +330,17 @@
         {
           "name": "Create User",
           "request": {
-            "auth": {
-              "type": "bearer"
-            },
             "method": "POST",
-            "header": [],
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
             "body": {
               "mode": "raw",
               "raw": "{\r\n    \"nama\": \"User Uji Collection\",\r\n    \"nim\": \"2400018000\",\r\n    \"email\": \"useruji@example.com\",\r\n    \"password\": \"{{password}}\",\r\n    \"role\": \"mahasiswa\"\r\n}",
@@ -456,14 +371,20 @@
         {
           "name": "Update User",
           "request": {
-            "auth": {
-              "type": "bearer"
-            },
-            "method": "GET",
-            "header": [],
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
             "body": {
               "mode": "raw",
-              "raw": "{\r\n    \"nama\": \"Mahasiswa Uji Update\",\r\n    \"nim\": \"2400018001\",\r\n    \"email\": \"mahasiswa@clockin.com\",\r\n    \"role\": \"mahasiswa\"\r\n}",
+              "raw": "{\n  \"nama\": \"Mahasiswa Uji Update\",\n  \"nim\": \"2400018001\",\n  \"email\": \"mahasiswa@clockin.com\",\n  \"role\": \"mahasiswa\",\n  \"status\": true\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -492,10 +413,7 @@
         {
           "name": "Delete User",
           "request": {
-            "auth": {
-              "type": "bearer"
-            },
-            "method": "GET",
+            "method": "DELETE",
             "header": [
               {
                 "key": "Accept",
@@ -529,9 +447,6 @@
         {
           "name": "Get All Locations",
           "request": {
-            "auth": {
-              "type": "bearer"
-            },
             "method": "GET",
             "header": [
               {
@@ -567,9 +482,6 @@
         {
           "name": "Get Location Detail",
           "request": {
-            "auth": {
-              "type": "bearer"
-            },
             "method": "GET",
             "header": [
               {
@@ -599,13 +511,14 @@
         {
           "name": "Create Location",
           "request": {
-            "auth": {
-              "type": "bearer"
-            },
             "method": "POST",
             "header": [
               {
                 "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
                 "value": "application/json"
               }
             ],
@@ -639,13 +552,14 @@
         {
           "name": "Update Location",
           "request": {
-            "auth": {
-              "type": "bearer"
-            },
             "method": "PUT",
             "header": [
               {
                 "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
                 "value": "application/json"
               }
             ],
@@ -680,10 +594,7 @@
         {
           "name": "Delete Location",
           "request": {
-            "auth": {
-              "type": "bearer"
-            },
-            "method": "GET",
+            "method": "DELETE",
             "header": [
               {
                 "key": "Accept",
@@ -717,9 +628,6 @@
         {
           "name": "Get All Classes",
           "request": {
-            "auth": {
-              "type": "bearer"
-            },
             "method": "GET",
             "header": [
               {
@@ -748,9 +656,6 @@
         {
           "name": "Get Class Detail",
           "request": {
-            "auth": {
-              "type": "bearer"
-            },
             "method": "GET",
             "header": [
               {
@@ -780,13 +685,14 @@
         {
           "name": "Create Class",
           "request": {
-            "auth": {
-              "type": "bearer"
-            },
             "method": "POST",
             "header": [
               {
                 "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
                 "value": "application/json"
               }
             ],
@@ -820,13 +726,14 @@
         {
           "name": "Update Class",
           "request": {
-            "auth": {
-              "type": "bearer"
-            },
             "method": "PUT",
             "header": [
               {
                 "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
                 "value": "application/json"
               }
             ],
@@ -861,9 +768,6 @@
         {
           "name": "Delete Class",
           "request": {
-            "auth": {
-              "type": "bearer"
-            },
             "method": "DELETE",
             "header": [
               {
@@ -898,16 +802,6 @@
         {
           "name": "Get All Class Members",
           "request": {
-            "auth": {
-              "type": "bearer",
-              "bearer": [
-                {
-                  "key": "token",
-                  "value": "",
-                  "type": "string"
-                }
-              ]
-            },
             "method": "GET",
             "header": [
               {
@@ -936,16 +830,6 @@
         {
           "name": "Get Class Member Detail",
           "request": {
-            "auth": {
-              "type": "bearer",
-              "bearer": [
-                {
-                  "key": "token",
-                  "value": "",
-                  "type": "string"
-                }
-              ]
-            },
             "method": "GET",
             "header": [
               {
@@ -975,13 +859,14 @@
         {
           "name": "Create Class Member",
           "request": {
-            "auth": {
-              "type": "bearer"
-            },
             "method": "POST",
             "header": [
               {
                 "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
                 "value": "application/json"
               }
             ],
@@ -1015,13 +900,14 @@
         {
           "name": "Update Class Member",
           "request": {
-            "auth": {
-              "type": "bearer"
-            },
             "method": "PUT",
             "header": [
               {
                 "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
                 "value": "application/json"
               }
             ],
@@ -1056,9 +942,6 @@
         {
           "name": "Delete Class Member",
           "request": {
-            "auth": {
-              "type": "bearer"
-            },
             "method": "DELETE",
             "header": [
               {
@@ -1093,9 +976,6 @@
         {
           "name": "Get All Schedules",
           "request": {
-            "auth": {
-              "type": "bearer"
-            },
             "method": "GET",
             "header": [
               {
@@ -1124,9 +1004,6 @@
         {
           "name": "Get Schedule Detail",
           "request": {
-            "auth": {
-              "type": "bearer"
-            },
             "method": "GET",
             "header": [
               {
@@ -1156,13 +1033,14 @@
         {
           "name": "Create Schedule",
           "request": {
-            "auth": {
-              "type": "bearer"
-            },
             "method": "POST",
             "header": [
               {
                 "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
                 "value": "application/json"
               }
             ],
@@ -1196,13 +1074,14 @@
         {
           "name": "Update Schedule",
           "request": {
-            "auth": {
-              "type": "bearer"
-            },
             "method": "PUT",
             "header": [
               {
                 "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
                 "value": "application/json"
               }
             ],
@@ -1237,9 +1116,6 @@
         {
           "name": "Delete Schedule",
           "request": {
-            "auth": {
-              "type": "bearer"
-            },
             "method": "DELETE",
             "header": [
               {
@@ -1274,9 +1150,6 @@
         {
           "name": "Get All Attendance Sessions",
           "request": {
-            "auth": {
-              "type": "bearer"
-            },
             "method": "GET",
             "header": [
               {
@@ -1305,9 +1178,6 @@
         {
           "name": "Get Attendance Session Detail",
           "request": {
-            "auth": {
-              "type": "bearer"
-            },
             "method": "GET",
             "header": [
               {
@@ -1337,13 +1207,14 @@
         {
           "name": "Create Attendance Session",
           "request": {
-            "auth": {
-              "type": "bearer"
-            },
             "method": "POST",
             "header": [
               {
                 "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
                 "value": "application/json"
               }
             ],
@@ -1377,13 +1248,14 @@
         {
           "name": "Update Attendance Session",
           "request": {
-            "auth": {
-              "type": "bearer"
-            },
             "method": "PUT",
             "header": [
               {
                 "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
                 "value": "application/json"
               }
             ],
@@ -1418,9 +1290,6 @@
         {
           "name": "Delete Attendance Session",
           "request": {
-            "auth": {
-              "type": "bearer"
-            },
             "method": "DELETE",
             "header": [
               {
@@ -1455,9 +1324,6 @@
         {
           "name": "Get All Attendances",
           "request": {
-            "auth": {
-              "type": "bearer"
-            },
             "method": "GET",
             "header": [
               {
@@ -1486,9 +1352,6 @@
         {
           "name": "Get Attendance Detail",
           "request": {
-            "auth": {
-              "type": "bearer"
-            },
             "method": "GET",
             "header": [
               {
@@ -1518,13 +1381,14 @@
         {
           "name": "Create Attendance",
           "request": {
-            "auth": {
-              "type": "bearer"
-            },
             "method": "POST",
             "header": [
               {
                 "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
                 "value": "application/json"
               }
             ],
@@ -1558,13 +1422,14 @@
         {
           "name": "Update Attendance",
           "request": {
-            "auth": {
-              "type": "bearer"
-            },
             "method": "PUT",
             "header": [
               {
                 "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
                 "value": "application/json"
               }
             ],
@@ -1599,10 +1464,7 @@
         {
           "name": "Delete Attendance",
           "request": {
-            "auth": {
-              "type": "bearer"
-            },
-            "method": "GET",
+            "method": "DELETE",
             "header": [
               {
                 "key": "Accept",
@@ -1636,9 +1498,6 @@
         {
           "name": "Get All Activity Logs",
           "request": {
-            "auth": {
-              "type": "bearer"
-            },
             "method": "GET",
             "header": [
               {
@@ -1667,9 +1526,6 @@
         {
           "name": "Get Activity Log Detail",
           "request": {
-            "auth": {
-              "type": "bearer"
-            },
             "method": "GET",
             "header": [
               {
@@ -1699,13 +1555,14 @@
         {
           "name": "Create Activity Log",
           "request": {
-            "auth": {
-              "type": "bearer"
-            },
             "method": "POST",
             "header": [
               {
                 "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
                 "value": "application/json"
               }
             ],
@@ -1739,13 +1596,14 @@
         {
           "name": "Update Activity Log",
           "request": {
-            "auth": {
-              "type": "bearer"
-            },
-            "method": "GET",
+            "method": "PUT",
             "header": [
               {
                 "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
                 "value": "application/json"
               }
             ],
@@ -1780,9 +1638,6 @@
         {
           "name": "Delete Activity Log",
           "request": {
-            "auth": {
-              "type": "bearer"
-            },
             "method": "DELETE",
             "header": [
               {
@@ -1817,11 +1672,17 @@
         {
           "name": "Validation Failed (422)",
           "request": {
-            "auth": {
-              "type": "bearer"
-            },
             "method": "POST",
-            "header": [],
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
             "body": {
               "mode": "raw",
               "raw": "{\r\n  \"kode_mata_kuliah\": \"\",\r\n  \"nama_mata_kuliah\": \"\",\r\n  \"sks\": 0\r\n}",
@@ -1852,14 +1713,20 @@
         {
           "name": "SQL Injection Test",
           "request": {
-            "auth": {
-              "type": "bearer"
-            },
             "method": "POST",
-            "header": [],
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
             "body": {
               "mode": "raw",
-              "raw": "{\r\n  \"kode_mata_kuliah\": \"SQLTEST\",\r\n  \"nama_mata_kuliah\": \"' OR '1'='1\",\r\n  \"sks\": 3\r\n}",
+              "raw": "{\n  \"kode_mata_kuliah\": \"SQL-{{$guid}}\",\n  \"nama_mata_kuliah\": \"' OR '1'='1\",\n  \"sks\": 3\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -1882,19 +1749,26 @@
               ]
             }
           },
-          "response": []
+          "response": [],
+          "description": "Smoke test using SQL-looking input. The input must remain a value, not alter query behavior; this request alone is not a complete SQL injection audit."
         },
         {
           "name": "XSS Test",
           "request": {
-            "auth": {
-              "type": "bearer"
-            },
             "method": "POST",
-            "header": [],
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
             "body": {
               "mode": "raw",
-              "raw": "{\r\n  \"kode_mata_kuliah\": \"XSSTEST\",\r\n  \"nama_mata_kuliah\": \"<script>alert('XSS')</script>\",\r\n  \"sks\": 3\r\n}",
+              "raw": "{\n  \"kode_mata_kuliah\": \"XSS-{{$guid}}\",\n  \"nama_mata_kuliah\": \"<script>alert('XSS')</script>\",\n  \"sks\": 3\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -1917,13 +1791,19 @@
               ]
             }
           },
-          "response": []
+          "response": [],
+          "description": "Smoke test only: the API returns JSON. Verify in the browser that user text is rendered as text, never injected as HTML; this request alone is not a full browser XSS test."
         },
         {
           "name": "Unauthorized - No Token (401)",
           "request": {
             "method": "GET",
-            "header": [],
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
             "url": {
               "raw": "http://127.0.0.1:8000/api/courses",
               "protocol": "http",
@@ -1938,6 +1818,9 @@
                 "api",
                 "courses"
               ]
+            },
+            "auth": {
+              "type": "noauth"
             }
           },
           "response": []
@@ -1946,7 +1829,12 @@
           "name": "Unauthorized - Invalid Token (401)",
           "request": {
             "method": "GET",
-            "header": [],
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
             "url": {
               "raw": "http://127.0.0.1:8000/api/courses",
               "protocol": "http",
@@ -1960,6 +1848,16 @@
               "path": [
                 "api",
                 "courses"
+              ]
+            },
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{invalid_token}}",
+                  "type": "string"
+                }
               ]
             }
           },
@@ -1979,7 +1877,12 @@
               ]
             },
             "method": "GET",
-            "header": [],
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
             "url": {
               "raw": "http://127.0.0.1:8000/api/courses",
               "protocol": "http",
@@ -2001,22 +1904,93 @@
         {
           "name": "Resource Not Found (404)",
           "request": {
-            "auth": {
-              "type": "bearer",
-              "bearer": [
-                {
-                  "key": "token",
-                  "value": "{{admin_token}}",
-                  "type": "string"
-                }
-              ]
-            },
             "method": "GET",
-            "header": [],
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
             "url": {
-              "raw": "Resource Not Found (404)",
+              "raw": "http://127.0.0.1:8000/api/courses/999999999",
               "host": [
                 "Resource Not Found (404)"
+              ],
+              "path": [
+                "api",
+                "courses",
+                "999999999"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Server Error (500) - isolated local DB failure",
+          "description": "Manual fault-injection check only. Run against an isolated local backend after making its local database connection unavailable, then restore the local .env and clear cached config. Never run this against TiDB Cloud, a shared database, or production.",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "http://127.0.0.1:8000/api/courses",
+              "protocol": "http",
+              "host": [
+                "127",
+                "0",
+                "0",
+                "1"
+              ],
+              "port": "8000",
+              "path": [
+                "api",
+                "courses"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "12 - Session Cleanup",
+      "item": [
+        {
+          "name": "Logout",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://127.0.0.1:8000/api/logout",
+              "protocol": "http",
+              "host": [
+                "127",
+                "0",
+                "0",
+                "1"
+              ],
+              "port": "8000",
+              "path": [
+                "api",
+                "logout"
               ]
             }
           },
@@ -2029,6 +2003,79 @@
     {
       "key": "json_web_token_0849",
       "secret": true
+    },
+    {
+      "key": "email",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "password",
+      "value": "",
+      "type": "string",
+      "secret": true
+    },
+    {
+      "key": "admin_token",
+      "value": "",
+      "type": "string",
+      "secret": true
+    },
+    {
+      "key": "mahasiswa_token",
+      "value": "",
+      "type": "string",
+      "secret": true
+    },
+    {
+      "key": "invalid_token",
+      "value": "invalid-token-for-testing",
+      "type": "string"
+    }
+  ],
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{admin_token}}",
+        "type": "string"
+      }
+    ]
+  },
+  "event": [
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "var expectedStatuses = {\"Validation Failed (422)\":422,\"Unauthorized - No Token (401)\":401,\"Unauthorized - Invalid Token (401)\":401,\"Forbidden - Mahasiswa Access Admin Endpoint (403)\":403,\"Resource Not Found (404)\":404,\"Server Error (500) - isolated local DB failure\":500};",
+          "var expectedStatus = expectedStatuses[pm.info.requestName];",
+          "pm.test(\"HTTP status matches the scenario\", function () {",
+          "  if (typeof expectedStatus === \"number\") {",
+          "    pm.response.to.have.status(expectedStatus);",
+          "  } else {",
+          "    pm.expect(pm.response.code).to.be.within(200, 299);",
+          "  }",
+          "});",
+          "if (expectedStatus === 422) {",
+          "  pm.test(\"Validation response includes field errors\", function () {",
+          "    pm.expect(pm.response.json().errors).to.be.an(\"object\");",
+          "  });",
+          "} else if ([401, 403, 404].indexOf(expectedStatus) !== -1) {",
+          "  pm.test(\"API error response includes a message\", function () {",
+          "    pm.expect(pm.response.json().message).to.be.a(\"string\").and.not.empty;",
+          "  });",
+          "} else if (typeof expectedStatus !== \"number\") {",
+          "  pm.test(\"Successful API response reports success\", function () {",
+          "    pm.expect(pm.response.json().success).to.eql(true);",
+          "  });",
+          "}",
+          "if (pm.info.requestName === \"Login\" && pm.response.code === 200) {",
+          "  pm.environment.set(\"admin_token\", pm.response.json().data.access_token);",
+          "}"
+        ]
+      }
     }
   ]
 }
