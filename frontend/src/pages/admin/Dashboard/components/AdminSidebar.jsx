@@ -91,7 +91,7 @@ export default function AdminSidebar({ onClose }) {
           <span className="nav-icon">
             <Icon name="home" />
           </span>
-          <span>Dasbor</span>
+          <span>Dashboard</span>
         </NavLink>
 
         {/* KELOMPOK MENU */}

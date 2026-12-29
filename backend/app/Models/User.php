@@ -24,6 +24,8 @@ class User extends Authenticatable implements JWTSubject
         'nama',
         'nim',
         'nidn',
+        'nomor_hp',
+        'foto_path',
         'email',
         'password',
         'role',
