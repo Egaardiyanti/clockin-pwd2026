@@ -2,7 +2,7 @@
 import Icon from './Icons'
 import { getUser } from '../../services/authService'
 
-export default function Topbar({ judul, nama, notifikasi = 0 }) {
+export default function Topbar({ judul, nama }) {
   const pengguna = getUser()
   const namaTampil = nama || pengguna?.nama || 'Mahasiswa'
   const toggle = () => document.body.classList.toggle('sd-side-toggle')
@@ -19,10 +19,6 @@ export default function Topbar({ judul, nama, notifikasi = 0 }) {
         </div>
       </div>
       <div className="sd-top-actions">
-        <Link to="/student/history" className="sd-notification" aria-label={`${notifikasi} notifikasi`}>
-          <Icon name="bell" size={28} />
-          {notifikasi > 0 && <i>{notifikasi}</i>}
-        </Link>
         <Link to="/student/profile" className="sd-profile">
           <span className="sd-profile-avatar">{namaTampil.charAt(0).toUpperCase()}</span>
           <span className="sd-profile-info">

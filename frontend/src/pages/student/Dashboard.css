@@ -260,34 +260,6 @@
 .sd-top-actions {
   gap: 13px;
 }
-.sd-notification {
-  position: relative;
-  display: grid;
-  place-items: center;
-  padding: 8px;
-  border-radius: 8px;
-  color: #1a3159;
-  text-decoration: none;
-}
-.sd-notification:hover {
-  background: #f2f6fd;
-}
-.sd .sd-notification i {
-  position: absolute;
-  top: 3px;
-  right: 3px;
-  display: grid;
-  place-items: center;
-  width: 17px;
-  height: 17px;
-  border: 1.5px solid #fff;
-  border-radius: 50%;
-  background: #f0445d;
-  color: #fff;
-  font-size: 10px;
-  font-style: normal;
-  font-weight: 700;
-}
 .sd-profile {
   gap: 10px;
   min-height: 39px;

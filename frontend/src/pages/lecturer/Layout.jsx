@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Link, NavLink, Outlet, useLocation, useNavigate } from "react-router-dom";
+import { NavLink, Outlet, useLocation, useNavigate } from "react-router-dom";
 import { getUser, logout } from "../../services/authService";
 import LogoutConfirmation from "../../components/LogoutConfirmation";
 import Icon from "../student/Icons";
@@ -115,9 +115,6 @@ export default function Layout() {
             </div>
           </div>
           <div className="dsn-header-actions">
-            <Link to="/lecturer/rekap" className="dsn-notification" aria-label="Rekap presensi">
-              <Icon name="bell" size={22} />
-            </Link>
             <div className="dsn-profile">
               <span className="dsn-profile-avatar">{(user?.nama || "D").charAt(0).toUpperCase()}</span>
               <span className="dsn-profile-info">

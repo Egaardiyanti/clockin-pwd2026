@@ -237,17 +237,6 @@
 .dsn-header-actions {
   gap: 13px;
 }
-.dsn-notification {
-  display: grid;
-  place-items: center;
-  padding: 8px;
-  border-radius: 8px;
-  color: #1a3159;
-  text-decoration: none;
-}
-.dsn-notification:hover {
-  background: #f2f6fd;
-}
 .dsn-profile {
   gap: 10px;
   min-height: 39px;
@@ -317,7 +306,7 @@
 .dsn-isi main > p {
   margin: 0;
 }
-.dsn a:not(.dsn-nav-link):not(.dsn-notification) {
+.dsn a:not(.dsn-nav-link) {
   color: var(--biru);
   text-decoration: underline;
 }
