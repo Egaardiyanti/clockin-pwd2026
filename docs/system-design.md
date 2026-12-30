@@ -25,7 +25,7 @@ Laravel 12 API
         v
 Database
   SQLite for isolated local development
-  MySQL-compatible TiDB Cloud for a coordinated shared environment
+  Optional local MySQL/MariaDB only when required by the course
 ```
 
 Frontend dan backend berada di folder terpisah. Vite development server mem-proxy `/api` dan `/storage` ke Laravel lokal; proxy tersebut hanya untuk development. File konfigurasi utama adalah `frontend/vite.config.js`, `backend/routes/api.php`, dan `backend/config/database.php`.
@@ -154,7 +154,7 @@ Relasi kelas-mahasiswa menggunakan tabel `class_members`; kombinasi `class_id` d
 
 ## Batasan deployment
 
-- Database produksi harus menggunakan koneksi TLS dan kredensial yang hanya disimpan pada environment hosting.
+- Database lokal SQLite menjadi konfigurasi standar. MySQL/MariaDB hanya dipakai jika diwajibkan dan dijalankan secara lokal.
 - `VITE_API_URL` adalah konfigurasi publik frontend, bukan tempat menyimpan secret.
-- Frontend production membutuhkan backend API yang dapat dijangkau browser, origin/CORS yang diizinkan backend, serta URL fallback SPA dari provider hosting. CORS dibatasi melalui `FRONTEND_URL` pada `backend/config/cors.php`.
-- Database bersama memerlukan koordinasi migrasi; jangan menjalankan command yang menghapus data.
+- Frontend/backend dijalankan lokal sesuai aturan proyek; jangan sambungkan ke database online atau bersama tanpa izin.
+- Jika deployment publik kelak diizinkan, backend API harus dapat dijangkau browser, origin/CORS harus diizinkan backend, dan provider perlu fallback SPA. CORS dibatasi melalui `FRONTEND_URL` pada `backend/config/cors.php`.
